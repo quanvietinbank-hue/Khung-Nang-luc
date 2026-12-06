@@ -173,15 +173,21 @@
 
 ---
 
-## PHẦN 6: OUTPUT ĐẦU RA 1 — KỊCH BẢN PHỎNG VẤN 60 PHÚT & BẢNG CÂU HỎI CHUYÊN GIA
+## PHẦN 6: OUTPUT ĐẦU RA 1 — KỊCH BẢN PHỎNG VẤN 60 PHÚT ĐA PHIÊN BẢN (≥ 3 CÂU HỎI / NĂNG LỰC · CHỐNG LỘ ĐỀ)
 
-*(Nội dung hiển thị ngay sau khi người dùng nhấn nút Sinh Kịch bản; tự động thay đổi theo Vị trí đã chọn ở Input.)*
+*(Mỗi phiếu phỏng vấn sinh ra tự động nhận **Mã Bộ đề riêng** khác biệt tương đối về hình thức giữa các ứng viên cùng vị trí. Mỗi trong 5 Năng lực Lãnh đạo có **03 câu hỏi Mở màn BEI** dạng `"Bạn hãy chia sẻ..."`, `"Bạn hãy trình bày..."`, `"Bạn hãy kể lại..."` để Ban Giám khảo lựa chọn, kèm **04 câu hỏi đào sâu tương ứng riêng** cho từng câu hỏi được chọn.)*
 
-### 6.1. Thanh Lộ trình Thời lượng 60 Phút (Time-Boxing Visual Bar)
-- **Tiêu đề:** `Lộ trình Phỏng vấn Tối ưu 60 Phút — Phủ trọn 5 Năng lực Lãnh đạo`
+### 6.1. Thanh Lộ trình Thời lượng 60 Phút & Điều khiển Phiên bản Đề
+- **Tiêu đề:** `Lộ trình Phỏng vấn Tối ưu 60 Phút — Phủ trọn 5 Năng lực Lãnh đạo (03 Câu hỏi chọn / Năng lực)`
+- **Badge Bộ đề Chống lộ đề:** `Mã Bộ đề: #A1 · Đa phiên bản chống trùng lặp cùng vị trí`
 - **Thanh mốc thời gian hiển thị trên UI:**
   - `00–05'` **Mở màn** → `05–15'` **1. Tầm nhìn** → `15–25'` **2. Đội ngũ** → `25–35'` **3. Đổi mới** → `35–45'` **4. Rủi ro** *(Cờ đỏ)* → `45–55'` **5. CĐS** → `55–60'` **Chốt phiên**
-- **Nút công cụ góc phải:** `Tải Kịch bản PDF` · `In Phiếu Hội đồng` · `Bắt đầu Phiên Trực tiếp`
+- **Nút công cụ góc phải:** `🎲 Đổi phiên bản đề khác (Chống lộ đề)` · `In / Xuất PDF` · `▶ Vào Phòng Phỏng vấn Trực tiếp`
+- **Thẻ Chọn Câu hỏi trên từng Năng lực (3 Phương án / Năng lực):**
+  - `Phương án 1 · [Góc Triển khai / Xây dựng]` (`"Bạn hãy kể lại..."`)
+  - `Phương án 2 · [Góc Xử lý Khó khăn / Biến động]` (`"Bạn hãy chia sẻ..."`)
+  - `Phương án 3 · [Góc Tối ưu / Thuyết phục / Phản chứng]` (`"Bạn hãy trình bày..."`)
+  - *Cơ chế tương tác:* Khi Ban Giám khảo nhấn chọn bất kỳ phương án nào trong 3 câu, **Bộ 04 Câu hỏi Đào sâu làm rõ** ngay bên dưới lập tức chuyển sang bộ câu hỏi khớp chính xác với tình huống của câu vừa chọn + kèm nút **`+ Tạo thêm câu hỏi đào sâu theo tình huống`**.
 
 ### 6.2. Lời thoại Mở màn & Kết thúc Chuẩn Phong thái VietinBank (Script Card)
 - **Mở màn (Phút 00:00 – 05:00 | Gợi ý cho Chủ tịch Hội đồng):**

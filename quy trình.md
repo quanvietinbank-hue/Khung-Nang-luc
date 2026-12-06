@@ -166,9 +166,25 @@ flowchart LR
   "targetInterviewPosition": "PHO_PHONG | TRUONG_PHONG | PHO_GIAM_DOC | GIAM_DOC",
   "competencyScope": "5_LEADERSHIP_COMPETENCIES",
   "durationMinutes": 60,
-  "businessUnit": "Chi nhánh / KHDN / TSC"
+  "businessUnit": "Chi nhánh / KHDN / TSC",
+  "kpiRating": "A++ | A+ | A | B | C",
+  "optionsPerCompetency": 3,
+  "probesPerQuestion": 4,
+  "antiRepeatVariantSeed": "AUTO_ROTATE_UNIQUE_PER_SHEET",
+  "narrativeOpeners": ["Bạn hãy chia sẻ...", "Bạn hãy trình bày...", "Bạn hãy kể lại..."]
 }
 ```
+
+#### Quy tắc Sinh Đa phiên bản Câu hỏi Chống Lộ đề (Cho Buổi Phỏng vấn Nhiều Ứng viên)
+
+Vì một đợt phỏng vấn thăng tiến thường có nhiều ứng viên cùng dự tuyển vào một vị trí (ví dụ: 5 Phó phòng cùng phỏng vấn lên Trưởng phòng), Skill Engine áp dụng **4 tham số sinh đề bắt buộc**:
+
+| Tham số Quy trình | Quy chuẩn bắt buộc | Tác động trực tiếp lên Phiếu Phỏng vấn |
+| :--- | :--- | :--- |
+| **`optionsPerCompetency ≥ 3`** | Tối thiểu **03 câu hỏi Mở màn BEI / năng lực** (tổng ≥ 15 câu/phiếu cho 5 Năng lực Lãnh đạo) | Ban Giám khảo chủ động nhấn chọn **01 trong 03 câu** phù hợp nhất với bối cảnh ứng viên trong khung 10 phút. |
+| **`probesPerQuestion = 4` (Matched)** | Mỗi câu hỏi được chọn có **bộ 04 câu hỏi đào sâu tương ứng riêng biệt** | Khi Giám khảo đổi từ Câu 1 sang Câu 2 hoặc Câu 3, hệ thống lập tức tải đúng 4 câu đào sâu khớp sát tình huống đó (*Phễu S–T, Tôi hóa A, Số liệu R, Phản chứng L*) + hỗ trợ sinh thêm câu đào sâu theo ghi chú thực tế. |
+| **`antiRepeatPolicy`** | Xoay vòng **4 góc tình huống** (*V1 Triển khai mới · V2 Xử lý biến động/xung đột · V3 Tối ưu & tạo ảnh hưởng · V4 Phản chứng/khắc phục sự cố*) + biến thể diễn đạt | Hai phiếu sinh ra liên tiếp cho **cùng 01 vị trí** luôn có **Mã bộ đề riêng** (`Đề #A`, `Đề #B`, `Đề #C`...), khác nhau tương đối về hình thức diễn đạt và góc khai thác → chống học tủ/lộ đề giữa các ứng viên. |
+| **`narrativeOpeners`** | Bắt buộc dùng cấu trúc gợi kể ví dụ thực tế: **`"Bạn hãy chia sẻ..."`**, **`"Bạn hãy trình bày..."`**, **`"Bạn hãy kể lại..."`** | Ép ứng viên trả lời bằng trải nghiệm thật có bối cảnh – hành động – kết quả thay vì trả lời lý thuyết chung chung. |
 
 ---
 
@@ -190,9 +206,9 @@ flowchart LR
 
 ---
 
-### 4.3. Output Đầu ra 1: Bảng Câu hỏi Gợi ý Phỏng vấn Hành vi 60 Phút (5 Năng lực Lãnh đạo × 3 Vị trí)
+### 4.3. Output Đầu ra 1: Bảng Câu hỏi Gợi ý Đa phiên bản (60 Phút · ≥ 3 Câu hỏi / Năng lực × 4 Câu Đào sâu Tương ứng)
 
-Khi người dùng chọn một vị trí ở phần Input (`Nhân viên`, `Quản lý`, hoặc `Lãnh đạo cấp trung`), trang web sẽ lọc và hiển thị đúng bộ câu hỏi tối ưu dưới đây:
+Khi người dùng tạo phiếu phỏng vấn cho bất kỳ vị trí thăng tiến nào (`Nhân viên → Phó phòng`, `Phó phòng → Trưởng phòng`, `Trưởng phòng → Phó Giám đốc`, `Phó Giám đốc → Giám đốc`), hệ thống tự động sinh **Mã bộ đề riêng (chống lộ đề)**, trong đó **mỗi trong 5 Năng lực Lãnh đạo có tối thiểu 03 câu hỏi Mở màn BEI** sử dụng đa dạng cấu trúc *"Bạn hãy chia sẻ..."*, *"Bạn hãy trình bày..."*, *"Bạn hãy kể lại..."* và **mỗi câu hỏi đi kèm 04 câu đào sâu làm rõ chuyên biệt theo đúng tình huống đó**. Dưới đây là cấu trúc khung chuẩn (toàn bộ 60 câu hỏi × 240 câu đào sâu đã được lập trình đầy đủ trong `web/js/data.js`):
 
 #### NL 1. TẦM NHÌN CHIẾN LƯỢC *(Phút 05:00 – 15:00 · 10 phút)*
 *Trụ cột khung VietinBank: Phân tích bối cảnh · Xây dựng kế hoạch · Truyền thông định hướng · Giám sát · Điều chỉnh, thích ứng.*

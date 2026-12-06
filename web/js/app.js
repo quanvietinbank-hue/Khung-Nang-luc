@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_KEY = 'vtb_bei_studio_state_v3';
+  const STORAGE_KEY = 'vtb_bei_studio_state_v4';
 
   // In-memory audio player & auto-scoring session cache (blob URLs are session-scoped)
   let audioRuntime = {
@@ -48,6 +48,7 @@
       dashboardFilter: 'ALL',
       sessions: JSON.parse(JSON.stringify(window.VTB_DATA.initialSessions)),
       activeSessionId: window.VTB_DATA.initialSessions[0].id,
+      nextVariantSeed: 3,
       setupDraft: {
         targetPosition: 'QL',
         candidateName: '',
@@ -88,7 +89,28 @@
   }
 
   function getActiveSession() {
-    return state.sessions.find((s) => s.id === state.activeSessionId) || state.sessions[0];
+    const s = state.sessions.find((x) => x.id === state.activeSessionId) || state.sessions[0];
+    return ensureSessionSheet(s);
+  }
+
+  function ensureSessionSheet(s) {
+    if (!s) return s;
+    if (!s.questionSheet || s.questionSheet.levelCode !== s.targetPosition) {
+      const idx = Math.max(0, state.sessions.indexOf(s));
+      const seed = typeof s.variantSeed === 'number' ? s.variantSeed : idx;
+      s.variantSeed = seed;
+      s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed);
+    }
+    return s;
+  }
+
+  function getSelectedQuestion(s, compCode) {
+    const sheet = ensureSessionSheet(s).questionSheet;
+    const options = sheet.optionsByComp[compCode] || [];
+    const selectedId = sheet.selectedOptionByComp[compCode];
+    const selected = options.find((o) => o.id === selectedId) || options[0];
+    const extraProbes = (sheet.extraProbesByComp && sheet.extraProbesByComp[compCode]) || [];
+    return { sheet, options, selected, extraProbes };
   }
 
   function escapeHtml(str) {
@@ -710,6 +732,8 @@
           </p>
         </div>
         <div class="flex gap-2 no-print" style="flex-wrap:wrap;">
+          <span class="badge badge-solid-blue" style="padding:0.5rem 0.85rem;">Bộ đề ${ensureSessionSheet(s).questionSheet.variantCode} · Chống lộ đề</span>
+          <button class="btn btn-secondary" id="btn-rotate-sheet">🎲 Đổi phiên bản đề khác</button>
           <button class="btn btn-ghost" onclick="window.print()">🖨 In / Xuất PDF</button>
           <button class="btn btn-secondary" data-nav="scoring">Bảng chấm BARS 1–5</button>
           <button class="btn btn-accent" data-nav="studio">▶ Vào Phòng Phỏng vấn Trực tiếp</button>
@@ -766,10 +790,11 @@
         </div>
       </div>
 
-      <!-- 5 Leadership Competency Question Cards -->
+      <!-- 5 Leadership Competency Question Cards (3 Selectable Options per Competency + Matched Probes) -->
       ${window.VTB_DATA.leadershipCompetencies
         .map((c) => {
-          const q = c.questions[s.targetPosition];
+          const { options, selected, extraProbes } = getSelectedQuestion(s, c.code);
+          const allProbes = [...selected.probes, ...extraProbes];
           const anchor3 = c.bars[3][s.targetPosition];
           return `
             <article class="comp-guide-card" id="guide-${c.code}">
@@ -785,24 +810,41 @@
                 </div>
               </div>
               <div class="card-body">
-                <div class="text-xs text-muted mb-3">
+                <div class="text-xs text-muted mb-2">
                   <strong>Trụ cột VietinBank:</strong> ${c.pillars.join(' · ')}
                 </div>
 
-                <div class="lead-question-box">
-                  <div class="text-xs font-bold mb-1" style="text-transform:uppercase; letter-spacing:0.04em; color:var(--vtb-blue-dark);">
-                    Câu hỏi Hành vi Mở màn tối ưu (Lead BEI — 2–3 phút trả lời)
-                  </div>
-                  "${q.lead}"
+                <div class="text-xs font-bold text-blue mb-2" style="text-transform:uppercase; letter-spacing:0.03em;">
+                  Chọn 01 trong 03 Câu hỏi Hành vi Mở màn (Ban Giám khảo nhấn chọn câu phù hợp — Bộ câu đào sâu bên dưới sẽ tự đổi tương ứng):
+                </div>
+                <div class="q-option-grid">
+                  ${options
+                    .map((opt) => {
+                      const isSel = opt.id === selected.id;
+                      return `
+                        <div class="q-option-card ${isSel ? 'selected' : ''}" data-pick-qopt="${c.code}" data-qopt-id="${opt.id}" role="button" tabindex="0">
+                          <div class="flex justify-between items-center">
+                            <span class="badge ${isSel ? 'badge-solid-blue' : 'badge-neutral'}">Câu ${opt.optionNo}/3 · ${isSel ? '✓ Đang chọn' : 'Nhấn để chọn'}</span>
+                            <span class="text-xs text-muted">${opt.id}</span>
+                          </div>
+                          <div class="text-xs font-semibold text-blue">${opt.angle}</div>
+                          <div class="q-option-text">"${opt.lead}"</div>
+                        </div>
+                      `;
+                    })
+                    .join('')}
                 </div>
 
-                <div class="text-xs font-bold text-secondary mb-2" style="text-transform:uppercase; letter-spacing:0.03em;">
-                  Bộ 04 Câu hỏi Đuổi Chuyên gia Làm rõ Vấn đề (7–8 phút đào sâu):
+                <div class="flex justify-between items-center mb-2" style="flex-wrap:wrap; gap:0.5rem;">
+                  <div class="text-xs font-bold text-secondary" style="text-transform:uppercase; letter-spacing:0.03em;">
+                    Bộ Câu hỏi Đào sâu Làm rõ Tương ứng với Câu ${selected.optionNo} (${selected.angle}):
+                  </div>
+                  <button class="btn btn-ghost btn-sm no-print" data-gen-extra-probe="${c.code}">+ Tạo thêm câu đào sâu tình huống</button>
                 </div>
                 <div class="probe-list">
-                  ${q.probes
+                  ${allProbes
                     .map((pr, idx) => {
-                      const pKey = `${s.id}_${c.code}_${idx}`;
+                      const pKey = `${s.id}_${selected.id}_${idx}`;
                       const checked = !!state.studioCheckedProbes[pKey];
                       return `
                         <div class="probe-item ${checked ? 'checked' : ''}" data-toggle-probe="${pKey}">
@@ -945,7 +987,8 @@
     const comp =
       window.VTB_DATA.leadershipCompetencies.find((c) => c.code === state.studioActiveComp) ||
       window.VTB_DATA.leadershipCompetencies[0];
-    const q = comp.questions[s.targetPosition];
+    const { sheet, options, selected, extraProbes } = getSelectedQuestion(s, comp.code);
+    const allProbes = [...selected.probes, ...extraProbes];
     const note = (s.starlNotes && s.starlNotes[comp.code]) || { s: '', t: '', a: '', r: '', l: '' };
     const nudges = window.VTB_ENGINE.analyzeStarlNudges(note, comp);
     const behaviors = comp.behaviors[s.targetPosition];
@@ -1037,14 +1080,39 @@
           </div>
 
           <div class="card-body">
+            <!-- 3 Selectable Question Options right inside Live Interview Studio -->
+            <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:0.5rem;">
+              <div class="flex gap-1" style="flex-wrap:wrap;">
+                ${options
+                  .map(
+                    (opt) => `
+                  <button class="btn btn-sm ${opt.id === selected.id ? 'btn-primary' : 'btn-ghost'}" data-pick-qopt="${comp.code}" data-qopt-id="${opt.id}">
+                    Câu ${opt.optionNo}/3 (${opt.angle.split(' · ')[0]})
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+              <div class="flex gap-1">
+                <span class="badge badge-neutral">Đề ${sheet.variantCode}</span>
+                <button class="btn btn-ghost btn-sm" id="btn-rotate-sheet" title="Sinh phiên bản câu hỏi khác cho ứng viên mới">🎲 Đổi đề</button>
+              </div>
+            </div>
+
             <div class="lead-question-box" style="font-size:0.92rem;">
-              "${q.lead}"
+              <div class="text-xs font-bold mb-1" style="color:var(--vtb-blue-dark);">Câu ${selected.optionNo}/3 · ${selected.angle}</div>
+              "${selected.lead}"
+            </div>
+
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-bold text-secondary">CÂU HỎI ĐÀO SÂU TƯƠNG ỨNG TÌNH HUỐNG CÂU ${selected.optionNo}:</span>
+              <button class="btn btn-ghost btn-sm" data-gen-extra-probe="${comp.code}">+ Tạo thêm câu đào sâu</button>
             </div>
 
             <div class="probe-list mb-4">
-              ${q.probes
+              ${allProbes
                 .map((pr, idx) => {
-                  const pKey = `${s.id}_${comp.code}_${idx}`;
+                  const pKey = `${s.id}_${selected.id}_${idx}`;
                   const checked = !!state.studioCheckedProbes[pKey];
                   return `
                     <div class="probe-item ${checked ? 'checked' : ''}" data-toggle-probe="${pKey}" style="padding:0.6rem 0.75rem; font-size:0.81rem;">
@@ -2103,6 +2171,9 @@
       const now = new Date();
       const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} · ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 
+      const seed = Number(state.nextVariantSeed || 0);
+      state.nextVariantSeed = seed + 1;
+
       const newSession = {
         id: newId,
         candidateName: candName,
@@ -2113,6 +2184,8 @@
         date: dateStr,
         kpiRating: d.kpiRating,
         status: 'IN_PROGRESS',
+        variantSeed: seed,
+        questionSheet: window.VTB_QBANK.generateSheet(d.targetPosition, seed),
         redFlags: [],
         starlNotes: {},
         assessors: [],
@@ -2125,7 +2198,7 @@
       state.blindDraftScores = {};
       state.setupDraft.candidateName = '';
       saveState();
-      showToast(`Đã tạo Kịch bản Phỏng vấn Thăng tiến 60 phút: ${d.currentRole} → ${d.assessmentPurpose.split(' (')[0]}!`, 'success');
+      showToast(`Đã tạo Phiếu Phỏng vấn Thăng tiến Bộ đề ${newSession.questionSheet.variantCode} (${d.currentRole} → ${d.assessmentPurpose.split(' (')[0]} · 03 câu chọn/năng lực)!`, 'success');
       navigate(goStudio ? 'studio' : 'guide');
     };
 
@@ -2147,8 +2220,57 @@
       btn.onclick = () => {
         const s = getActiveSession();
         s.targetPosition = btn.dataset.quickPos;
+        const seed = Number(state.nextVariantSeed || 0);
+        state.nextVariantSeed = seed + 1;
+        s.variantSeed = seed;
+        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed);
         saveState();
-        showToast(`Đã chuyển kịch bản 60 phút & neo BARS sang cấp ${window.VTB_DATA.positions[s.targetPosition].shortTitle}.`, 'info');
+        showToast(`Đã chuyển kịch bản sang cấp ${window.VTB_DATA.positions[s.targetPosition].shortTitle} (Bộ đề ${s.questionSheet.variantCode}).`, 'info');
+        render();
+      };
+    });
+
+    // Multi-Version Sheet Rotation (Anti-Leak for multiple candidates)
+    const rotateSheetBtn = document.getElementById('btn-rotate-sheet');
+    if (rotateSheetBtn) {
+      rotateSheetBtn.onclick = () => {
+        const s = getActiveSession();
+        const seed = Number(state.nextVariantSeed || 0);
+        state.nextVariantSeed = seed + 1;
+        s.variantSeed = seed;
+        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed);
+        saveState();
+        showToast(`Đã sinh Bộ đề mới ${s.questionSheet.variantCode} khác biệt về hình thức & tình huống (Chống lộ đề)!`, 'success');
+        render();
+      };
+    }
+
+    // Pick 1 of 3 Question Options per Competency -> automatically switches matched 4 probes!
+    document.querySelectorAll('[data-pick-qopt]').forEach((el) => {
+      el.onclick = () => {
+        const s = getActiveSession();
+        const compCode = el.dataset.pickQopt;
+        const qId = el.dataset.qoptId;
+        const sheet = ensureSessionSheet(s).questionSheet;
+        sheet.selectedOptionByComp[compCode] = qId;
+        saveState();
+        render();
+      };
+    });
+
+    // Generate extra contextual follow-up probe tailored to selected question + live STAR-L note
+    document.querySelectorAll('[data-gen-extra-probe]').forEach((btn) => {
+      btn.onclick = () => {
+        const s = getActiveSession();
+        const compCode = btn.dataset.genExtraProbe;
+        const { sheet, selected, extraProbes } = getSelectedQuestion(s, compCode);
+        const note = (s.starlNotes && s.starlNotes[compCode]) || {};
+        const newProbe = window.VTB_QBANK.generateExtraProbe(compCode, s.targetPosition, selected, note, extraProbes.length);
+        if (!sheet.extraProbesByComp) sheet.extraProbesByComp = {};
+        if (!sheet.extraProbesByComp[compCode]) sheet.extraProbesByComp[compCode] = [];
+        sheet.extraProbesByComp[compCode].push(newProbe);
+        saveState();
+        showToast(`Đã tạo thêm câu hỏi đào sâu phù hợp tình huống Câu ${selected.optionNo}!`, 'info');
         render();
       };
     });

@@ -61,16 +61,18 @@ Trong mỗi năng lực cần đánh giá, người phỏng vấn (hoặc AI Co-
 
 ## 4. Quy trình 6 Bước Thực hiện Một Phiên Phỏng vấn BEI Chuẩn
 
-### Bước 1: Chuẩn bị & Thiết lập Ma trận Phỏng vấn (Pre-Interview)
-1. Xác định chính xác **Input vị trí mục tiêu**: **Nhân viên (NV – Tiềm năng)**, **Quản lý (QL – Cấp III)** hay **Lãnh đạo cấp trung (LĐCT – Cấp II)** và loại hình đánh giá (Tuyển dụng / Quy hoạch / Bổ nhiệm / Assessment Center Top 500–Next Gen).
-2. Tra cứu [competency-matrix.md](./references/competency-matrix.md) và thiết lập **Phân bổ thời lượng (Time-boxing)**:
-   - **Phiên tiêu chuẩn 60 phút (1 giờ – Khuyến nghị mặc định):** Phủ trọn **5/5 Năng lực Lãnh đạo** theo nhịp **5 – 50 – 5**:
-     - `00–05 phút`: Mở màn & thống nhất nguyên tắc STAR-L.
-     - `05–55 phút`: **10 phút × 5 Năng lực Lãnh đạo** (*Tầm nhìn chiến lược → Phát triển đội ngũ → Đổi mới sáng tạo → Cân bằng rủi ro và phát triển → Chuyển đổi số*), mỗi năng lực gồm **01 câu hỏi mở màn BEI + 3–4 câu hỏi đuổi làm rõ** (Funneling, "Tôi hóa", Reverse Audit số liệu, Failure Flip/Cờ đỏ).
-     - `55–60 phút`: Hỏi chốt, ứng viên đặt câu hỏi & kết thúc.
-   - **Phiên toàn diện Assessment Center (90–120 phút hoặc 2 vòng):** Phủ trọn **10/10 năng lực** (5 Cốt lõi + 5 Lãnh đạo).
-3. Rà soát CV, Portfolio, lịch sử kết quả KPI và đánh giá 360° (nếu là ứng viên nội bộ) để xác định các giả thuyết cần kiểm chứng.
-4. Lấy kịch bản câu hỏi tương ứng từ [expert-question-bank.md](./references/expert-question-bank.md) và xuất kèm **Bảng gợi ý chấm điểm hành vi BARS 1–5** đúng cấp vị trí (NV / QL / LĐCT).
+### Bước 1: Chuẩn bị, Sinh Đa phiên bản Câu hỏi Chống Lộ đề & Thiết lập Ma trận 60 Phút
+1. Xác định chính xác **Chức danh hiện tại** (`Nhân viên` / `Phó phòng` / `Trưởng phòng` / `Phó Giám đốc`) → tự động khóa **Vị trí mục tiêu thăng tiến (+1 bậc)** (`Phó phòng` / `Trưởng phòng` / `Phó Giám đốc` / `Giám đốc`).
+2. **Quy tắc Sinh Đa phiên bản Câu hỏi cho Phỏng vấn Nhiều Ứng viên (Anti-Leak Multi-Variant Engine):**
+   - Trong một phiên 60 phút, **mỗi Năng lực Lãnh đạo bắt buộc sinh ra tối thiểu 03 câu hỏi khác biệt để Ban Giám khảo lựa chọn** (tổng cộng tối thiểu **15 câu hỏi Mở màn BEI** trong mỗi phiếu cho 5 Năng lực Lãnh đạo).
+   - **Tương ứng với từng câu hỏi được Ban Giám khảo lựa chọn**, hệ thống phải sinh **04 câu hỏi đào sâu làm rõ chuyên biệt khớp chính xác với tình huống của câu hỏi đó** (*Phễu S–T*, *"Tôi hóa" A*, *Kiểm toán số liệu R*, *Phản chứng / Bài học L*), tuyệt đối không dùng chung một bộ câu đào sâu rập khuôn.
+   - **Chống trùng lặp giữa các phiếu cùng một vị trí:** Các phiếu phỏng vấn sinh ra liên tiếp cho cùng một vị trí phải **khác nhau tương đối về mặt hình thức, góc khai thác tình huống và thứ tự ưu tiên** (xoay vòng 4 góc: *V1 Triển khai mới · V2 Xử lý biến động/xung đột · V3 Tối ưu & tạo ảnh hưởng · V4 Phản chứng/khắc phục sự cố* kết hợp biến thể mở đầu tự nhiên).
+   - **Chuẩn ngữ cảnh câu hỏi hành vi (Narrative BEI Openers):** Mọi câu hỏi Mở màn đều yêu cầu ứng viên kể lại trải nghiệm/ví dụ thực tế bằng các cấu trúc tự nhiên đa dạng như: **`"Bạn hãy chia sẻ..."`**, **`"Bạn hãy trình bày..."`**, **`"Bạn hãy kể lại..."`**, **`"Bạn hãy mô tả một trường hợp cụ thể..."`**.
+3. Tra cứu [competency-matrix.md](./references/competency-matrix.md) và thiết lập **Phân bổ thời lượng (Time-boxing 5 – 50 – 5)**:
+   - `00–05 phút`: Mở màn & thống nhất nguyên tắc STAR-L.
+   - `05–55 phút`: **10 phút × 5 Năng lực Lãnh đạo** (*Tầm nhìn chiến lược → Phát triển đội ngũ → Đổi mới sáng tạo → Cân bằng rủi ro và phát triển → Chuyển đổi số*). Ở mỗi năng lực, Ban Giám khảo chọn **01 trong 03 câu hỏi gợi ý** rồi dùng **04 câu hỏi đào sâu tương ứng** để khai thác đủ S-T-A-R-L.
+   - `55–60 phút`: Hỏi chốt, ứng viên đặt câu hỏi & kết thúc.
+4. Xuất kèm **Bảng gợi ý chấm điểm hành vi BARS 1–5** đúng cấp vị trí mục tiêu (+1 bậc) từ [expert-question-bank.md](./references/expert-question-bank.md).
 
 ### Bước 2: Mở màn & Thiết lập Bối cảnh (5 phút)
 - Chào hỏi theo phong thái chuẩn mực, tôn trọng của *Sổ tay Văn hóa VietinBank*.

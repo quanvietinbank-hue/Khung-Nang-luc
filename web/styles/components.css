@@ -831,6 +831,49 @@
   background: var(--vtb-red-soft);
 }
 
+/* ---------- 10B. MULTI-VERSION QUESTION SELECTOR (3 OPTIONS / COMPETENCY) ---------- */
+.q-option-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.q-option-card {
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 0.95rem;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.q-option-card:hover {
+  border-color: var(--vtb-blue-light);
+  background: var(--bg-subtle);
+}
+
+.q-option-card.selected {
+  border-color: var(--vtb-blue-dark);
+  background: var(--vtb-blue-soft);
+  box-shadow: 0 4px 12px rgba(0, 89, 147, 0.12);
+}
+
+.q-option-text {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.48;
+  font-weight: 500;
+}
+
+.q-option-card.selected .q-option-text {
+  color: var(--vtb-blue-deep);
+  font-weight: 600;
+}
+
 /* ---------- 11. RESPONSIVE ---------- */
 @media (max-width: 1180px) {
   .studio-layout { grid-template-columns: 240px 1fr; }
@@ -841,7 +884,7 @@
 @media (max-width: 960px) {
   .login-shell { grid-template-columns: 1fr; }
   .login-hero { padding: 2rem; }
-  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid {
+  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid, .q-option-grid {
     grid-template-columns: 1fr;
   }
   .timebox-bar { grid-template-columns: repeat(2, 1fr); }
