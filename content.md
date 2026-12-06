@@ -120,37 +120,45 @@
 - **Phụ đề:** `Chọn cấp vị trí mục tiêu bên dưới. Hệ thống sẽ kích hoạt Skill Phỏng vấn Hành vi VietinBank để tạo trọn bộ câu hỏi tối ưu qua 5 Năng lực Lãnh đạo, câu hỏi đuổi chuyên gia và bảng neo chấm điểm BARS 1–5 tương ứng.`
 - **Thanh tiến trình 3 bước:** `Bước 1: Chọn Input Vị trí` → `Bước 2: Xem & Tinh chỉnh Kịch bản 60'` → `Bước 3: Mở Phòng Phỏng vấn & Chấm điểm`
 
-### 5.2. Khu vực Input Bắt buộc — 03 Thẻ Chọn Vị trí Phỏng vấn (Card Selector)
+### 5.2. Khu vực Input Bắt buộc — 03 Thẻ Chọn Cấp Vị trí Hiện tại & Quy tắc Thăng tiến (+1 Bậc)
 
-- **Nhãn nhóm:** `1. Chọn vị trí phỏng vấn (Bắt buộc)`
+- **Nhãn nhóm:** `1. Chọn cấp vị trí hiện tại của ứng viên (Bắt buộc)`
 
-#### Thẻ A — VỊ TRÍ NHÂN VIÊN *(Cấp IV / V – Đánh giá Tiềm năng Lãnh đạo)*
+#### Thẻ A — VỊ TRÍ NHÂN VIÊN *(Cấp IV / V → Mục tiêu phỏng vấn: Phó phòng)*
 - **Badge trên thẻ:** `CẤP IV–V · NEXT GEN / TIỀM NĂNG`
 - **Tiêu đề thẻ:** `Vị trí Nhân viên / Chuyên viên`
-- **Đối tượng áp dụng:** `Cán bộ nghiệp vụ, chuyên viên ứng tuyển mới hoặc nhận diện nhân tài tiềm năng quy hoạch lên Quản lý.`
+- **Lộ trình phỏng vấn (+1 bậc):** `Nhân viên / Chuyên viên → Phó phòng`
+- **Đối tượng áp dụng:** `Cán bộ nghiệp vụ, chuyên viên có tiềm năng quy hoạch/bổ nhiệm lên Phó phòng và tương đương.`
 - **Phạm vi hành vi săn tìm:** `Công việc cá nhân, phối hợp nhóm nhỏ, sáng kiến tác nghiệp và chủ động ứng dụng công nghệ.`
 - **Lưu ý thông minh (Hiển thị khi chọn Thẻ A – Hộp thông tin màu `#80CEFF` nhạt):**  
-  > **Chuẩn Sổ tay Khung Năng lực VietinBank (Trang 7):** Ở vị trí Cán bộ hiện tại, tiêu chuẩn bắt buộc là 5 Năng lực Cốt lõi. Khi chọn phỏng vấn trong phạm vi **5 Năng lực Lãnh đạo**, hệ thống tự động hiệu chỉnh độ sâu câu hỏi và thang điểm sang **mức độ tiềm năng tiền quản lý (Pre-Management)** để đánh giá chính xác tố chất kế cận.
+  > **Chuẩn Sổ tay Khung Năng lực VietinBank (Trang 7):** Ở vị trí Cán bộ hiện tại, tiêu chuẩn bắt buộc là 5 Năng lực Cốt lõi. Khi chọn phỏng vấn mục tiêu **Phó phòng (+1 bậc)** trong phạm vi **5 Năng lực Lãnh đạo**, hệ thống tự động hiệu chỉnh độ sâu câu hỏi và thang điểm sang **mức độ tiềm năng tiền quản lý (Pre-Management)** để đánh giá chính xác tố chất kế cận.
 
-#### Thẻ B — VỊ TRÍ QUẢN LÝ *(Cấp III – Phạm vi Phòng/nhóm)*
+#### Thẻ B — VỊ TRÍ QUẢN LÝ *(Cấp III → Mục tiêu phỏng vấn: Trưởng phòng hoặc Phó Giám đốc)*
 - **Badge trên thẻ:** `CẤP III · QUẢN LÝ NGHIỆP VỤ`
-- **Tiêu đề thẻ:** `Vị trí Quản lý`
-- **Đối tượng áp dụng:** `Trưởng/Phó phòng thuộc Chi nhánh, ĐVSN; Trưởng/Phó phòng/Ban nghiệp vụ thuộc Trung tâm hoặc Đơn vị tương đương tại TSC.`
+- **Tiêu đề thẻ:** `Vị trí Quản lý (Phó phòng / Trưởng phòng)`
+- **Lộ trình phỏng vấn (+1 bậc):** `Phó phòng → Trưởng phòng` · `Trưởng phòng → Phó Giám đốc`
+- **Đối tượng áp dụng:** `Phó phòng dự tuyển/quy hoạch Trưởng phòng; Trưởng phòng dự tuyển/quy hoạch Phó Giám đốc Chi nhánh, Trung tâm, ĐVSN hoặc Khối.`
 - **Phạm vi hành vi săn tìm:** `Chuyển hóa mục tiêu thành kế hoạch phòng/nhóm, kèm cặp trực tiếp, thúc đẩy sáng kiến, phòng ngừa rủi ro và dẫn dắt ứng dụng số trong phòng.`
 
-#### Thẻ C — VỊ TRÍ LÃNH ĐẠO CẤP TRUNG *(Cấp II – Phạm vi Đơn vị & Ngân hàng)*
+#### Thẻ C — VỊ TRÍ LÃNH ĐẠO CẤP TRUNG *(Cấp II → Mục tiêu phỏng vấn: Giám đốc)*
 - **Badge trên thẻ:** `CẤP II · LÃNH ĐẠO CẤP TRUNG · TOP 500`
-- **Tiêu đề thẻ:** `Vị trí Lãnh đạo cấp trung`
-- **Đối tượng áp dụng:** `Phó Giám đốc Khối; Trưởng/Phó Phòng/Ban TSC; Giám đốc/Phó Giám đốc Trung tâm, ĐVSN, Chi nhánh và tương đương.`
+- **Tiêu đề thẻ:** `Vị trí Lãnh đạo cấp trung (Phó Giám đốc)`
+- **Lộ trình phỏng vấn (+1 bậc):** `Phó Giám đốc → Giám đốc`
+- **Đối tượng áp dụng:** `Phó Giám đốc Chi nhánh, Phó Giám đốc Trung tâm, Phó Giám đốc ĐVSN và tương đương ứng tuyển/quy hoạch lên vị trí Giám đốc.`
 - **Phạm vi hành vi săn tìm:** `Hoạch định ngắn–trung–dài hạn, tối ưu nguồn lực đa phòng, trao quyền gắn kiểm soát rủi ro trong ngưỡng cho phép, bảo trợ đổi mới, điều hành bằng dữ liệu và Agile.`
 
-### 5.3. Khu vực Cấu hình Bổ trợ (Tối ưu Cá nhân hóa)
+### 5.3. Khu vực Cấu hình Bổ trợ & Trường Chọn Vị trí Mục tiêu Phỏng vấn (+1 Bậc)
 - **2. Phạm vi & Thời lượng chuẩn:**
   - *Phạm vi mặc định (Đã chọn):* `Trọn bộ 5 Năng lực Lãnh đạo VietinBank` *(Tầm nhìn chiến lược · Phát triển đội ngũ · Đổi mới sáng tạo · Cân bằng rủi ro và phát triển · Chuyển đổi số)*.
   - *Thời lượng mục tiêu:* `60 phút (1 giờ)` — *Phân bổ tối ưu 5' Mở màn + 10' × 5 Năng lực + 5' Chốt phiên*.
-- **3. Thông tin bối cảnh (Tùy chọn giúp câu hỏi sát thực tế hơn):**
+- **3. Thông tin bối cảnh & Vị trí Mục tiêu Phỏng vấn (+1 Bậc):**
   - `Mảng nghiệp vụ / Đơn vị:` *(Dropdown: Khách hàng Doanh nghiệp · Khách hàng Bán lẻ · Phê duyệt Tín dụng · Vận hành · Quản lý Rủi ro · CNTT & Dữ liệu · Tài chính/Nhân sự · Chi nhánh tổng hợp)*
-  - `Mục đích đánh giá:` *(Tuyển dụng mới · Quy hoạch VietinBank Next Gen · Quy hoạch VietinBank Top 500 · Bổ nhiệm / Bổ nhiệm lại)*
+  - **`Vị trí mục tiêu phỏng vấn (Cao hơn vị trí hiện tại 01 bậc):`** *(Dropdown động tự động khóa theo quy tắc +1 bậc)*
+    - `Phó phòng` *(Tự động chọn khi ứng viên hiện là **Nhân viên / Chuyên viên**)*
+    - `Trưởng phòng` *(Khi ứng viên hiện là **Phó phòng**)*
+    - `Phó Giám đốc` *(Khi ứng viên hiện là **Trưởng phòng**)*
+    - `Giám đốc` *(Tự động chọn khi ứng viên hiện là **Phó Giám đốc**)*
+    - *Dòng giải thích nhỏ dưới dropdown (Helper text):* `Quy tắc VietinBank: Vị trí mục tiêu phỏng vấn luôn cao hơn vị trí hiện tại đúng 01 bậc liền kề (Nhân viên → Phó phòng → Trưởng phòng → Phó Giám đốc → Giám đốc).`
   - `Hồ sơ ứng viên (Tùy chọn):` *Kéo thả file CV, Portfolio hoặc Tóm tắt thành tích (PDF/DOCX, tối đa 10MB). Dữ liệu được tự động ẩn danh thông tin định danh cá nhân (PII) trước khi xử lý.*
 - **Nút hành động chính (Full-brand CTA – `#005993`):** `Sinh Bảng Câu hỏi 60 Phút & Bảng Chấm điểm BARS →`
 
@@ -168,7 +176,7 @@
 
 ### 6.2. Lời thoại Mở màn & Kết thúc Chuẩn Phong thái VietinBank (Script Card)
 - **Mở màn (Phút 00:00 – 05:00 | Gợi ý cho Chủ tịch Hội đồng):**
-  > *"Xin chào anh/chị [Tên ứng viên], cảm ơn anh/chị đã tham dự buổi trao đổi đánh giá năng lực cho vị trí [Nhân viên / Quản lý / Lãnh đạo cấp trung] tại VietinBank. Buổi phỏng vấn hôm nay kéo dài đúng 60 phút và sẽ đi qua 5 Năng lực Lãnh đạo trọng tâm. Hội đồng sẽ tập trung lắng nghe những tình huống thực tế anh/chị đã trực tiếp trải qua trong 1–2 năm gần đây theo cấu trúc STAR-L (Bối cảnh – Nhiệm vụ – Hành động của riêng anh/chị – Kết quả – Bài học). Trong quá trình trao đổi, Hội đồng có thể ngắt lời hoặc hỏi sâu thêm chi tiết để hiểu chính xác nhất năng lực của anh/chị và bảo đảm thời lượng cho cả 5 phần. Anh/chị đã sẵn sàng chưa ạ?"*
+  > *"Xin chào anh/chị [Tên ứng viên], cảm ơn anh/chị đã tham dự buổi trao đổi đánh giá năng lực cho vị trí mục tiêu **[Phó phòng / Trưởng phòng / Phó Giám đốc / Giám đốc]** (+1 bậc so với vị trí hiện tại) tại VietinBank. Buổi phỏng vấn hôm nay kéo dài đúng 60 phút và sẽ đi qua 5 Năng lực Lãnh đạo trọng tâm. Hội đồng sẽ tập trung lắng nghe những tình huống thực tế anh/chị đã trực tiếp trải qua trong 1–2 năm gần đây theo cấu trúc STAR-L (Bối cảnh – Nhiệm vụ – Hành động của riêng anh/chị – Kết quả – Bài học). Trong quá trình trao đổi, Hội đồng có thể ngắt lời hoặc hỏi sâu thêm chi tiết để hiểu chính xác nhất năng lực của anh/chị và bảo đảm thời lượng cho cả 5 phần. Anh/chị đã sẵn sàng chưa ạ?"*
 - **Kết thúc (Phút 55:00 – 60:00 | Gợi ý cho Chủ tịch Hội đồng):**
   > *"Cảm ơn anh/chị đã chia sẻ rất thẳng thắn và cụ thể trong suốt 5 phần vừa qua. Trước khi khép lại buổi phỏng vấn, anh/chị có câu hỏi nào dành cho Hội đồng về định hướng vị trí hoặc kỳ vọng tại đơn vị không? ... Cảm ơn anh/chị, Phòng Nhân sự sẽ thông báo kết quả chính thức theo đúng lộ trình của Ngân hàng. Chúc anh/chị nhiều sức khỏe và thành công!"*
 
@@ -295,7 +303,7 @@
 ### 10.1. Bìa & Phần Đầu Báo cáo (Hiển thị Web & Xuất PDF/Word)
 - **Header thương hiệu:** `[Logo VietinBank]` | **BÁO CÁO ĐÁNH GIÁ NĂNG LỰC QUA PHỎNG VẤN HÀNH VI (BEI – STAR-L)**
 - **Dòng định danh:** `Bí mật Nội bộ · Khối Nhân sự VietinBank`
-- **Khối Thông tin chung:** `Họ và tên ứng viên` · `Vị trí đánh giá (NV / QL / LĐCT)` · `Đơn vị / Chương trình (Next Gen / Top 500 / Bổ nhiệm)` · `Ngày đánh giá` · `Hội đồng Phỏng vấn`.
+- **Khối Thông tin chung:** `Họ và tên ứng viên` · `Vị trí hiện tại → Vị trí mục tiêu phỏng vấn (+1 bậc: Phó phòng / Trưởng phòng / Phó Giám đốc / Giám đốc)` · `Đơn vị / Mảng nghiệp vụ` · `Ngày đánh giá` · `Hội đồng Phỏng vấn`.
 
 ### 10.2. Khối Trực quan hóa Dữ liệu
 - **Biểu đồ 1 – Biểu đồ Mạng nhện (Competency Radar Chart):**  
@@ -309,7 +317,7 @@
 ### 10.3. Ba Mẫu Văn bản Kết luận Khuyến nghị Tự động (Recommendation Copy)
 
 1. **Mức 1 — SẴN SÀNG NGAY (`Ready Now` · Badge Xanh lá):**
-   > **Kết luận:** Ứng viên đáp ứng trọn vẹn (và vượt trội ở các năng lực mũi nhọn) bộ chuẩn hành vi của vị trí **[Nhân viên tiềm năng / Quản lý / Lãnh đạo cấp trung]**, không ghi nhận Cờ đỏ về Rủi ro và Văn hóa. **Khuyến nghị:** Đủ điều kiện tiếp nhận / bổ nhiệm ngay hoặc đưa vào nhóm nòng cốt *VietinBank Top 500 / Next Gen*.
+   > **Kết luận:** Ứng viên đáp ứng trọn vẹn (và vượt trội ở các năng lực mũi nhọn) bộ chuẩn hành vi cho vị trí mục tiêu **[Phó phòng / Trưởng phòng / Phó Giám đốc / Giám đốc]** (+1 bậc), không ghi nhận Cờ đỏ về Rủi ro và Văn hóa. **Khuyến nghị:** Đủ điều kiện quy hoạch/bổ nhiệm ngay vào vị trí mục tiêu hoặc đưa vào nhóm nòng cốt *VietinBank Top 500 / Next Gen*.
 2. **Mức 2 — TIỀM NĂNG, SẴN SÀNG TRONG 6–12 THÁNG (`Ready Soon` · Badge Vàng cam):**
    > **Kết luận:** Ứng viên thể hiện nền tảng tư duy và hành vi tích cực, phù hợp văn hóa VietinBank, tuy nhiên còn khoảng trống cần bồi đắp ở **[Tên 1–2 năng lực Gap âm]**. **Khuyến nghị:** Đưa vào danh sách quy hoạch nguồn và triển khai Kế hoạch Phát triển Cá nhân (IDP) trong 6–12 tháng trước khi xem xét bổ nhiệm chính thức.
 3. **Mức 3 — CHƯA PHÙ HỢP / CẦN THẨM ĐỊNH CỜ ĐỎ (`Not Ready / Red-Flag Review` · Badge Đỏ `#D71249`):**
@@ -370,7 +378,7 @@
 >
 > Kính gửi anh/chị **[Họ tên ứng viên]**,  
 >
-> Ngân hàng TMCP Công Thương Việt Nam (**VietinBank**) trân trọng mời anh/chị tham dự phiên Phỏng vấn Hành vi đánh giá năng lực cho vị trí **[Nhân viên / Quản lý / Lãnh đạo cấp trung – Đơn vị]**.  
+> Ngân hàng TMCP Công Thương Việt Nam (**VietinBank**) trân trọng mời anh/chị tham dự phiên Phỏng vấn Hành vi đánh giá năng lực cho vị trí mục tiêu **[Phó phòng / Trưởng phòng / Phó Giám đốc / Giám đốc – Đơn vị]** *(cao hơn vị trí hiện tại 01 bậc)*.  
 >
 > - **Thời gian:** `[Giờ:Phút]`, ngày `[DD/MM/YYYY]` *(Thời lượng dự kiến: 60 phút)*  
 > - **Hình thức / Địa điểm:** `[Trực tiếp tại ... / Trực tuyến qua đường dẫn bảo mật]`  
@@ -387,7 +395,7 @@
 >
 > Kính gửi anh/chị **[Tên thành viên Hội đồng]**,  
 >
-> Hệ thống đã hoàn tất thiết lập phiên phỏng vấn hành vi **60 phút** đánh giá trọn bộ **5 Năng lực Lãnh đạo** cho ứng viên **[Họ tên]** ở cấp vị trí **[Nhân viên tiềm năng / Quản lý / Lãnh đạo cấp trung]**.  
+> Hệ thống đã hoàn tất thiết lập phiên phỏng vấn hành vi **60 phút** đánh giá trọn bộ **5 Năng lực Lãnh đạo** cho ứng viên **[Họ tên]** hướng tới vị trí mục tiêu **[Phó phòng / Trưởng phòng / Phó Giám đốc / Giám đốc]** *(+1 bậc so với vị trí hiện tại)*.  
 >
 > - **Lịch phỏng vấn:** `[Giờ:Phút, DD/MM/YYYY]`  
 > - **Tài liệu đã sẵn sàng:** Hồ sơ ứng viên · Kịch bản 05 câu hỏi mở màn BEI + 20 câu hỏi đuổi chuyên gia · Bảng neo chấm điểm BARS 1–5 chuẩn cấp vị trí.  
@@ -403,7 +411,7 @@
 >
 > Thân gửi anh/chị **[Họ tên cán bộ]**,  
 >
-> Cảm ơn anh/chị đã tham dự chương trình đánh giá năng lực **[VietinBank Next Gen / Top 500 / Quy hoạch vị trí]**. Với tinh thần **Công khai – Minh bạch – Phát triển con người**, Khối Nhân sự trân trọng gửi tới anh/chị **Báo cáo Hồ sơ 5 Năng lực Lãnh đạo** cùng **Gợi ý Kế hoạch Phát triển Cá nhân (IDP)**.  
+> Cảm ơn anh/chị đã tham dự phiên đánh giá năng lực cho vị trí mục tiêu **[Phó phòng / Trưởng phòng / Phó Giám đốc / Giám đốc]**. Với tinh thần **Công khai – Minh bạch – Phát triển con người**, Khối Nhân sự trân trọng gửi tới anh/chị **Báo cáo Hồ sơ 5 Năng lực Lãnh đạo** cùng **Gợi ý Kế hoạch Phát triển Cá nhân (IDP)**.  
 >
 > - **Điểm mạnh nổi bật:** `[Top 2 năng lực xuất sắc]`  
 > - **Trọng tâm phát triển tiếp theo:** `[Top 2 năng lực cần bồi đắp]`  

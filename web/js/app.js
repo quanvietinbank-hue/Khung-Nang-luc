@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_KEY = 'vtb_bei_studio_state_v1';
+  const STORAGE_KEY = 'vtb_bei_studio_state_v2';
 
   // Official VietinBank-inspired harmonious coin SVG emblem
   const VTB_LOGO_SVG = `
@@ -43,7 +43,7 @@
         candidateName: '',
         currentRole: '',
         businessUnit: 'Khách hàng Doanh nghiệp (KHDN)',
-        assessmentPurpose: 'Quy hoạch VietinBank Next Gen',
+        assessmentPurpose: 'Trưởng phòng (Hiện tại: Phó phòng → +1 bậc)',
         kpiRating: 'A+',
         cvFileName: ''
       },
@@ -581,6 +581,7 @@
                   <div class="position-card ${selected ? 'selected' : ''}" data-select-pos="${code}" role="button" tabindex="0">
                     <div><span class="badge ${code === 'LDCT' ? 'badge-solid-blue' : code === 'QL' ? 'badge-blue' : 'badge-neutral'}">${p.badge}</span></div>
                     <h3 style="color:var(--vtb-blue-dark);">${p.title}</h3>
+                    <div class="text-xs font-bold" style="color:var(--vtb-red);">↑ Lộ trình (+1 bậc): ${p.ladder}</div>
                     <p class="text-sm text-secondary" style="margin:0;"><strong>Đối tượng:</strong> ${p.audience}</p>
                     <p class="text-xs text-muted" style="margin:0; padding-top:0.5rem; border-top:1px dashed var(--border-light);">
                       <strong>Phạm vi hành vi săn tìm:</strong> ${p.scope}
@@ -633,17 +634,13 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="inp-purpose">Mục đích đánh giá</label>
+              <label class="form-label" for="inp-purpose">Vị trí mục tiêu phỏng vấn (Cao hơn vị trí hiện tại 01 bậc) *</label>
               <select class="form-control" id="inp-purpose">
-                ${[
-                  'Quy hoạch VietinBank Next Gen',
-                  'Quy hoạch VietinBank Top 500',
-                  'Bổ nhiệm / Bổ nhiệm lại',
-                  'Tuyển dụng bên ngoài'
-                ]
+                ${(pos.targetRoles || [])
                   .map((m) => `<option value="${m}" ${d.assessmentPurpose === m ? 'selected' : ''}>${m}</option>`)
                   .join('')}
               </select>
+              <span class="text-xs text-muted">Luôn cao hơn 01 bậc: Nhân viên → Phó phòng → Trưởng phòng → Phó Giám đốc → Giám đốc</span>
             </div>
             <div class="form-group">
               <label class="form-label" for="inp-kpi">Xếp loại KPI gần nhất (để vẽ Ma trận 9 ô)</label>
@@ -1343,7 +1340,7 @@
           <div class="config-grid mt-3" style="font-size:0.86rem;">
             <div><span class="text-muted">Ứng viên:</span> <strong>${escapeHtml(s.candidateName)}</strong> (${escapeHtml(s.id)})</div>
             <div><span class="text-muted">Vị trí đánh giá:</span> <strong>${pos.title}</strong></div>
-            <div><span class="text-muted">Chương trình:</span> <strong>${escapeHtml(s.assessmentPurpose)}</strong></div>
+            <div><span class="text-muted">Vị trí mục tiêu (+1 bậc):</span> <strong>${escapeHtml(s.assessmentPurpose)}</strong></div>
             <div><span class="text-muted">Đơn vị / Mảng:</span> <strong>${escapeHtml(s.businessUnit)}</strong></div>
             <div><span class="text-muted">Xếp loại KPI gần nhất:</span> <strong>${escapeHtml(s.kpiRating)}</strong></div>
             <div><span class="text-muted">Điểm TB 5 NL Lãnh đạo:</span> <strong class="text-blue tabular-nums" style="font-size:1.05rem;">${evalRes.avg.toFixed(2)} / 5.0</strong></div>
@@ -1862,7 +1859,12 @@
     // Setup View: 3-position selector & inputs
     document.querySelectorAll('[data-select-pos]').forEach((card) => {
       card.onclick = () => {
-        state.setupDraft.targetPosition = card.dataset.selectPos;
+        const nextPos = card.dataset.selectPos;
+        state.setupDraft.targetPosition = nextPos;
+        const posObj = window.VTB_DATA.positions[nextPos];
+        if (posObj && posObj.targetRoles && posObj.targetRoles.length > 0) {
+          state.setupDraft.assessmentPurpose = posObj.targetRoles[0];
+        }
         saveState();
         render();
       };

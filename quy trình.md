@@ -131,28 +131,40 @@ Trước khi bắt đầu tạo kịch bản hoặc mở phòng phỏng vấn, n
 
 | Trường Input | Kiểu điều khiển UI | Các giá trị lựa chọn | Bắt buộc | Ảnh hưởng đến Output sinh ra |
 | :--- | :--- | :--- | :-: | :--- |
-| **1. Vị trí phỏng vấn** | 03 Thẻ chọn (Card Selector) theo màu nhận diện VietinBank | - **`NV` – Vị trí Nhân viên** *(Cán bộ/Chuyên viên – Đánh giá tiềm năng lãnh đạo)*<br>- **`QL` – Vị trí Quản lý** *(Cấp III – Phạm vi Phòng/nhóm)*<br>- **`LĐCT` – Vị trí Lãnh đạo cấp trung** *(Cấp II – Phạm vi Đơn vị & Ngân hàng)* | **Có** | Khóa đúng bộ khung hành vi mục tiêu, độ khó câu hỏi mở màn, chiều sâu câu hỏi đuổi và bộ neo chấm điểm BARS 1–5 tương ứng. |
+| **1. Cấp bậc hiện tại của ứng viên** | 03 Thẻ chọn (Card Selector) theo màu nhận diện VietinBank | - **`NV` – Nhân viên / Chuyên viên** *(Cấp IV/V → ứng tuyển/quy hoạch lên **Phó phòng**)*<br>- **`QL` – Quản lý hiện tại** *(Cấp III: **Phó phòng** → **Trưởng phòng**, hoặc **Trưởng phòng** → **Phó Giám đốc**)*<br>- **`LĐCT` – Lãnh đạo cấp trung hiện tại** *(Cấp II: **Phó Giám đốc** → **Giám đốc**)* | **Có** | Khóa đúng bộ khung hành vi, độ khó câu hỏi mở màn, chiều sâu câu hỏi đuổi và tự động lọc **Vị trí mục tiêu phỏng vấn (+1 bậc)**. |
 | **2. Phạm vi năng lực** | Preset mặc định (có thể mở rộng) | - **Gói chuẩn 60 phút: 5 Năng lực Lãnh đạo** *(Mặc định)*<br>- Tùy chọn mở rộng: 5 Năng lực Lãnh đạo + kiểm chứng chéo 5 Năng lực Cốt lõi | **Có** | Bảo đảm toàn bộ 5 Năng lực Lãnh đạo đều được phân bổ thời lượng hợp lý trong 1 giờ. |
 | **3. Thời lượng phỏng vấn** | Time Selector | **60 phút (Mặc định – 1 giờ)** *(có thể tùy chỉnh 45 / 60 / 90 phút)* | **Có** | Tự động kích hoạt bộ phân bổ thời gian (Time-boxing) 10 phút/năng lực và cảnh báo tiến độ trên màn hình phỏng vấn. |
 | **4. Mảng nghiệp vụ / Đơn vị** | Dropdown | KHDN · KHBL · Phê duyệt tín dụng · Vận hành · Quản lý rủi ro · CNTT & Dữ liệu · Nhân sự/Tài chính · Chi nhánh | Tùy chọn | Cá nhân hóa ngữ cảnh ví dụ (ví dụ: thẩm định tín dụng, chuyển đổi số iPay/eFAST, chỉ tiêu huy động/dư nợ). |
-| **5. Mục đích đánh giá** | Radio Button | Tuyển dụng mới · Quy hoạch *Next Gen / Top 500* · Bổ nhiệm/Bổ nhiệm lại | Tùy chọn | Điều chỉnh ngưỡng điểm khuyến nghị đầu ra (*Ready Now / Ready Soon*). |
+| **5. Vị trí mục tiêu phỏng vấn** *(Luôn cao hơn vị trí hiện tại 01 bậc)* | Dropdown động (tự động ràng buộc +1 bậc theo vị trí hiện tại) | - **Phó phòng** *(khi hiện tại là Nhân viên / Chuyên viên)*<br>- **Trưởng phòng** *(khi hiện tại là Phó phòng)*<br>- **Phó Giám đốc** *(khi hiện tại là Trưởng phòng)*<br>- **Giám đốc** *(khi hiện tại là Phó Giám đốc)* | **Có** | Xác định chính xác chức danh mục tiêu ở bậc cao hơn liền kề (+1 bậc), tự động hiệu chỉnh tiêu chuẩn neo BARS 1–5 và câu chữ báo cáo khuyến nghị bổ nhiệm/quy hoạch. |
 | **6. Hồ sơ ứng viên (CV / KPI)** | File Upload (PDF/DOCX) | Tải CV, Portfolio hoặc bản tự đánh giá năng lực | Tùy chọn | AI Co-pilot trích xuất các dự án nổi bật để ghép thẳng vào câu hỏi mở màn & câu hỏi chống làm màu. |
+
+#### Quy tắc Bắt buộc: Vị trí Mục tiêu Phỏng vấn luôn cao hơn Vị trí Hiện tại 01 Bậc (+1 Level Ladder)
+
+Hệ thống cưỡng chế logic **thăng tiến liền kề (+1 bậc)** ngay tại tầng giao diện và API để đảm bảo mọi buổi phỏng vấn đều đánh giá đúng năng lực cho nấc thang tiếp theo trong lộ trình công danh VietinBank:
+
+| STT | Nhóm Input chọn trên Web | Vị trí hiện tại của ứng viên | Vị trí mục tiêu phỏng vấn (+1 bậc) | Cấp Khung Năng lực đối chiếu |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | `NV` – Nhân viên / Chuyên viên | **Nhân viên / Chuyên viên** *(Cấp IV/V)* | **Phó phòng** *(và tương đương)* | 5 Năng lực Lãnh đạo (Ngưỡng tiềm năng lên Quản lý Cấp III) |
+| **2** | `QL` – Quản lý | **Phó phòng** *(Cấp III)* | **Trưởng phòng** *(và tương đương)* | 5 Năng lực Lãnh đạo cấp **Quản lý (Cấp III)** |
+| **3** | `QL` – Quản lý | **Trưởng phòng** *(Cấp III)* | **Phó Giám đốc** *(CN / Trung tâm / ĐVSN / Khối)* | 5 Năng lực Lãnh đạo tiệm cận **Lãnh đạo cấp trung (Cấp II)** |
+| **4** | `LĐCT` – Lãnh đạo cấp trung | **Phó Giám đốc** *(Cấp II)* | **Giám đốc** *(CN / Trung tâm / ĐVSN)* | 5 Năng lực Lãnh đạo cấp **Lãnh đạo cấp trung (Cấp II)** |
 
 ```mermaid
 flowchart LR
-    IN["INPUT NGƯỜI DÙNG<br/>1. Vị trí: NV / QL / LĐCT<br/>2. Phạm vi: 5 Năng lực Lãnh đạo<br/>3. Thời lượng: 60 phút<br/>4. Đơn vị & CV (tùy chọn)"] --> ENG["SKILL ENGINE<br/>vietinbank-behavioral-interview<br/>• Khóa bộ hành vi đúng cấp bậc<br/>• Chia Time-box 10 phút/năng lực<br/>• Sinh Lead BEI + 4 Câu hỏi đuổi"]
+    IN["INPUT NGƯỜI DÙNG<br/>1. Cấp hiện tại: NV / QL / LĐCT<br/>2. Vị trí mục tiêu (+1 bậc):<br/>Phó phòng / Trưởng phòng /<br/>Phó Giám đốc / Giám đốc<br/>3. Thời lượng: 60 phút (5 NL LĐ)"] --> ENG["SKILL ENGINE<br/>vietinbank-behavioral-interview<br/>• Khóa quy tắc +1 bậc liền kề<br/>• Chia Time-box 10 phút/năng lực<br/>• Sinh Lead BEI + 4 Câu hỏi đuổi"]
     ENG --> OUT1["OUTPUT 1<br/>Bảng Câu hỏi Phỏng vấn 60 phút<br/>(5 Năng lực Lãnh đạo + Câu hỏi đuổi)"]
-    ENG --> OUT2["OUTPUT 2<br/>Bảng Gợi ý Chấm điểm Hành vi<br/>(BARS 1–5 đúng cấp vị trí + Cờ đỏ)"]
+    ENG --> OUT2["OUTPUT 2<br/>Bảng Gợi ý Chấm điểm Hành vi<br/>(BARS 1–5 theo vị trí mục tiêu + Cờ đỏ)"]
 ```
 
 **Cấu trúc Payload JSON chuẩn (cho đội Frontend/Backend triển khai API `POST /api/interviews/generate-guide`):**
 ```json
 {
-  "targetPosition": "NV | QL | LDCT",
+  "currentLevelGroup": "NV | QL | LDCT",
+  "currentRole": "NHAN_VIEN | PHO_PHONG | TRUONG_PHONG | PHO_GIAM_DOC",
+  "targetInterviewPosition": "PHO_PHONG | TRUONG_PHONG | PHO_GIAM_DOC | GIAM_DOC",
   "competencyScope": "5_LEADERSHIP_COMPETENCIES",
   "durationMinutes": 60,
-  "businessUnit": "Chi nhánh / KHDN / TSC",
-  "assessmentPurpose": "RECRUITMENT | NEXT_GEN | TOP_500 | APPOINTMENT"
+  "businessUnit": "Chi nhánh / KHDN / TSC"
 }
 ```
 
@@ -320,7 +332,7 @@ flowchart LR
    - Chuẩn hóa các component đặc thù: *Thẻ Hành vi 1–5 (BARS Stepper)*, *Huy hiệu Cờ đỏ Văn hóa (Red Flag Badge)*, *Khung Ghi chép 5 ô STAR-L*, *Biểu đồ Mạng nhện 10 Năng lực (Competency Radar Chart)*, *Lưới Ma trận 9 ô*.
 3. **Thiết kế 06 Màn hình Cốt lõi:**
    - **Màn hình 1 – Dashboard Tổng quan Chiến dịch:** Thống kê số lượng ứng viên QL/LĐCT, tiến độ phỏng vấn, phân bố điểm năng lực theo đơn vị, cảnh báo phiên cần hiệu chỉnh.
-   - **Màn hình 2 – Thiết lập Input Vị trí & Ma trận Kịch bản Phỏng vấn 60 Phút:** Cho phép chọn trực tiếp **03 vị trí đầu vào (`Nhân viên` / `Quản lý` / `Lãnh đạo cấp trung`)**, mảng nghiệp vụ, mục đích đánh giá và tải CV/Portfolio; tự động sinh **Output 1 (Bảng câu hỏi tối ưu 60 phút đi qua trọn vẹn 5 Năng lực Lãnh đạo + 4 câu hỏi đuổi/năng lực)** và cho phép Hội đồng ghim/tùy chỉnh câu hỏi trước giờ G.
+   - **Màn hình 2 – Thiết lập Input Vị trí & Ma trận Kịch bản Phỏng vấn 60 Phút:** Cho phép chọn trực tiếp **03 cấp hiện tại (`Nhân viên` / `Quản lý` / `Lãnh đạo cấp trung`)**, chọn **Vị trí mục tiêu phỏng vấn luôn cao hơn 01 bậc (`Phó phòng` / `Trưởng phòng` / `Phó Giám đốc` / `Giám đốc`)**, mảng nghiệp vụ và tải CV/Portfolio; tự động sinh **Output 1 (Bảng câu hỏi tối ưu 60 phút đi qua trọn vẹn 5 Năng lực Lãnh đạo + 4 câu hỏi đuổi/năng lực)** và cho phép Hội đồng ghim/tùy chỉnh câu hỏi trước giờ G.
    - **Màn hình 3 – Phòng Phỏng vấn Hành vi (Live Interview Studio – 3 cột):**
      - *Cột trái:* Thanh tiến độ **Time-boxing 60 phút** (5–50–5, cảnh báo vàng ở phút thứ 8/10 của mỗi năng lực) + danh sách 5 Năng lực Lãnh đạo + thanh kiểm tra đã đủ S-T-A-R-L hay chưa.
      - *Cột giữa:* Trình ghi chép nhanh theo thẻ STAR-L (hỗ trợ gỡ băng giọng nói Speech-to-Text tiếng Việt) + **Khung AI Co-pilot** đề xuất câu hỏi đuổi *Funneling / Probing / Tôi hóa / Failure Flip* theo ngữ cảnh thực tế.
@@ -429,7 +441,9 @@ erDiagram
     }
     INTERVIEW_SESSION {
         uuid id PK
-        string target_level "NV | QL | LDCT"
+        string current_level_group "NV | QL | LDCT"
+        string current_role "NHAN_VIEN | PHO_PHONG | TRUONG_PHONG | PHO_GIAM_DOC"
+        string target_interview_position "PHO_PHONG | TRUONG_PHONG | PHO_GIAM_DOC | GIAM_DOC"
         int duration_minutes "Default 60"
         string scope "5_LEADERSHIP | FULL_10"
         string mode "LIVE_COPILOT | AI_SCREENING"
