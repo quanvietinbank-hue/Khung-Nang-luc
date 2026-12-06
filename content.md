@@ -1,5 +1,6 @@
 # HỆ THỐNG NỘI DUNG CHI TIẾT TRANG WEB (WEBSITE CONTENT & UX COPYWRITING BLUEPRINT)
-## NỀN TẢNG PHỎNG VẤN HÀNH VI & ĐÁNH GIÁ NĂNG LỰC LÃNH ĐẠO VIETINBANK
+## PHẦN MỀM PHỎNG VẤN THĂNG TIẾN THEO KHUNG NĂNG LỰC VIETINBANK
+*(Đánh giá năng lực tiềm năng của cán bộ đáp ứng vị trí mục tiêu cao hơn 01 bậc liền kề)*
 
 > **Vai trò biên soạn:** Senior Copywriter & UX Writer (20+ năm kinh nghiệm truyền thông thương hiệu Ngân hàng & sản phẩm số Doanh nghiệp).  
 > **Tài liệu gốc đối chiếu:** [quy trình.md](file:///c:/Khung%20Nang%20Luc/quy%20tr%C3%ACnh.md) · *Sổ tay Khung Năng lực Cốt lõi và Lãnh đạo (10/2025)* · *Sổ tay Nhân sự (07/2026)* · *Sổ tay Văn hóa Doanh nghiệp (05/2024)*.  
@@ -60,10 +61,10 @@
 ### 3.1. Khu vực Giới thiệu Thương hiệu (Bên trái – Nền Gradient `#005993` → `#003B66`)
 - **Nhãn nhỏ (Eyebrow Tag):** `VIETINBANK TALENT ASSESSMENT · TOP 500 & NEXT GEN`
 - **Tiêu đề chính (H1):**  
-  **Kiến tạo Đội ngũ Dẫn dắt.**  
-  **Đánh giá Năng lực bằng Bằng chứng Hành vi.**
+  **Phỏng vấn Thăng tiến Chuẩn mực.**  
+  **Đánh giá Năng lực Tiềm năng cho Vị trí Cao hơn 01 Bậc.**
 - **Mô tả phụ (Sub-headline):**  
-  Nền tảng phỏng vấn hành vi chuẩn hóa theo phương pháp **BEI – STAR-L** và **Khung Năng lực Cốt lõi & Lãnh đạo VietinBank**, giúp Hội đồng nhận diện chính xác nhân tài quản lý và lãnh đạo cấp trung một cách **khách quan, minh bạch và nhất quán** trong đúng **60 phút**.
+  Phần mềm phỏng vấn thăng tiến theo **Khung Năng lực Lãnh đạo VietinBank** và phương pháp **BEI – STAR-L**, giúp Hội đồng đánh giá chính xác tiềm năng của cán bộ đáp ứng **nấc thang quản lý/lãnh đạo liền kề (+1 bậc)** (*Nhân viên → Phó phòng → Trưởng phòng → Phó Giám đốc → Giám đốc*) một cách **khách quan, minh bạch** trong **60 phút** — tích hợp **nhập file ghi âm tự động chấm điểm AI**.
 - **03 Điểm giá trị nổi bật (Feature Highlights):**
   1. **Chuẩn hóa 100% theo Khung Năng lực VietinBank:** Tích hợp trọn vẹn 5 Năng lực Lãnh đạo, 5 Năng lực Cốt lõi, thang điểm BARS 1–5 và bộ chuẩn mực Văn hóa Doanh nghiệp.
   2. **Tối ưu Phiên Phỏng vấn 60 Phút (5 – 50 – 5):** Tự động sinh câu hỏi mở màn BEI và bộ câu hỏi đuổi chuyên gia theo đúng cấp vị trí: *Nhân viên, Quản lý hoặc Lãnh đạo cấp trung*.
@@ -151,14 +152,22 @@
 - **2. Phạm vi & Thời lượng chuẩn:**
   - *Phạm vi mặc định (Đã chọn):* `Trọn bộ 5 Năng lực Lãnh đạo VietinBank` *(Tầm nhìn chiến lược · Phát triển đội ngũ · Đổi mới sáng tạo · Cân bằng rủi ro và phát triển · Chuyển đổi số)*.
   - *Thời lượng mục tiêu:* `60 phút (1 giờ)` — *Phân bổ tối ưu 5' Mở màn + 10' × 5 Năng lực + 5' Chốt phiên*.
-- **3. Thông tin bối cảnh & Vị trí Mục tiêu Phỏng vấn (+1 Bậc):**
-  - `Mảng nghiệp vụ / Đơn vị:` *(Dropdown: Khách hàng Doanh nghiệp · Khách hàng Bán lẻ · Phê duyệt Tín dụng · Vận hành · Quản lý Rủi ro · CNTT & Dữ liệu · Tài chính/Nhân sự · Chi nhánh tổng hợp)*
-  - **`Vị trí mục tiêu phỏng vấn (Cao hơn vị trí hiện tại 01 bậc):`** *(Dropdown động tự động khóa theo quy tắc +1 bậc)*
-    - `Phó phòng` *(Tự động chọn khi ứng viên hiện là **Nhân viên / Chuyên viên**)*
-    - `Trưởng phòng` *(Khi ứng viên hiện là **Phó phòng**)*
-    - `Phó Giám đốc` *(Khi ứng viên hiện là **Trưởng phòng**)*
-    - `Giám đốc` *(Tự động chọn khi ứng viên hiện là **Phó Giám đốc**)*
-    - *Dòng giải thích nhỏ dưới dropdown (Helper text):* `Quy tắc VietinBank: Vị trí mục tiêu phỏng vấn luôn cao hơn vị trí hiện tại đúng 01 bậc liền kề (Nhân viên → Phó phòng → Trưởng phòng → Phó Giám đốc → Giám đốc).`
+- **3. Thông tin Ứng viên, Chức danh hiện tại (Droplist), Xếp loại KPI & Vị trí Mục tiêu (+1 Bậc):**
+  - `Họ và tên ứng viên *` *(Placeholder: `VD: Nguyễn Văn Minh`)*
+  - **`Chức danh hiện tại *` (Droplist 4 chức danh chuẩn):**
+    - `Nhân viên` *(→ Tự động khóa vị trí mục tiêu: **Phó phòng**)*
+    - `Phó phòng` *(→ Tự động khóa vị trí mục tiêu: **Trưởng phòng**)*
+    - `Trưởng phòng` *(→ Tự động khóa vị trí mục tiêu: **Phó Giám đốc**)*
+    - `Phó Giám đốc` *(→ Tự động khóa vị trí mục tiêu: **Giám đốc**)*
+  - **`Vị trí mục tiêu phỏng vấn (Cao hơn vị trí hiện tại 01 bậc) *`** *(Tự động đồng bộ +1 bậc theo Chức danh hiện tại)*
+    - *Helper text:* `Quy tắc Phỏng vấn Thăng tiến VietinBank: Luôn đánh giá năng lực tiềm năng đáp ứng vị trí cao hơn đúng 01 bậc liền kề (Nhân viên → Phó phòng → Trưởng phòng → Phó Giám đốc → Giám đốc).`
+  - `Mảng nghiệp vụ / Đơn vị hiện tại:` *(Dropdown: Khách hàng Doanh nghiệp · Khách hàng Bán lẻ · Chi nhánh Tổng hợp · Phê duyệt Tín dụng · Quản lý Rủi ro · Vận hành · CNTT & Dữ liệu · Tài chính/Nhân sự TSC)*
+  - **`Xếp loại mức độ hoàn thành KPI gần nhất (để vẽ Ma trận 9 ô):`**
+    - `A++ — Hoàn thành xuất sắc vượt trội`
+    - `A+ — Hoàn thành xuất sắc`
+    - `A — Hoàn thành tốt`
+    - `B — Hoàn thành`
+    - `C — Chưa hoàn thành`
   - `Hồ sơ ứng viên (Tùy chọn):` *Kéo thả file CV, Portfolio hoặc Tóm tắt thành tích (PDF/DOCX, tối đa 10MB). Dữ liệu được tự động ẩn danh thông tin định danh cá nhân (PII) trước khi xử lý.*
 - **Nút hành động chính (Full-brand CTA – `#005993`):** `Sinh Bảng Câu hỏi 60 Phút & Bảng Chấm điểm BARS →`
 
@@ -246,6 +255,13 @@
 - **Tiêu đề:** `Hành vi Chuẩn Cần Săn tìm — [Vị trí Input]`
 - **Nút gắn thẻ nhanh cạnh mỗi hành vi:** `[✓ Có bằng chứng]` · `[? Chưa rõ]` · `[⚑ Cờ đỏ]`
 - **Thanh công cụ dưới cùng:** `Lưu nháp` · `Chuyển năng lực tiếp theo →` · `Hoàn tất 60' & Chấm điểm Độc lập`
+
+### 7.4. Khu vực Nhập File Ghi âm & Tự động Chấm điểm Theo Khung Năng lực (Audio Auto-Scoring Card)
+- **Tiêu đề khối:** `🎙️ Nhập File Ghi âm Phỏng vấn — Tự động Gỡ băng & Chấm điểm Theo Khung Năng lực`
+- **Phụ đề:** `Tải lên bản ghi âm buổi phỏng vấn (.mp3, .wav, .m4a, .webm). Hệ thống sẽ tự động ẩn danh PII, gỡ băng tiếng Việt, trích xuất bằng chứng STAR-L cho 5 Năng lực Lãnh đạo và đề xuất điểm BARS 1–5 tương ứng vị trí mục tiêu (+1 bậc) để Hội đồng kiểm duyệt.`
+- **Nút hành động:** `📂 Chọn file ghi âm (.mp3/.wav/.m4a)` · `🎧 Dùng file ghi âm mẫu (Demo)` · `⚡ Phân tích Ghi âm & Tự động Chấm điểm BARS`
+- **Thông báo tiến trình 4 bước:** `1/4 Đang ẩn danh PII & gỡ băng ASR...` → `2/4 Đang trích xuất 5 mảnh ghép STAR-L...` → `3/4 Đang đối chiếu Khung Năng lực +1 bậc & quét Cờ đỏ...` → `4/4 Hoàn tất đề xuất điểm BARS 1–5!`
+- **Nhãn minh bạch Human-in-the-Loop:** `Điểm AI đề xuất từ bản ghi âm luôn đính kèm trích dẫn nguyên văn. Thành viên Hội đồng giữ 100% quyền rà soát và điều chỉnh điểm trước khi nộp chính thức.`
 
 ---
 

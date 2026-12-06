@@ -17,15 +17,16 @@ Skill này chuẩn hóa quy trình phỏng vấn sự kiện hành vi (**Behavio
 
 ---
 
-## 1. Phạm vi, Input Đầu vào & Đối tượng Áp dụng
+## 1. Phạm vi, Định vị Phỏng vấn Thăng tiến (+1 Bậc) & Đối tượng Áp dụng
 
-Áp dụng cho đánh giá tuyển dụng, quy hoạch, bổ nhiệm và Assessment Center (bao gồm các chương trình **VietinBank Next Gen** & **VietinBank Top 500**) với **03 cấp vị trí đầu vào (Input)**:
+Skill này phục vụ **Phần mềm Phỏng vấn Thăng tiến theo Khung Năng lực VietinBank**: sử dụng **Khung Năng lực Lãnh đạo** để đánh giá năng lực tiềm năng của cán bộ đáp ứng **vị trí mục tiêu cao hơn đúng 01 bậc liền kề** so với chức danh hiện tại (hỗ trợ chấm điểm trực tiếp lẫn **chấm điểm tự động từ file ghi âm / bản gỡ băng phỏng vấn**):
 
-| Vị trí Input | Nhóm chức danh theo Sổ tay Khung Năng lực | Phạm vi đánh giá chuẩn & Gói 60 phút (5 Năng lực Lãnh đạo) |
+| Chức danh hiện tại (Droplist) | Vị trí mục tiêu phỏng vấn (+1 bậc) | Nhóm Khung Năng lực & Gói 60 phút (5 Năng lực Lãnh đạo) |
 | :--- | :--- | :--- |
-| **Nhân viên (NV – Cấp IV/V)** | Cán bộ nghiệp vụ, Chuyên viên, Nhân viên ứng tuyển hoặc đánh giá tiềm năng kế cận (*Next Gen*) | Chuẩn Sổ tay áp dụng 5 KNL Cốt lõi; khi chọn đánh giá trong phạm vi **5 Năng lực Lãnh đạo (60 phút)** sẽ đo lường ở mức **tiềm năng tiền quản lý** (phạm vi cá nhân, nhóm nhỏ, sáng kiến tác nghiệp). |
-| **Quản lý (QL – Cấp III)** | Trưởng/Phó phòng thuộc Chi nhánh, ĐVSN; Trưởng/Phó phòng/Ban nghiệp vụ thuộc Trung tâm hoặc Đơn vị tương đương tại TSC | **Gói 60 phút:** 5 Năng lực Lãnh đạo (25 hành vi cấp QL – phạm vi **Phòng/nhóm**). Mở rộng Assessment Center: đủ 10 năng lực / 40 hành vi. |
-| **Lãnh đạo cấp trung (LĐCT – Cấp II)** | Phó Giám đốc Khối; Trưởng/Phó Phòng/Ban thuộc TSC; Giám đốc/Phó Giám đốc Trung tâm thuộc TSC; Giám đốc/Phó Giám đốc ĐVSN; Giám đốc/Phó Giám đốc Chi nhánh & tương đương | **Gói 60 phút:** 5 Năng lực Lãnh đạo (25 hành vi cấp LĐCT – phạm vi **Đơn vị & Ngân hàng**). Mở rộng Assessment Center: đủ 10 năng lực / 40 hành vi. |
+| **Nhân viên** *(Cấp IV/V)* | **Phó phòng** *(và tương đương)* | Chuẩn Sổ tay áp dụng 5 KNL Cốt lõi; khi phỏng vấn thăng tiến lên **Phó phòng** (60 phút) đánh giá **5 Năng lực Lãnh đạo** ở ngưỡng tiềm năng tiền quản lý. |
+| **Phó phòng** *(Cấp III)* | **Trưởng phòng** *(và tương đương)* | **Gói 60 phút:** 5 Năng lực Lãnh đạo (25 hành vi cấp **Quản lý – Cấp III**, phạm vi Phòng/nhóm). |
+| **Trưởng phòng** *(Cấp III)* | **Phó Giám đốc** *(CN / Trung tâm / ĐVSN / Khối)* | **Gói 60 phút:** 5 Năng lực Lãnh đạo (phạm vi điều hành đa phòng, tiệm cận **LĐCT – Cấp II**). |
+| **Phó Giám đốc** *(Cấp II)* | **Giám đốc** *(CN / Trung tâm / ĐVSN)* | **Gói 60 phút:** 5 Năng lực Lãnh đạo (25 hành vi cấp **Lãnh đạo cấp trung – Cấp II**, phạm vi Đơn vị & Ngân hàng). |
 
 > **Tài liệu tham chiếu chi tiết (chỉ đọc khi cần tra cứu hành vi hoặc bộ câu hỏi đầy đủ):**
 > - Ma trận 10 năng lực × 40 hành vi chuẩn, thang đo BARS 1–5 & Cờ đỏ Văn hóa: [competency-matrix.md](./references/competency-matrix.md)

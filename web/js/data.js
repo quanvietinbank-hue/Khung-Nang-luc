@@ -8,14 +8,35 @@
    ========================================================================== */
 
 window.VTB_DATA = {
+  promotionLadder: [
+    { currentTitle: 'Nhân viên', targetTitle: 'Phó phòng', levelCode: 'NV', label: 'Phó phòng (Hiện tại: Nhân viên → +1 bậc)' },
+    { currentTitle: 'Phó phòng', targetTitle: 'Trưởng phòng', levelCode: 'QL', label: 'Trưởng phòng (Hiện tại: Phó phòng → +1 bậc)' },
+    { currentTitle: 'Trưởng phòng', targetTitle: 'Phó Giám đốc', levelCode: 'QL', label: 'Phó Giám đốc (Hiện tại: Trưởng phòng → +1 bậc)' },
+    { currentTitle: 'Phó Giám đốc', targetTitle: 'Giám đốc', levelCode: 'LDCT', label: 'Giám đốc (Hiện tại: Phó Giám đốc → +1 bậc)' }
+  ],
+
+  kpiRatings: [
+    { code: 'A++', label: 'A++ — Hoàn thành xuất sắc vượt trội' },
+    { code: 'A+', label: 'A+ — Hoàn thành xuất sắc' },
+    { code: 'A', label: 'A — Hoàn thành tốt' },
+    { code: 'B', label: 'B — Hoàn thành' },
+    { code: 'C', label: 'C — Chưa hoàn thành' }
+  ],
+
+  sampleAudioTranscripts: {
+    NV: `[05:12 - Tầm nhìn chiến lược] Năm qua phòng nhận chỉ tiêu huy động tăng 20%. Tôi trực tiếp phân loại 85 khách hàng ưu tiên thành 3 nhóm theo chu kỳ dòng tiền, lập kế hoạch tiếp cận từng tuần và chủ động điều chỉnh kịch bản khi lãi suất biến động. Kết quả tôi đạt 124% chỉ tiêu cá nhân và rút ra bài học cần dự báo trước 45 ngày.\n[16:05 - Phát triển đội ngũ] Khi phòng tiếp nhận 2 chuyên viên mới gặp lỗi hồ sơ tới 30%, tôi trực tiếp hướng dẫn từng bước quy trình thẩm định thay vì làm hộ, góp ý thẳng thắn tích cực cuối mỗi ngày. Sau 6 tuần, cả 2 bạn tự xử lý độc lập và tỷ lệ lỗi giảm xuống dưới 5%.\n[26:40 - Đổi mới sáng tạo] Nhận thấy khâu đối chiếu chứng từ mất 45 phút/hồ sơ, tôi chủ động đề xuất mẫu checklist tự động trên Excel và thuyết phục Trưởng phòng thử nghiệm. Giải pháp giúp tiết kiệm 35% thời gian xử lý toàn phòng.\n[36:20 - Cân bằng rủi ro và phát triển] Cuối quý II có khách hàng lớn yêu cầu giải ngân gấp nhưng thiếu chứng từ chứng minh mục đích sử dụng vốn. Tôi kiên quyết tuân thủ quy định không làm tắt, đồng thời trực tiếp hỗ trợ khách hàng hoàn thiện hồ sơ hợp lệ trong 24 giờ nên vẫn giải ngân an toàn 100% và chia sẻ cảnh báo lại cho đồng nghiệp.\n[46:10 - Chuyển đổi số] Tôi tự học Power BI và công cụ AI nội bộ bảo mật để phân tích danh mục khách hàng ngủ đông, tuyệt đối không đưa thông tin khách hàng ra ngoài, giúp kích hoạt lại 42 tài khoản iPay và hướng dẫn lại cho 4 đồng nghiệp trong phòng.`,
+    QL: `[05:30 - Tầm nhìn chiến lược] Đầu năm 2026, Ban Giám đốc giao phòng KHDN tăng trưởng dư nợ 18%. Tôi trực tiếp phân tích dữ liệu ngành địa bàn, chuyển hóa thành kế hoạch hành động cho 12 cán bộ, truyền thông rõ mục tiêu chiến lược và theo dõi pipeline hàng tuần. Khi thị trường biến động quý III, tôi điều chỉnh cơ cấu sang nhóm doanh nghiệp FDI, đạt 115% kế hoạch năm.\n[15:45 - Phát triển đội ngũ] Tôi nhận diện 3 cán bộ có khoảng trống kỹ năng thẩm định và 2 cán bộ tiềm năng. Tôi thiết kế lộ trình coaching 1-1 trong 4 tháng, đề xuất cấp trên cho 2 bạn tham gia Next Gen và ghi nhận thành tích minh bạch. Kết quả tỷ lệ hồ sơ trả lại giảm từ 32% xuống 6%, 2 nhân sự đạt xếp loại A+.\n[26:10 - Đổi mới sáng tạo] Tôi tổ chức họp phản biện không phán xét để tìm điểm nghẽn giải ngân 4,5 ngày. Tôi bảo trợ sáng kiến bộ chứng từ số chia sẻ trước với kế toán doanh nghiệp của nhân viên đề xuất, giúp rút ngắn thời gian giải ngân 30% và nâng điểm hài lòng khách hàng lên 4,8/5.\n[35:50 - Cân bằng rủi ro và phát triển] Trước một thương vụ tín dụng 50 tỷ hấp dẫn nhưng có rủi ro tài sản bảo đảm, tôi khảo sát 3 phương án, lập kế hoạch phòng ngừa rủi ro và thiết lập chốt kiểm soát giải ngân từng đợt theo tiến độ pháp lý. Giao dịch tăng trưởng an toàn 100%, nợ nhóm 2 bằng 0% và tôi đào tạo lại case này cho cả phòng.\n[46:00 - Chuyển đổi số] Tôi dẫn dắt toàn phòng chuyển từ báo cáo Excel thủ công sang dashboard dữ liệu đa chiều, đào tạo 3 cán bộ lớn tuổi sử dụng thành thạo và áp dụng chặt quy tắc bảo mật thông tin số. Thời gian tổng hợp báo cáo giảm 75% và phát hiện sớm 5 khoản vay cần cơ cấu.`,
+    LDCT: `[05:15 - Tầm nhìn chiến lược] Trước xu hướng cạnh tranh CASA và thanh toán số, tôi trực tiếp phân tích dữ liệu thị trường địa bàn, xây dựng kế hoạch trung hạn 3 năm cho Chi nhánh, tái phân bổ nguồn lực giữa 6 phòng nghiệp vụ và truyền thông nhất quán tới toàn thể cán bộ. Kết quả CASA tăng 26%, thu phí tăng 34%, đưa Chi nhánh vào Top 8 toàn hệ thống.\n[16:00 - Phát triển đội ngũ] Tôi triển khai hệ thống đánh giá tiềm năng minh bạch toàn Chi nhánh, kết hợp luân chuyển nghiệp vụ và trao quyền phê duyệt sơ bộ trong hạn mức gắn với checkpoint kiểm soát rủi ro hàng tháng. Trong 2 năm, 5 cán bộ vào diện quy hoạch Next Gen và 3 cán bộ được bổ nhiệm Trưởng/Phó phòng đạt A+.\n[25:55 - Đổi mới sáng tạo] Tôi thẩm định tác động và trực tiếp bảo trợ sáng kiến Tổ tư vấn số lưu động eFAST cho SME, ban hành cơ chế khen thưởng minh bạch và bảo vệ người phản biện tại đơn vị. Tỷ lệ kích hoạt eFAST tăng từ 48% lên 86% sau 6 tháng và được Trụ sở chính nhân rộng toàn Ngân hàng.\n[36:10 - Cân bằng rủi ro và phát triển] Khi tiên phong mở rộng tín dụng xanh ở lĩnh vực mới, tôi xác định ngưỡng khẩu vị rủi ro rõ ràng, lập tổ thẩm định chéo liên phòng và hệ thống cảnh báo sớm EWS. Dư nợ xanh tăng 42% trong khi nợ xấu giữ dưới 0,55%, tôi trực tiếp truyền thông văn hóa quản trị rủi ro hàng quý.\n[46:25 - Chuyển đổi số] Tôi chuyển hóa chương trình chuyển đổi số VietinBank thành kế hoạch Sprint Agile 2 tuần tại đơn vị, yêu cầu mọi quyết định phân bổ hạn mức đều dựa trên dữ liệu đa chiều có hệ thống và đảm bảo hàng rào bảo mật an toàn thông tin. Tốc độ phục vụ khách hàng tăng 30%, chỉ số NPS đạt 92%.`
+  },
+
   positions: {
     NV: {
       code: 'NV',
       badge: 'CẤP IV–V · NEXT GEN / TIỀM NĂNG',
       title: 'Vị trí Nhân viên / Chuyên viên',
       shortTitle: 'Nhân viên (Tiềm năng)',
-      ladder: 'Nhân viên / Chuyên viên → Phó phòng',
-      targetRoles: ['Phó phòng (Hiện tại: Nhân viên / Chuyên viên → +1 bậc)'],
+      ladder: 'Nhân viên → Phó phòng',
+      targetRoles: ['Phó phòng (Hiện tại: Nhân viên → +1 bậc)'],
       audience: 'Cán bộ nghiệp vụ, chuyên viên có tiềm năng quy hoạch/bổ nhiệm lên Phó phòng và tương đương.',
       scope: 'Công việc cá nhân, phối hợp nhóm nhỏ, sáng kiến tác nghiệp và chủ động ứng dụng công nghệ.',
       handbookNote: 'Chuẩn Sổ tay Khung Năng lực VietinBank (Trang 7): Ở vị trí Cán bộ hiện tại, tiêu chuẩn bắt buộc là 5 Năng lực Cốt lõi. Khi chọn phỏng vấn trong phạm vi 5 Năng lực Lãnh đạo, hệ thống tự động hiệu chỉnh độ sâu câu hỏi và thang điểm sang mức độ tiềm năng tiền quản lý (Pre-Management) để đánh giá chính xác tố chất kế cận.',
@@ -566,7 +587,7 @@ window.VTB_DATA = {
     {
       id: 'VTB-2026-0842',
       candidateName: 'Nguyễn Minh Quân',
-      currentRole: 'Phó phòng KHDN – CN Hà Nội',
+      currentRole: 'Phó phòng',
       targetPosition: 'QL',
       businessUnit: 'Khách hàng Doanh nghiệp (KHDN)',
       assessmentPurpose: 'Trưởng phòng (Hiện tại: Phó phòng → +1 bậc)',
@@ -592,7 +613,7 @@ window.VTB_DATA = {
     {
       id: 'VTB-2026-0839',
       candidateName: 'Trần Thị Lan Phương',
-      currentRole: 'Phó Giám đốc Chi nhánh – CN TP.HCM',
+      currentRole: 'Phó Giám đốc',
       targetPosition: 'LDCT',
       businessUnit: 'Chi nhánh Tổng hợp',
       assessmentPurpose: 'Giám đốc (Hiện tại: Phó Giám đốc → +1 bậc)',
@@ -617,10 +638,10 @@ window.VTB_DATA = {
     {
       id: 'VTB-2026-0845',
       candidateName: 'Phạm Hoàng Nam',
-      currentRole: 'Chuyên viên QHKH Bán lẻ – CN Đà Nẵng',
+      currentRole: 'Nhân viên',
       targetPosition: 'NV',
       businessUnit: 'Khách hàng Bán lẻ (KHBL)',
-      assessmentPurpose: 'Phó phòng (Hiện tại: Nhân viên / Chuyên viên → +1 bậc)',
+      assessmentPurpose: 'Phó phòng (Hiện tại: Nhân viên → +1 bậc)',
       date: '06/12/2026 · 14:30',
       kpiRating: 'A',
       status: 'SCHEDULED',

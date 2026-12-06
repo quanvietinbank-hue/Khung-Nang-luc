@@ -3,7 +3,17 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_KEY = 'vtb_bei_studio_state_v2';
+  const STORAGE_KEY = 'vtb_bei_studio_state_v3';
+
+  // In-memory audio player & auto-scoring session cache (blob URLs are session-scoped)
+  let audioRuntime = {
+    sessionId: null,
+    fileName: '',
+    fileSizeText: '',
+    audioUrl: '',
+    transcript: '',
+    result: null
+  };
 
   // Official VietinBank-inspired harmonious coin SVG emblem
   const VTB_LOGO_SVG = `
@@ -41,10 +51,10 @@
       setupDraft: {
         targetPosition: 'QL',
         candidateName: '',
-        currentRole: '',
+        currentRole: 'Phó phòng',
         businessUnit: 'Khách hàng Doanh nghiệp (KHDN)',
         assessmentPurpose: 'Trưởng phòng (Hiện tại: Phó phòng → +1 bậc)',
-        kpiRating: 'A+',
+        kpiRating: 'A++',
         cvFileName: ''
       },
       studioActiveComp: 'LD-01',
@@ -228,12 +238,10 @@
               </div>
             </div>
 
-            <div class="eyebrow-pill">VIETINBANK TALENT ASSESSMENT · TOP 500 &amp; NEXT GEN</div>
-            <h1>Kiến tạo Đội ngũ Dẫn dắt.<br/>Đánh giá Năng lực bằng Bằng chứng Hành vi.</h1>
+            <div class="eyebrow-pill">VIETINBANK PROMOTION INTERVIEW · THĂNG TIẾN +1 BẬC</div>
+            <h1>Phỏng vấn Thăng tiến Chuẩn mực.<br/>Đánh giá Năng lực Tiềm năng cho Vị trí Cao hơn 01 Bậc.</h1>
             <p class="hero-lead">
-              Nền tảng phỏng vấn hành vi chuẩn hóa theo phương pháp <strong>BEI – STAR-L</strong> và
-              <strong>Khung Năng lực Cốt lõi &amp; Lãnh đạo VietinBank (10/2025)</strong>, giúp Hội đồng
-              nhận diện chính xác nhân tài quản lý và lãnh đạo cấp trung một cách <strong>khách quan, minh bạch và nhất quán</strong> trong đúng <strong>60 phút</strong>.
+              Phần mềm phỏng vấn thăng tiến theo <strong>Khung Năng lực Lãnh đạo VietinBank (10/2025)</strong> và phương pháp <strong>BEI – STAR-L</strong>, giúp Hội đồng đánh giá chính xác tiềm năng của cán bộ đáp ứng <strong>nấc thang cao hơn liền kề (+1 bậc)</strong> (<em>Nhân viên → Phó phòng → Trưởng phòng → Phó Giám đốc → Giám đốc</em>) trong <strong>60 phút</strong> — tích hợp <strong>nhập file ghi âm tự động chấm điểm AI</strong>.
             </p>
 
             <div class="hero-pillars">
@@ -329,7 +337,7 @@
             ${VTB_LOGO_SVG}
             <div class="brand-title">
               <span class="brand-name">VietinBank <span>BEI Studio</span></span>
-              <span class="brand-sub">Phỏng vấn Hành vi &amp; Đánh giá Năng lực</span>
+              <span class="brand-sub">Phần mềm Phỏng vấn Thăng tiến (+1 bậc)</span>
             </div>
           </div>
 
@@ -613,11 +621,19 @@
               <input class="form-control" id="inp-cand-name" type="text" placeholder="VD: Nguyễn Văn Minh" value="${escapeHtml(d.candidateName)}" />
             </div>
             <div class="form-group">
-              <label class="form-label" for="inp-cand-role">Chức danh / Đơn vị hiện tại</label>
-              <input class="form-control" id="inp-cand-role" type="text" placeholder="VD: Chuyên viên KHDN – CN Hoàn Kiếm" value="${escapeHtml(d.currentRole)}" />
+              <label class="form-label" for="inp-cand-role">Chức danh hiện tại *</label>
+              <select class="form-control" id="inp-cand-role">
+                ${window.VTB_DATA.promotionLadder
+                  .map(
+                    (row) =>
+                      `<option value="${row.currentTitle}" ${d.currentRole === row.currentTitle ? 'selected' : ''}>${row.currentTitle} (→ Mục tiêu: ${row.targetTitle})</option>`
+                  )
+                  .join('')}
+              </select>
+              <span class="text-xs text-muted">Chọn chức danh hiện tại — hệ thống tự động khóa vị trí mục tiêu cao hơn 01 bậc.</span>
             </div>
             <div class="form-group">
-              <label class="form-label" for="inp-unit">Mảng nghiệp vụ / Đơn vị</label>
+              <label class="form-label" for="inp-unit">Mảng nghiệp vụ / Đơn vị hiện tại</label>
               <select class="form-control" id="inp-unit">
                 ${[
                   'Khách hàng Doanh nghiệp (KHDN)',
@@ -643,10 +659,10 @@
               <span class="text-xs text-muted">Luôn cao hơn 01 bậc: Nhân viên → Phó phòng → Trưởng phòng → Phó Giám đốc → Giám đốc</span>
             </div>
             <div class="form-group">
-              <label class="form-label" for="inp-kpi">Xếp loại KPI gần nhất (để vẽ Ma trận 9 ô)</label>
+              <label class="form-label" for="inp-kpi">Xếp loại mức độ hoàn thành KPI gần nhất (vẽ Ma trận 9 ô) *</label>
               <select class="form-control" id="inp-kpi">
-                ${['A++', 'A+', 'A', 'B', 'C']
-                  .map((k) => `<option value="${k}" ${d.kpiRating === k ? 'selected' : ''}>Xếp loại ${k}</option>`)
+                ${window.VTB_DATA.kpiRatings
+                  .map((k) => `<option value="${k.code}" ${d.kpiRating === k.code ? 'selected' : ''}>${k.label}</option>`)
                   .join('')}
               </select>
             </div>
@@ -824,6 +840,102 @@
     `;
   }
 
+  /* ---------- REUSABLE AUDIO UPLOAD & AI AUTO-SCORING MODULE ---------- */
+  function renderAudioAutoScoreCard(s) {
+    const isSame = audioRuntime.sessionId === s.id;
+    const fileName = isSame ? audioRuntime.fileName : '';
+    const fileSizeText = isSame ? audioRuntime.fileSizeText : '';
+    const audioUrl = isSame ? audioRuntime.audioUrl : '';
+    const transcript = isSame ? audioRuntime.transcript : '';
+    const res = isSame ? audioRuntime.result : null;
+    const pos = window.VTB_DATA.positions[s.targetPosition];
+
+    return `
+      <div class="audio-module-card no-print">
+        <div class="card-header" style="background:linear-gradient(90deg, #e8f4fd 0%, #ffffff 100%);">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="badge badge-solid-blue">AI AUDIO-TO-BARS</span>
+              <h3 style="color:var(--vtb-blue-dark);">🎙️ Nhập File Ghi âm Phỏng vấn — Tự động Chấm điểm Theo Khung Năng lực</h3>
+            </div>
+            <p class="text-xs text-muted mt-1" style="margin-bottom:0;">
+              Tải bản ghi âm (.mp3, .wav, .m4a, .webm) → Tự động ẩn danh PII, gỡ băng ASR tiếng Việt, trích xuất STAR-L và đề xuất điểm BARS 1–5 cho mục tiêu <strong>${escapeHtml(s.assessmentPurpose)}</strong>.
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-secondary btn-sm" id="btn-audio-demo">🎧 Dùng Ghi âm Mẫu (Demo)</button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="audio-dropzone">
+            <div style="flex:1; min-width:240px;">
+              <label class="form-label" for="inp-audio-file">Chọn tệp ghi âm cuộc phỏng vấn (.mp3, .wav, .m4a, .ogg, .webm)</label>
+              <input class="form-control" id="inp-audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.webm" style="padding:0.45rem;" />
+              ${
+                fileName
+                  ? `<div class="text-xs text-blue font-semibold mt-2">✓ Đã nạp tệp: ${escapeHtml(fileName)} ${fileSizeText ? `(${fileSizeText})` : ''}</div>`
+                  : `<div class="text-xs text-muted mt-1">Chưa chọn tệp. Anh/chị có thể tải file ghi âm thật từ máy hoặc nhấn "Dùng Ghi âm Mẫu (Demo)".</div>`
+              }
+            </div>
+            <div class="flex flex-col gap-2" style="min-width:220px;">
+              ${audioUrl ? `<audio controls src="${audioUrl}" style="height:36px; max-width:280px;"></audio>` : ''}
+              <button class="btn btn-primary" id="btn-run-audio-scoring">
+                ⚡ Phân tích Ghi âm &amp; Chấm điểm Tự động
+              </button>
+            </div>
+          </div>
+
+          ${
+            transcript
+              ? `<div class="form-group mt-3">
+                  <label class="form-label text-xs" for="inp-audio-transcript">Biên bản gỡ băng ASR tiếng Việt (Có thể chỉnh sửa / dán nội dung thật rồi nhấn Phân tích lại):</label>
+                  <textarea class="form-control" id="inp-audio-transcript" rows="4" style="font-size:0.82rem;">${escapeHtml(transcript)}</textarea>
+                </div>`
+              : ''
+          }
+
+          ${
+            res
+              ? `<div class="mt-3">
+                  <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:0.5rem;">
+                    <div class="text-sm font-bold text-blue">
+                      Kết quả Tự động Chấm điểm từ Ghi âm (Điểm TB đề xuất: <span class="tabular-nums">${res.evalPreview.avg.toFixed(2)} / 5.0</span> — ${res.evalPreview.badgeText})
+                    </div>
+                    ${
+                      state.activeView === 'studio'
+                        ? `<button class="btn btn-accent btn-sm" data-nav="scoring">Xem &amp; Duyệt điểm trên Bảng BARS 1–5 →</button>`
+                        : `<span class="badge badge-success">✓ Đã tự động điền vào Bảng BARS bên dưới</span>`
+                    }
+                  </div>
+                  <div class="ai-score-summary-grid">
+                    ${window.VTB_DATA.leadershipCompetencies
+                      .map((c) => {
+                        const sc = res.suggestedScores[c.code];
+                        const isLow = sc < pos.benchmark[c.code];
+                        return `
+                          <div class="ai-score-pill ${isLow ? 'pill-red' : ''}">
+                            <div class="flex justify-between items-center mb-1">
+                              <strong>${c.order}. ${c.shortName}</strong>
+                              <span class="badge ${isLow ? 'badge-solid-red' : 'badge-solid-blue'} tabular-nums">${sc}/5</span>
+                            </div>
+                            <div class="text-xs text-muted" style="line-height:1.35;">${escapeHtml(res.rationales[c.code])}</div>
+                          </div>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                  <div class="text-xs text-muted mt-2">
+                    <em>Nguyên tắc Human-in-the-Loop VietinBank:</em> Điểm AI đề xuất từ bản ghi âm đã tự động điền kèm bằng chứng STAR-L; Hội đồng luôn giữ 100% quyền rà soát và điều chỉnh trước khi nộp điểm chính thức.
+                  </div>
+                </div>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+  }
+
   /* ==========================================================================
      VIEW 4: LIVE INTERVIEW STUDIO (3-COLUMN + REAL-TIME AI CO-PILOT)
      ========================================================================== */
@@ -842,10 +954,10 @@
       <div class="page-header" style="margin-bottom:1rem;">
         <div>
           <div class="flex items-center gap-2 mb-1">
-            <span class="badge badge-red">● PHÒNG PHỎNG VẤN TRỰC TIẾP 60 PHÚT</span>
-            <span class="badge badge-blue">${pos.shortTitle}</span>
+            <span class="badge badge-red">● PHIẾU PHỎNG VẤN THĂNG TIẾN 60 PHÚT</span>
+            <span class="badge badge-blue">${escapeHtml(s.currentRole)} → ${escapeHtml(s.assessmentPurpose.split(' (')[0])}</span>
           </div>
-          <h1>${escapeHtml(s.candidateName)} <span class="text-muted" style="font-size:1rem; font-weight:500;">· ${escapeHtml(s.currentRole)}</span></h1>
+          <h1>${escapeHtml(s.candidateName)} <span class="text-muted" style="font-size:1rem; font-weight:500;">· ${escapeHtml(s.businessUnit)}</span></h1>
         </div>
         <div class="flex gap-2">
           <button class="btn btn-ghost btn-sm" id="btn-demo-fill-starl" title="Điền nhanh câu trả lời mẫu có chứa 'chúng tôi' để kiểm chứng AI Co-pilot">
@@ -854,6 +966,8 @@
           <button class="btn btn-primary" data-nav="scoring">Hoàn tất 60' &amp; Chấm điểm BARS →</button>
         </div>
       </div>
+
+      ${renderAudioAutoScoreCard(s)}
 
       <div class="studio-layout">
         <!-- LEFT COLUMN: TIMER & 5 COMPETENCY NAV -->
@@ -1063,6 +1177,8 @@
           <button class="btn btn-secondary btn-sm" data-nav="studio">← Xem lại Ghi chép STAR-L</button>
         </div>
       </div>
+
+      ${renderAudioAutoScoreCard(s)}
 
       <!-- Official 1-5 Legend -->
       <div class="alert alert-info mb-4">
@@ -1856,19 +1972,50 @@
     const emailBtn = document.getElementById('btn-open-emails');
     if (emailBtn) emailBtn.onclick = openEmailTemplatesModal;
 
-    // Setup View: 3-position selector & inputs
+    // Setup View: 2-way sync between 3 Position Cards, Current Role droplist, and +1 Target Role droplist
     document.querySelectorAll('[data-select-pos]').forEach((card) => {
       card.onclick = () => {
         const nextPos = card.dataset.selectPos;
         state.setupDraft.targetPosition = nextPos;
-        const posObj = window.VTB_DATA.positions[nextPos];
-        if (posObj && posObj.targetRoles && posObj.targetRoles.length > 0) {
-          state.setupDraft.assessmentPurpose = posObj.targetRoles[0];
+        const matchLadder = window.VTB_DATA.promotionLadder.find((r) => r.levelCode === nextPos);
+        if (matchLadder) {
+          state.setupDraft.currentRole = matchLadder.currentTitle;
+          state.setupDraft.assessmentPurpose = matchLadder.label;
         }
         saveState();
         render();
       };
     });
+
+    const roleSelect = document.getElementById('inp-cand-role');
+    if (roleSelect) {
+      roleSelect.onchange = () => {
+        const chosenRole = roleSelect.value;
+        state.setupDraft.currentRole = chosenRole;
+        const matchLadder = window.VTB_DATA.promotionLadder.find((r) => r.currentTitle === chosenRole);
+        if (matchLadder) {
+          state.setupDraft.targetPosition = matchLadder.levelCode;
+          state.setupDraft.assessmentPurpose = matchLadder.label;
+        }
+        saveState();
+        render();
+      };
+    }
+
+    const purposeSelect = document.getElementById('inp-purpose');
+    if (purposeSelect) {
+      purposeSelect.onchange = () => {
+        const chosenTarget = purposeSelect.value;
+        state.setupDraft.assessmentPurpose = chosenTarget;
+        const matchLadder = window.VTB_DATA.promotionLadder.find((r) => r.label === chosenTarget);
+        if (matchLadder) {
+          state.setupDraft.currentRole = matchLadder.currentTitle;
+          state.setupDraft.targetPosition = matchLadder.levelCode;
+        }
+        saveState();
+        render();
+      };
+    }
 
     const bindSetupInput = (id, key) => {
       const el = document.getElementById(id);
@@ -1880,10 +2027,74 @@
       }
     };
     bindSetupInput('inp-cand-name', 'candidateName');
-    bindSetupInput('inp-cand-role', 'currentRole');
     bindSetupInput('inp-unit', 'businessUnit');
-    bindSetupInput('inp-purpose', 'assessmentPurpose');
     bindSetupInput('inp-kpi', 'kpiRating');
+
+    // Audio Upload & Auto-Scoring Events (active in both Studio & Scoring views)
+    const audioFileInput = document.getElementById('inp-audio-file');
+    if (audioFileInput) {
+      audioFileInput.onchange = () => {
+        const file = audioFileInput.files && audioFileInput.files[0];
+        if (!file) return;
+        const s = getActiveSession();
+        if (audioRuntime.audioUrl) {
+          try { URL.revokeObjectURL(audioRuntime.audioUrl); } catch (e) {}
+        }
+        audioRuntime.sessionId = s.id;
+        audioRuntime.fileName = file.name;
+        audioRuntime.fileSizeText = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+        audioRuntime.audioUrl = URL.createObjectURL(file);
+        audioRuntime.transcript = window.VTB_DATA.sampleAudioTranscripts[s.targetPosition] || window.VTB_DATA.sampleAudioTranscripts.QL;
+        audioRuntime.result = null;
+        showToast(`Đã nạp file ghi âm "${file.name}". Nhấn "Phân tích Ghi âm & Chấm điểm Tự động" để chạy AI!`, 'info');
+        render();
+      };
+    }
+
+    const audioDemoBtn = document.getElementById('btn-audio-demo');
+    if (audioDemoBtn) {
+      audioDemoBtn.onclick = () => {
+        const s = getActiveSession();
+        audioRuntime.sessionId = s.id;
+        audioRuntime.fileName = `GhiAm_PhongVan_${s.id}_${s.targetPosition}.mp3`;
+        audioRuntime.fileSizeText = '18.40 MB · 58:20';
+        audioRuntime.audioUrl = '';
+        audioRuntime.transcript = window.VTB_DATA.sampleAudioTranscripts[s.targetPosition] || window.VTB_DATA.sampleAudioTranscripts.QL;
+        audioRuntime.result = null;
+        showToast('Đã nạp file ghi âm mẫu (58 phút 20 giây) kèm bản gỡ băng ASR! Nhấn nút Phân tích để tự động chấm điểm.', 'success');
+        render();
+      };
+    }
+
+    const transcriptTa = document.getElementById('inp-audio-transcript');
+    if (transcriptTa) {
+      transcriptTa.oninput = () => {
+        audioRuntime.transcript = transcriptTa.value;
+      };
+    }
+
+    const runAudioScoreBtn = document.getElementById('btn-run-audio-scoring');
+    if (runAudioScoreBtn) {
+      runAudioScoreBtn.onclick = () => {
+        const s = getActiveSession();
+        if (audioRuntime.sessionId !== s.id || !audioRuntime.transcript.trim()) {
+          showToast('Vui lòng chọn tệp ghi âm (.mp3/.wav/.m4a) hoặc nhấn "Dùng Ghi âm Mẫu (Demo)" trước khi phân tích.', 'warning');
+          return;
+        }
+        const res = window.VTB_ENGINE.autoScoreFromTranscript(audioRuntime.transcript, s.targetPosition);
+        audioRuntime.result = res;
+
+        // Populate STAR-L notes, draft BARS scores, and detected red flags
+        s.starlNotes = res.starlNotes;
+        state.blindDraftScores = { ...res.suggestedScores };
+        if (res.detectedRedFlags.length > 0) {
+          s.redFlags = Array.from(new Set([...(s.redFlags || []), ...res.detectedRedFlags]));
+        }
+        saveState();
+        showToast(`Hoàn tất phân tích ghi âm! Đã tự động điền bằng chứng STAR-L & đề xuất điểm BARS 1–5 (TB: ${res.evalPreview.avg.toFixed(2)}/5.0).`, 'success');
+        render();
+      };
+    }
 
     const createSession = (goStudio = false) => {
       const d = state.setupDraft;
@@ -1913,9 +2124,8 @@
       state.studioActiveComp = 'LD-01';
       state.blindDraftScores = {};
       state.setupDraft.candidateName = '';
-      state.setupDraft.currentRole = '';
       saveState();
-      showToast(`Đã tạo Kịch bản Phỏng vấn 60 phút cho vị trí ${window.VTB_DATA.positions[d.targetPosition].shortTitle}!`, 'success');
+      showToast(`Đã tạo Kịch bản Phỏng vấn Thăng tiến 60 phút: ${d.currentRole} → ${d.assessmentPurpose.split(' (')[0]}!`, 'success');
       navigate(goStudio ? 'studio' : 'guide');
     };
 

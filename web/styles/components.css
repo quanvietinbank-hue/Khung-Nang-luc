@@ -788,7 +788,50 @@
 .toast.toast-danger { border-left-color: var(--vtb-red); }
 .toast.toast-warning { border-left-color: #f59e0b; }
 
-/* ---------- 10. RESPONSIVE ---------- */
+/* ---------- 10. AUDIO AUTO-SCORING MODULE ---------- */
+.audio-module-card {
+  background: linear-gradient(135deg, #f3f9ff 0%, #ffffff 70%);
+  border: 1.5px solid var(--vtb-blue-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.15rem;
+  overflow: hidden;
+}
+
+.audio-dropzone {
+  border: 2px dashed var(--vtb-blue-dark);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.ai-score-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.ai-score-pill {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--vtb-blue-dark);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem;
+  font-size: 0.78rem;
+}
+
+.ai-score-pill.pill-red {
+  border-top-color: var(--vtb-red);
+  background: var(--vtb-red-soft);
+}
+
+/* ---------- 11. RESPONSIVE ---------- */
 @media (max-width: 1180px) {
   .studio-layout { grid-template-columns: 240px 1fr; }
   .studio-right { grid-column: 1 / -1; }
@@ -798,7 +841,7 @@
 @media (max-width: 960px) {
   .login-shell { grid-template-columns: 1fr; }
   .login-hero { padding: 2rem; }
-  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list {
+  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid {
     grid-template-columns: 1fr;
   }
   .timebox-bar { grid-template-columns: repeat(2, 1fr); }

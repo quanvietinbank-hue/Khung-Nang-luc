@@ -247,9 +247,18 @@ window.VTB_ENGINE = (function () {
       return nudges;
     }
 
-    // 1. Check Red-Flag signals
+    // 1. Check Red-Flag signals (negation-aware so "không làm tắt" / "không đổ lỗi" are not false positives)
     const redKeywords = ['đổ lỗi', 'làm tắt', 'châm chước', 'bỏ qua quy trình', 'mạt sát', 'che giấu', 'ép nhân viên', 'cảm tính', 'gửi chatgpt', 'dữ liệu khách hàng ra ngoài'];
-    const foundRed = redKeywords.find((kw) => combined.includes(kw));
+    const negRx = /(không|tuyệt đối không|kiên quyết không|tránh|chống|từ chối)\s+[^.!?\n]{0,18}$/i;
+    const foundRed = redKeywords.find((kw) => {
+      let idx = combined.indexOf(kw);
+      while (idx !== -1) {
+        const before = combined.slice(Math.max(0, idx - 28), idx);
+        if (!negRx.test(before)) return true;
+        idx = combined.indexOf(kw, idx + kw.length);
+      }
+      return false;
+    });
     if (foundRed) {
       nudges.push({
         type: 'red',
@@ -307,10 +316,152 @@ window.VTB_ENGINE = (function () {
     return nudges;
   }
 
+  /**
+   * Audio / Transcript Auto-Scoring Engine (Vietnamese Banking BEI -> STAR-L -> BARS 1-5)
+   */
+  function autoScoreFromTranscript(rawTranscript, positionCode) {
+    const text = (rawTranscript || '').trim();
+    const pos = window.VTB_DATA.positions[positionCode] || window.VTB_DATA.positions.QL;
+    const comps = window.VTB_DATA.leadershipCompetencies;
+
+    const compKeywords = {
+      'LD-01': ['tầm nhìn', 'chiến lược', 'kế hoạch', 'chỉ tiêu', 'dự báo', 'nguồn lực', 'pipeline', 'dư nợ', 'casa', 'điều chỉnh'],
+      'LD-02': ['đội ngũ', 'kèm cặp', 'coaching', 'hướng dẫn', 'trao quyền', 'đào tạo', 'nhân sự', 'đồng nghiệp', 'kế cận', 'next gen', 'động lực'],
+      'LD-03': ['đổi mới', 'sáng tạo', 'sáng kiến', 'điểm nghẽn', 'cải tiến', 'bảo trợ', 'phản biện', 'thử nghiệm', 'checklist', 'efast'],
+      'LD-04': ['rủi ro', 'tuân thủ', 'phòng ngừa', 'cảnh báo sớm', 'ews', 'nợ xấu', 'nợ nhóm', 'an toàn', 'thẩm định', 'khẩu vị', 'pháp lý'],
+      'LD-05': ['chuyển đổi số', 'công nghệ', 'dữ liệu', 'power bi', 'dashboard', 'ai', 'agile', 'sprint', 'bảo mật', 'ipay', 'số hóa']
+    };
+
+    const redFlagRules = [
+      { id: 'RF-01', kws: ['mạt sát', 'đe dọa', 'trù dập', 'chặn ý kiến'] },
+      { id: 'RF-02', kws: ['đổ lỗi', 'đùn đẩy', 'lỗi của cấp dưới'] },
+      { id: 'RF-03', kws: ['làm tắt', 'châm chước', 'bỏ qua quy trình', 'che giấu rủi ro', 'bỏ qua thẩm định'] },
+      { id: 'RF-04', kws: ['cục bộ', 'từ chối phối hợp'] },
+      { id: 'RF-05', kws: ['lộ dữ liệu', 'gửi ra ngoài', 'dữ liệu khách hàng lên mạng'] }
+    ];
+
+    // Split text into segments by newline or sentence
+    const segments = text
+      .split(/\n+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const starlNotes = {};
+    const suggestedScores = {};
+    const rationales = {};
+    const detectedRedFlags = [];
+
+    const fullLower = text.toLowerCase();
+    const negationPrefix = /(không|tuyệt đối không|kiên quyết không|tránh|chống|từ chối|tuyệt đối tránh)\s+[^.!?\n]{0,18}$/i;
+    redFlagRules.forEach((rule) => {
+      const triggered = rule.kws.some((kw) => {
+        let idx = fullLower.indexOf(kw);
+        while (idx !== -1) {
+          const before = fullLower.slice(Math.max(0, idx - 28), idx);
+          if (!negationPrefix.test(before)) return true;
+          idx = fullLower.indexOf(kw, idx + kw.length);
+        }
+        return false;
+      });
+      if (triggered) detectedRedFlags.push(rule.id);
+    });
+
+    comps.forEach((comp, idx) => {
+      const kws = compKeywords[comp.code] || [];
+      // Match best segment(s) for this competency
+      let matched = segments.filter((seg) => {
+        const low = seg.toLowerCase();
+        return low.includes(comp.name.toLowerCase()) || kws.filter((k) => low.includes(k)).length >= 2;
+      });
+      if (matched.length === 0 && segments[idx]) {
+        matched = [segments[idx]];
+      }
+      const chunk = matched.join(' ');
+      const lowChunk = chunk.toLowerCase();
+
+      // Split sentences inside chunk to map S-T-A-R-L
+      const sents = chunk
+        .replace(/^\[[^\]]+\]\s*/, '')
+        .split(/(?<=[.!?])\s+/)
+        .map((x) => x.trim())
+        .filter(Boolean);
+
+      const sText = sents[0] || `Bối cảnh trích xuất từ ghi âm liên quan đến ${comp.name}.`;
+      const tText = sents.length > 1 ? `Mục tiêu đáp ứng chuẩn ${pos.shortTitle}: ${sents[0]}` : `Thực hiện nhiệm vụ gắn với ${comp.name}.`;
+      const aText = sents.find((x) => /tôi|đã|triển khai|xây dựng|bảo trợ|hướng dẫn|đề xuất/i.test(x)) || sents[1] || chunk;
+      const rText = sents.find((x) => /\d+|%|tỷ|top|giảm|tăng|đạt|nps|hài lòng/i.test(x)) || sents[2] || 'Chưa ghi nhận số liệu định lượng rõ trong đoạn ghi âm.';
+      const lText = sents.find((x) => /bài học|chuẩn hóa|đào tạo|nhân rộng|cơ chế|chia sẻ|hướng dẫn lại|truyền thông/i.test(x)) || 'Cần hỏi đuổi thêm bài học hệ thống hóa (L).';
+
+      starlNotes[comp.code] = { s: sText, t: tText, a: aText, r: rText, l: lText };
+
+      // Calculate objective BARS 1-5 score from observable linguistic evidence
+      let score = 2;
+      const reasons = [];
+
+      const kwHits = kws.filter((k) => lowChunk.includes(k)).length;
+      const hasOwnership = /(tôi trực tiếp|tôi chủ động|tôi đã|tôi kiên quyết|tôi đề xuất|tôi bảo trợ|tôi thiết kế|tôi xây dựng|tôi dẫn dắt|tôi triển khai|tôi chuyển hóa|tôi xác định|tôi tự học|tôi phân tích)/i.test(lowChunk);
+      const onlyWe = lowChunk.includes('chúng tôi') && !hasOwnership;
+      const hasMetrics = /(\d+\s*%|\d+\s*(tỷ|triệu|giờ|ngày|tuần|tháng|năm|cán bộ|bạn|khách hàng|tài khoản|phòng|khoản vay)|top\s*\d+|4,\d\/5)/i.test(lowChunk);
+      const hasUnitImpact = /(toàn phòng|toàn chi nhánh|toàn đơn vị|đơn vị|hệ thống|vượt kế hoạch|top\s*\d+|nhân rộng|toàn ngân hàng)/i.test(lowChunk);
+      const hasSystemSpread = /(nhân rộng|toàn ngân hàng|trụ sở chính ghi nhận|top\s*\d+\s*toàn hệ thống)/i.test(lowChunk);
+      const hasLearning = /(bài học|chuẩn hóa|cơ chế|đào tạo lại|chia sẻ|hướng dẫn lại|truyền thông)/i.test(lowChunk);
+
+      if (kwHits >= 2 && chunk.length > 40) {
+        score = 3;
+        reasons.push('Có tình huống thực tế bám sát trụ cột năng lực');
+      } else {
+        reasons.push('Bằng chứng hành vi còn mờ hoặc thiếu chi tiết cụ thể');
+      }
+
+      if (hasOwnership) {
+        reasons.push('Rõ vai trò trực tiếp của "Tôi"');
+      } else if (onlyWe) {
+        score = Math.max(1, score - 1);
+        reasons.push('Phát hiện nói chung "chúng tôi", chưa tách bạch hành động cá nhân');
+      }
+
+      if (hasMetrics && hasOwnership && score >= 3) {
+        if (hasUnitImpact) {
+          score = 4;
+          reasons.push('Có số liệu định lượng rõ & tác động vượt trội cho đơn vị');
+        } else {
+          reasons.push('Có kết quả định lượng rõ ràng');
+        }
+      } else if (!hasMetrics && score >= 3) {
+        score = 2;
+        reasons.push('Thiếu số liệu đo lường kết quả (R)');
+      }
+
+      if (hasSystemSpread && hasMetrics && hasLearning && score === 4) {
+        score = 5;
+        reasons.push('Tiên phong & có sức lan tỏa cấp hệ thống VietinBank');
+      }
+
+      // Red flag override for Risk or Culture
+      if (comp.code === 'LD-04' && detectedRedFlags.includes('RF-03')) {
+        score = 1;
+        reasons.unshift('⚑ CỜ ĐỎ BẮT BUỘC: Phát hiện dấu hiệu làm tắt quy trình / che giấu rủi ro');
+      } else if (comp.code === 'LD-05' && detectedRedFlags.includes('RF-05')) {
+        score = 1;
+        reasons.unshift('⚑ CỜ ĐỎ BẢO MẬT: Phát hiện dấu hiệu rủi ro lộ lọt dữ liệu số');
+      } else if (comp.code === 'LD-02' && (detectedRedFlags.includes('RF-01') || detectedRedFlags.includes('RF-02'))) {
+        score = 1;
+        reasons.unshift('⚑ CỜ ĐỎ VĂN HÓA: Phát hiện dấu hiệu ứng xử không chuẩn mực với cấp dưới');
+      }
+
+      suggestedScores[comp.code] = Math.max(1, Math.min(5, score));
+      rationales[comp.code] = reasons.join(' · ') + '.';
+    });
+
+    const evalPreview = evaluateReadiness(positionCode, suggestedScores, detectedRedFlags);
+    return { starlNotes, suggestedScores, rationales, detectedRedFlags, evalPreview };
+  }
+
   return {
     renderRadarSVG,
     evaluateReadiness,
     renderNineBoxHTML,
-    analyzeStarlNudges
+    analyzeStarlNudges,
+    autoScoreFromTranscript
   };
 })();

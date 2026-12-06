@@ -1,5 +1,5 @@
-# QUY TRÌNH XÂY DỰNG TRANG WEB PHỎNG VẤN HÀNH VI ĐÁNH GIÁ NĂNG LỰC THEO PHONG CÁCH VIETINBANK
-*(Áp dụng cho 03 cấp vị trí đầu vào: Nhân viên, Quản lý và Lãnh đạo cấp trung)*
+# QUY TRÌNH XÂY DỰNG PHẦN MỀM WEB PHỎNG VẤN THĂNG TIẾN THEO KHUNG NĂNG LỰC VIETINBANK
+*(Đánh giá năng lực tiềm năng của cán bộ đáp ứng vị trí mục tiêu cao hơn 01 bậc liền kề: Nhân viên → Phó phòng → Trưởng phòng → Phó Giám đốc → Giám đốc)*
 
 > **Tài liệu chuẩn hóa:** Kết quả nghiên cứu 03 Sổ tay chính thức của VietinBank (*Sổ tay Khung Năng lực Cốt lõi và Lãnh đạo 10/2025*, *Sổ tay Nhân sự 07/2026*, *Sổ tay Văn hóa Doanh nghiệp 05/2024*), kết hợp chuẩn mực Phỏng vấn Sự kiện Hành vi (**BEI – STAR-L**) hiện đại và quy trình phát triển phần mềm bài bản chuẩn ngành Ngân hàng.
 >
@@ -17,16 +17,18 @@
 | **Video 1** | **Sổ tay Nhân sự VietinBank** *(Ban hành tháng 07/2026 – 43 trang)* | - Cung cấp **Bộ nhận diện thương hiệu & Mã màu chính thức** (Trang 12): `#005993`, `#D71249`, `#80CEFF`, Slogan *"Nâng giá trị cuộc sống"*.<br>- Xác định **5 cấp bậc cán bộ** (Cấp III – Quản lý; Cấp II – Lãnh đạo cấp trung), 02 chương trình nhân tài (**VietinBank Top 500** & **VietinBank Next Gen**), công thức đánh giá định kỳ (`Điểm KPI × 80% + Điểm Năng lực × 20%`).<br>- Xác định hệ sinh thái nội bộ (PeopleSoft, KPI Portal, LMS Trường ĐT&PTNNL, GAPO, HR App) và quy tắc bảo mật thông tin. |
 | **Video 3** | **Sổ tay Văn hóa Doanh nghiệp VietinBank** *(Ban hành tháng 05/2024 – 35 trang)* | - Cung cấp thông điệp *"Khát vọng tầm cao mới"*, **5 Giá trị cốt lõi** và **5 Trách nhiệm của Trưởng đơn vị** (Gương mẫu; Triển khai; Xây môi trường cởi mở khuyến khích lên tiếng; Giải quyết vấn đề văn hóa; Giám sát xử lý vi phạm).<br>- Cung cấp danh mục **Hành vi chuẩn mực vs Hành vi không đúng chuẩn mực** (đặc biệt ứng xử *Cấp trên – Cấp dưới*, *Phối hợp đơn vị*, *Khách hàng*) và **Bộ 6 chuẩn mực đạo đức nghề nghiệp cán bộ ngân hàng** → Cơ sở thiết kế **Hệ thống phát hiện Cờ đỏ (Red Flag)** trên trang web. |
 
-### 1.2. Phạm vi đối tượng đánh giá của Trang web (03 cấp vị trí đầu vào)
+### 1.2. Định vị Sản phẩm & Đối tượng Đánh giá (Phần mềm Phỏng vấn Thăng tiến +1 Bậc)
 
-Trang web hỗ trợ chọn linh hoạt **03 cấp vị trí phỏng vấn** (phục vụ tuyển dụng bên ngoài, quy hoạch/bổ nhiệm nội bộ và Assessment Center *Next Gen / Top 500*):
+Về tổng thể, đây là **Phần mềm Phỏng vấn Thăng tiến theo Khung Năng lực VietinBank**: sử dụng **Khung Năng lực Lãnh đạo** làm thước đo chuẩn để đánh giá **năng lực tiềm năng của cán bộ đáp ứng vị trí mục tiêu cao hơn đúng 01 bậc liền kề** so với chức danh hiện tại:
 
-1. **Cấp IV/V – Nhân viên / Chuyên viên (NV – Đánh giá tiềm năng kế cận):** Cán bộ nghiệp vụ, chuyên viên, nhân viên có tiềm năng phát triển lên quản lý (chương trình *VietinBank Next Gen* hoặc phỏng vấn đầu vào phát hiện tố chất lãnh đạo).
-   - *Lưu ý theo Sổ tay Khung Năng lực 10/2025 (Trang 7):* Ở vị trí Cán bộ hiện tại, VietinBank áp dụng bắt buộc 5 Năng lực Cốt lõi; khi phỏng vấn trong phạm vi **5 Năng lực Lãnh đạo** cho vị trí Nhân viên, hệ thống tự động hiệu chỉnh thang kỳ vọng sang **mức độ tiềm năng tiền quản lý (Pre-Management)** ở phạm vi *công việc cá nhân, phối hợp nhóm nhỏ, đề xuất cải tiến và chủ động ứng dụng công nghệ*.
-2. **Cấp III – Quản lý (QL):** Trưởng/Phó phòng thuộc Chi nhánh, ĐVSN; Trưởng/Phó phòng/Ban nghiệp vụ thuộc Trung tâm hoặc Đơn vị tương đương tại Trụ sở chính.
-   - *Trọng tâm hành vi:* Triển khai chiến lược thành kế hoạch phòng/nhóm, giám sát tiến độ, kèm cặp trực tiếp, tháo gỡ vướng mắc, phòng ngừa rủi ro và ứng dụng công nghệ tại phạm vi **Phòng/nhóm**.
-3. **Cấp II – Lãnh đạo cấp trung (LĐCT):** Phó Giám đốc Khối; Trưởng/Phó Phòng/Ban thuộc TSC; Giám đốc/Phó Giám đốc Trung tâm thuộc TSC; Giám đốc/Phó Giám đốc ĐVSN; Giám đốc/Phó Giám đốc Chi nhánh và tương đương.
-   - *Trọng tâm hành vi:* Làm gương, định hướng ngắn–trung–dài hạn, tối ưu nguồn lực toàn đơn vị, xây dựng cơ chế/môi trường (tuân thủ, học tập, đổi mới sáng tạo), trao quyền gắn với kiểm soát rủi ro trong ngưỡng cho phép, ra quyết định dựa trên dữ liệu đa chiều và dẫn dắt chuyển đổi ở tầm **Đơn vị & gắn kết toàn Ngân hàng**.
+| Chức danh hiện tại (Droplist Input) | Vị trí mục tiêu phỏng vấn (+1 bậc) | Nhóm Khung Năng lực áp dụng | Trọng tâm hành vi đánh giá thăng tiến |
+| :--- | :--- | :--- | :--- |
+| **Nhân viên** *(Chuyên viên – Cấp IV/V)* | **Phó phòng** *(và tương đương)* | **5 Năng lực Lãnh đạo** *(Ngưỡng tiềm năng lên Quản lý Cấp III)* | Tư duy vượt khỏi tác nghiệp cá nhân, chủ động lập kế hoạch, kèm cặp đồng nghiệp, đề xuất cải tiến, tuân thủ rủi ro và ứng dụng công nghệ. |
+| **Phó phòng** *(Quản lý – Cấp III)* | **Trưởng phòng** *(và tương đương)* | **5 Năng lực Lãnh đạo cấp Quản lý (Cấp III)** | Chuyển hóa chiến lược thành kế hoạch phòng/nhóm, kèm cặp phát triển nhân sự, thúc đẩy sáng kiến, phòng ngừa rủi ro và dẫn dắt chuyển đổi số toàn phòng. |
+| **Trưởng phòng** *(Quản lý – Cấp III)* | **Phó Giám đốc** *(CN / Trung tâm / ĐVSN / Khối)* | **5 Năng lực Lãnh đạo tiệm cận Lãnh đạo cấp trung (Cấp II)** | Tư duy điều hành đa phòng, tối ưu nguồn lực liên bộ phận, trao quyền gắn kiểm soát rủi ro và bảo trợ sáng kiến tầm đơn vị. |
+| **Phó Giám đốc** *(LĐCT – Cấp II)* | **Giám đốc** *(CN / Trung tâm / ĐVSN)* | **5 Năng lực Lãnh đạo cấp Lãnh đạo cấp trung (Cấp II)** | Hoạch định ngắn–trung–dài hạn toàn đơn vị, xây dựng đội ngũ kế cận, chấp nhận rủi ro trong ngưỡng cho phép, điều hành bằng dữ liệu đa chiều và Agile. |
+
+> *Lưu ý theo Sổ tay Khung Năng lực 10/2025 (Trang 7):* Ở vị trí Nhân viên hiện tại, VietinBank áp dụng bắt buộc 5 Năng lực Cốt lõi; tuy nhiên vì mục tiêu của phần mềm là **phỏng vấn thăng tiến lên Phó phòng (+1 bậc)**, hệ thống tự động đánh giá trong phạm vi **5 Năng lực Lãnh đạo** ở ngưỡng tiềm năng tiền quản lý (*Pre-Management*).
 
 ### 1.3. Tổng quan Ma trận 10 Năng lực – 40 Hành vi (Dữ liệu lõi của hệ thống)
 
@@ -131,12 +133,12 @@ Trước khi bắt đầu tạo kịch bản hoặc mở phòng phỏng vấn, n
 
 | Trường Input | Kiểu điều khiển UI | Các giá trị lựa chọn | Bắt buộc | Ảnh hưởng đến Output sinh ra |
 | :--- | :--- | :--- | :-: | :--- |
-| **1. Cấp bậc hiện tại của ứng viên** | 03 Thẻ chọn (Card Selector) theo màu nhận diện VietinBank | - **`NV` – Nhân viên / Chuyên viên** *(Cấp IV/V → ứng tuyển/quy hoạch lên **Phó phòng**)*<br>- **`QL` – Quản lý hiện tại** *(Cấp III: **Phó phòng** → **Trưởng phòng**, hoặc **Trưởng phòng** → **Phó Giám đốc**)*<br>- **`LĐCT` – Lãnh đạo cấp trung hiện tại** *(Cấp II: **Phó Giám đốc** → **Giám đốc**)* | **Có** | Khóa đúng bộ khung hành vi, độ khó câu hỏi mở màn, chiều sâu câu hỏi đuổi và tự động lọc **Vị trí mục tiêu phỏng vấn (+1 bậc)**. |
-| **2. Phạm vi năng lực** | Preset mặc định (có thể mở rộng) | - **Gói chuẩn 60 phút: 5 Năng lực Lãnh đạo** *(Mặc định)*<br>- Tùy chọn mở rộng: 5 Năng lực Lãnh đạo + kiểm chứng chéo 5 Năng lực Cốt lõi | **Có** | Bảo đảm toàn bộ 5 Năng lực Lãnh đạo đều được phân bổ thời lượng hợp lý trong 1 giờ. |
-| **3. Thời lượng phỏng vấn** | Time Selector | **60 phút (Mặc định – 1 giờ)** *(có thể tùy chỉnh 45 / 60 / 90 phút)* | **Có** | Tự động kích hoạt bộ phân bổ thời gian (Time-boxing) 10 phút/năng lực và cảnh báo tiến độ trên màn hình phỏng vấn. |
-| **4. Mảng nghiệp vụ / Đơn vị** | Dropdown | KHDN · KHBL · Phê duyệt tín dụng · Vận hành · Quản lý rủi ro · CNTT & Dữ liệu · Nhân sự/Tài chính · Chi nhánh | Tùy chọn | Cá nhân hóa ngữ cảnh ví dụ (ví dụ: thẩm định tín dụng, chuyển đổi số iPay/eFAST, chỉ tiêu huy động/dư nợ). |
-| **5. Vị trí mục tiêu phỏng vấn** *(Luôn cao hơn vị trí hiện tại 01 bậc)* | Dropdown động (tự động ràng buộc +1 bậc theo vị trí hiện tại) | - **Phó phòng** *(khi hiện tại là Nhân viên / Chuyên viên)*<br>- **Trưởng phòng** *(khi hiện tại là Phó phòng)*<br>- **Phó Giám đốc** *(khi hiện tại là Trưởng phòng)*<br>- **Giám đốc** *(khi hiện tại là Phó Giám đốc)* | **Có** | Xác định chính xác chức danh mục tiêu ở bậc cao hơn liền kề (+1 bậc), tự động hiệu chỉnh tiêu chuẩn neo BARS 1–5 và câu chữ báo cáo khuyến nghị bổ nhiệm/quy hoạch. |
-| **6. Hồ sơ ứng viên (CV / KPI)** | File Upload (PDF/DOCX) | Tải CV, Portfolio hoặc bản tự đánh giá năng lực | Tùy chọn | AI Co-pilot trích xuất các dự án nổi bật để ghép thẳng vào câu hỏi mở màn & câu hỏi chống làm màu. |
+| **1. Chức danh hiện tại của ứng viên** | Droplist chuẩn (đồng bộ 2 chiều với Thẻ cấp bậc) | - **`Nhân viên`** *(→ Mục tiêu: Phó phòng)*<br>- **`Phó phòng`** *(→ Mục tiêu: Trưởng phòng)*<br>- **`Trưởng phòng`** *(→ Mục tiêu: Phó Giám đốc)*<br>- **`Phó Giám đốc`** *(→ Mục tiêu: Giám đốc)* | **Có** | Tự động khóa **Vị trí mục tiêu phỏng vấn (+1 bậc)**, bộ khung hành vi, câu hỏi mở màn BEI, 20 câu hỏi đuổi và neo chấm BARS 1–5 tương ứng. |
+| **2. Vị trí mục tiêu phỏng vấn** *(Luôn cao hơn 01 bậc)* | Droplist tự động ràng buộc +1 bậc | - **Phó phòng** *(từ Nhân viên)*<br>- **Trưởng phòng** *(từ Phó phòng)*<br>- **Phó Giám đốc** *(từ Trưởng phòng)*<br>- **Giám đốc** *(từ Phó Giám đốc)* | **Có** | Đảm bảo nhất quán định vị **Phần mềm Phỏng vấn Thăng tiến**, không cho phép chọn sai nấc thang liền kề. |
+| **3. Mảng nghiệp vụ / Đơn vị hiện tại** | Dropdown | KHDN · KHBL · Chi nhánh Tổng hợp · Phê duyệt tín dụng · Quản lý rủi ro · Vận hành · CNTT & Dữ liệu · Tài chính/Nhân sự TSC | **Có** | Cá nhân hóa ngữ cảnh nghiệp vụ (thẩm định tín dụng, eFAST/iPay, quản trị danh mục, chỉ tiêu Chi nhánh). |
+| **4. Xếp loại mức độ hoàn thành KPI gần nhất** *(Chuẩn Trang 22 Sổ tay Nhân sự)* | Dropdown 5 mức hoàn thành | - **`A++` – Hoàn thành xuất sắc vượt trội**<br>- **`A+` – Hoàn thành xuất sắc**<br>- **`A` – Hoàn thành tốt**<br>- **`B` – Hoàn thành**<br>- **`C` – Chưa hoàn thành** | **Có** | Xác định tọa độ trục hiệu suất trên **Ma trận 9 ô (KPI × Năng lực Lãnh đạo)** và đối chiếu công thức `KPI 80% + Năng lực 20%`. |
+| **5. Thời lượng & Phạm vi năng lực** | Preset mặc định | **60 phút (1 giờ)** — Phủ trọn **5 Năng lực Lãnh đạo** (`5' Mở màn + 10' × 5 NL + 5' Chốt`) | **Có** | Tự động kích hoạt đồng hồ Time-boxing và cảnh báo tiến độ phút thứ 8/10 trên phiếu phỏng vấn. |
+| **6. Nhập file ghi âm phỏng vấn (Tự động chấm điểm AI)** | Audio Upload (`.mp3`, `.wav`, `.m4a`, `.webm`) tích hợp ngay trong **Phiếu Phỏng vấn** | Tải trực tiếp file ghi âm cuộc phỏng vấn (kèm trình phát lại & biên bản gỡ băng) | Tùy chọn | Kích hoạt quy trình **ASR gỡ băng tiếng Việt → Ẩn danh PII → Trích xuất STAR-L → Tự động chấm điểm BARS 1–5 & phát hiện Cờ đỏ** để Hội đồng kiểm duyệt. |
 
 #### Quy tắc Bắt buộc: Vị trí Mục tiêu Phỏng vấn luôn cao hơn Vị trí Hiện tại 01 Bậc (+1 Level Ladder)
 
@@ -285,6 +287,25 @@ PHIẾU CHẤM ĐIỂM TỔNG HỢP PHỎNG VẤN 60 PHÚT (5 NĂNG LỰC LÃNH 
 | **Nhân viên** *(Tiềm năng)* | Điểm TB **≥ 3.0** (theo chuẩn NV tiềm năng) & không năng lực nào **< 2.0** & không có Cờ đỏ. | Điểm TB **2.5 – 2.9** (có tố chất rõ ở ít nhất 3/5 năng lực) → Đề xuất đưa vào diện kèm cặp *Next Gen*. | Điểm TB **< 2.5** hoặc có **Cờ đỏ Rủi ro/Văn hóa**. |
 | **Quản lý (Cấp III)** | Điểm TB **≥ 3.0**, *Cân bằng rủi ro* **≥ 3.0**, không năng lực nào **≤ 2.0** & không có Cờ đỏ. | Điểm TB **2.7 – 2.9**, có tối đa 1 năng lực ở mức 2.5 (trừ Rủi ro) → Cần lộ trình IDP 6 tháng trước bổ nhiệm. | Điểm TB **< 2.7**, hoặc *Cân bằng rủi ro* **≤ 2.0**, hoặc có **Cờ đỏ**. |
 | **Lãnh đạo cấp trung (Cấp II)** | Điểm TB **≥ 3.5**, không năng lực nào **< 3.0**, có ít nhất 2 năng lực đạt **≥ 4.0** & không có Cờ đỏ. | Điểm TB **3.0 – 3.4**, không năng lực nào **< 2.5**, *Cân bằng rủi ro* **≥ 3.0** → Quy hoạch nguồn & kèm cặp IDP. | Điểm TB **< 3.0**, hoặc bất kỳ năng lực nào **≤ 2.0**, hoặc có **Cờ đỏ**. |
+
+### 4.5. Đặc tả Chức năng Nhập File Ghi âm & Tự động Chấm điểm Ứng viên trong Phiếu Phỏng vấn
+
+Ngay trong **Phiếu Phỏng vấn Trực tiếp** và **Màn hình Chấm điểm BARS**, hệ thống tích hợp **Module Phân tích Ghi âm & Chấm điểm Tự động (Audio-to-BARS Auto-Scoring)** theo quy trình 4 bước minh bạch, kiểm soát chặt *Human-in-the-Loop*:
+
+```mermaid
+flowchart LR
+    AUD["1. Tải File Ghi âm<br/>(.mp3 / .wav / .m4a / .webm)<br/>+ Trình phát lại tích hợp"] --> ASR["2. Gỡ băng & Ẩn danh PII<br/>(Vietnamese Banking ASR)<br/>Che tên, STK, dữ liệu KH"]
+    ASR --> STAR["3. Trích xuất STAR-L<br/>Tự động phân bổ bằng chứng<br/>vào 5 Năng lực Lãnh đạo"]
+    STAR --> SCORE["4. Đề xuất Điểm BARS 1–5<br/>Đối chiếu Khung +1 bậc<br/>& Quét Cờ đỏ Văn hóa/Rủi ro"]
+    SCORE --> HUMAN["5. Hội đồng Kiểm duyệt<br/>Xem trích dẫn gốc, điều chỉnh<br/>& Nộp điểm chính thức"]
+```
+
+- **Đầu vào:** File ghi âm cuộc phỏng vấn 60 phút (định dạng `.mp3`, `.wav`, `.m4a`, `.ogg`, `.webm`) hoặc biên bản gỡ băng kèm theo; hỗ trợ nút tải **File ghi âm mẫu (Demo)** để kiểm thử nhanh.
+- **Đầu ra tự động điền vào Phiếu Phỏng vấn:**
+  1. Tự động trích xuất và điền bằng chứng vào **5 ô S – T – A – R – L** cho trọn bộ **5 Năng lực Lãnh đạo**.
+  2. Đề xuất **điểm số BARS (1–5)** cho từng năng lực kèm **trích dẫn nguyên văn** câu nói của ứng viên và lý do chấm điểm đối chiếu với chuẩn vị trí mục tiêu (+1 bậc).
+  3. Tự động quét và gắn **Cảnh báo Cờ đỏ** nếu bản ghi âm xuất hiện dấu hiệu *làm tắt quy trình, che giấu rủi ro, đùn đẩy trách nhiệm hoặc chủ quan bảo mật*.
+  4. **Nguyên tắc Kiểm soát Con người (Human-in-the-Loop):** Điểm AI đề xuất luôn gắn nhãn *"Đề xuất từ Ghi âm (Chờ Hội đồng xác nhận)"*; thành viên Hội đồng bắt buộc rà soát và giữ 100% quyền điều chỉnh trước khi nộp điểm Blind Scoring.
 
 ---
 
