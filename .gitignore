@@ -1,0 +1,13 @@
+# Large reference video files (excluded from Git repository)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,377 @@
+/* ==========================================================================
+   VIETINBANK BEI STUDIO — DIGITAL DESIGN SYSTEM
+   Official Brand Palette (Sổ tay Nhân sự Trang 12):
+   - Vietin Dark Blue:  #005993 (RGB 0, 89, 147)
+   - Vietin Red:        #D71249 (RGB 215, 18, 73)
+   - Vietin Light Blue: #80CEFF (RGB 128, 206, 255)
+   ========================================================================== */
+
+:root {
+  /* Official VietinBank Brand Colors */
+  --vtb-blue-dark: #005993;
+  --vtb-blue-deep: #003b66;
+  --vtb-blue-hover: #004777;
+  --vtb-red: #D71249;
+  --vtb-red-hover: #b50d3c;
+  --vtb-red-soft: #fff1f5;
+  --vtb-red-border: #fecdd8;
+  --vtb-blue-light: #80CEFF;
+  --vtb-blue-soft: #edf7ff;
+  --vtb-blue-border: #bde3ff;
+
+  /* Brand Signature Gradient (from VietinBank Handbooks) */
+  --vtb-brand-bar: linear-gradient(90deg, #005993 0%, #0077be 45%, #80CEFF 72%, #D71249 100%);
+  --vtb-hero-gradient: linear-gradient(135deg, #002b4d 0%, #005993 58%, #0c3b6e 100%);
+
+  /* Neutrals (60% Surface Rule) */
+  --bg-page: #f4f7fb;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafd;
+  --bg-muted: #eef3f9;
+  --border-light: #e2e8f0;
+  --border-medium: #cbd5e1;
+
+  /* Typography Ink */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-on-dark: #ffffff;
+
+  /* Semantic Status Colors */
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --success-border: #a7f3d0;
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --warning-border: #fde68a;
+  --danger: #D71249;
+  --danger-soft: #fff1f5;
+  --danger-border: #fecdd8;
+
+  /* Elevation & Radius */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 2px 8px rgba(0, 59, 102, 0.06);
+  --shadow-md: 0 8px 24px rgba(0, 59, 102, 0.09);
+  --shadow-lg: 0 18px 42px rgba(0, 59, 102, 0.14);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Layout */
+  --header-height: 68px;
+  --max-width: 1400px;
+  --font-sans: 'Be Vietnam Pro', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 4px VietinBank Brand Accent Bar */
+.vtb-brand-ribbon {
+  height: 4px;
+  width: 100%;
+  background: var(--vtb-brand-bar);
+  display: block;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+
+h1 { font-size: 1.75rem; color: var(--vtb-blue-dark); }
+h2 { font-size: 1.3rem; color: var(--vtb-blue-dark); }
+h3 { font-size: 1.06rem; }
+h4 { font-size: 0.95rem; }
+
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+
+a { color: var(--vtb-blue-dark); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Utility helpers */
+.hidden { display: none !important; }
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.5rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.5rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.text-sm { font-size: 0.875rem; }
+.text-xs { font-size: 0.78rem; }
+.text-muted { color: var(--text-muted); }
+.text-blue { color: var(--vtb-blue-dark); }
+.text-red { color: var(--vtb-red); }
+.font-semibold { font-weight: 600; }
+.font-bold { font-weight: 700; }
+.w-full { width: 100%; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.15rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--vtb-blue-dark);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 89, 147, 0.22);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--vtb-blue-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 89, 147, 0.3);
+}
+
+.btn-accent {
+  background: var(--vtb-red);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(215, 18, 73, 0.22);
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--vtb-red-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(215, 18, 73, 0.3);
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--vtb-blue-dark);
+  border-color: var(--vtb-blue-dark);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--vtb-blue-soft);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-light);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 0.42rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.btn-lg {
+  padding: 0.82rem 1.5rem;
+  font-size: 0.98rem;
+  border-radius: var(--radius-md);
+}
+
+/* Badges & Pills */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.badge-blue { background: var(--vtb-blue-soft); color: var(--vtb-blue-dark); border: 1px solid var(--vtb-blue-border); }
+.badge-red { background: var(--vtb-red-soft); color: var(--vtb-red); border: 1px solid var(--vtb-red-border); }
+.badge-success { background: var(--success-soft); color: var(--success); border: 1px solid var(--success-border); }
+.badge-warning { background: var(--warning-soft); color: var(--warning); border: 1px solid var(--warning-border); }
+.badge-neutral { background: var(--bg-muted); color: var(--text-secondary); border: 1px solid var(--border-light); }
+.badge-solid-blue { background: var(--vtb-blue-dark); color: #fff; }
+.badge-solid-red { background: var(--vtb-red); color: #fff; }
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card-header {
+  padding: 1.1rem 1.35rem;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--bg-subtle);
+}
+
+.card-body {
+  padding: 1.35rem;
+}
+
+/* Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-control, select.form-control, textarea.form-control {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: #fff;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--vtb-blue-dark);
+  box-shadow: 0 0 0 3px rgba(0, 89, 147, 0.14);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 74px;
+  line-height: 1.5;
+}
+
+/* Alerts & Banners */
+.alert {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  border-left: 4px solid;
+}
+
+.alert-info {
+  background: var(--vtb-blue-soft);
+  border-color: var(--vtb-blue-dark);
+  color: var(--vtb-blue-deep);
+}
+
+.alert-warning {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+  color: #92400e;
+}
+
+.alert-danger {
+  background: var(--danger-soft);
+  border-color: var(--vtb-red);
+  color: #9f1239;
+}
+
+.alert-success {
+  background: var(--success-soft);
+  border-color: var(--success);
+  color: #065f46;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+table.vtb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+table.vtb-table thead th {
+  background: #f0f6fc;
+  color: var(--vtb-blue-deep);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 2px solid var(--vtb-blue-border);
+  white-space: nowrap;
+}
+
+table.vtb-table tbody td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-light);
+  vertical-align: top;
+}
+
+table.vtb-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+table.vtb-table tbody tr:hover {
+  background: #fafcff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--bg-page); }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
