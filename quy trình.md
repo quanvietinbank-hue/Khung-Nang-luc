@@ -345,11 +345,10 @@ flowchart LR
 
 **Các bước thực hiện chi tiết:**
 1. **Khảo sát & Đồng bộ Quy định nội bộ:** Làm việc với Phòng Chính sách Nhân sự & Phát triển Tổ chức (**Phòng CSNS&PTTC**), Ban Triển khai Văn hóa Doanh nghiệp và Khối CNTT để rà soát các quyết định hiện hành (Quy chế quản lý cán bộ, Quy chế đánh giá mức độ HTCV, Khung năng lực 10/2025).
-2. **Xác định 04 Chân dung Người dùng (User Personas) & Phân quyền (RBAC):**
-   - **Ứng viên (Candidate):** Xem lịch phỏng vấn, nhận hướng dẫn chuẩn bị theo STAR, tham gia phỏng vấn trực tuyến/sàng lọc, nhận báo cáo phản hồi phát triển cá nhân (khi được HR mở quyền).
-   - **Hội đồng Phỏng vấn / Giám khảo (Assessor / Panelist):** Xem hồ sơ ứng viên, nhận kịch bản câu hỏi chuyên gia theo vị trí QL/LĐCT, sử dụng AI Co-pilot trong buổi phỏng vấn, ghi nhận bằng chứng STAR-L, chấm điểm độc lập (Blind Scoring) và tham gia phòng Hiệu chỉnh (Calibration).
-   - **Chuyên gia Nhân sự (HR Admin / Assessment Coordinator):** Tạo chiến dịch tuyển chọn/quy hoạch (Top 500, Next Gen, Bổ nhiệm), chọn trọng số năng lực theo chức danh, quản trị Ngân hàng câu hỏi & Khung năng lực, giám sát tiến độ, phê duyệt báo cáo tổng hợp & ma trận 9 ô.
-   - **Quản trị Hệ thống & An toàn Thông tin (System / Security Admin):** Quản lý SSO, phân quyền vai trò, nhật ký kiểm toán (Audit Log), kiểm soát sao lưu và ẩn danh dữ liệu.
+2. **Xác định 03 Vai trò Phân quyền Bảo mật Thực thi (RBAC) trên Web:**
+   - **Quản trị Hệ thống (Admin — Tài khoản mặc định: `Quanlt`):** Toàn quyền thiết lập, tạo mới/sửa/khóa/xóa tài khoản người dùng (`Hội đồng` hoặc `Ứng viên`), quản trị Khung năng lực, import danh sách ứng viên, khởi tạo phiên đơn lẻ/theo lô, sửa/xóa bản ghi và giám sát Audit Log.
+   - **Hội đồng Phỏng vấn / HR (Panel):** Xem tổng quan, import danh sách ứng viên, tạo/sửa/xóa phiên phỏng vấn đơn lẻ hoặc theo lô, xem Kịch bản 60 phút kèm **Bảng neo tham chiếu 5 cấp độ (Điểm 1–5)**, sử dụng Phòng Phỏng vấn + AI Co-pilot + Nhập file ghi âm tự động chấm điểm, chấm độc lập Blind Scoring, Hiệu chỉnh Calibration và xuất Báo cáo IDP.
+   - **Ứng viên (Candidate):** Chỉ đăng nhập bằng tài khoản được Admin cấp; truy cập **Cổng Ứng viên & Tự luyện STAR-L** và **Tra cứu Khung Năng lực** (tuyệt đối không truy cập được danh sách ứng viên khác, bộ đề Hội đồng hay màn hình chấm điểm).
 3. **Định nghĩa Nghiệp vụ Trọng yếu:**
    - Bộ lọc năng lực mặc định theo từng chức danh (ví dụ: Giám đốc Chi nhánh, Trưởng phòng QHKH, Trưởng phòng Ban TSC) nhưng luôn đảm bảo 2 năng lực bắt buộc kiểm soát chặt là **Chính trực** và **Cân bằng rủi ro và phát triển**.
    - Cơ chế quy đổi điểm năng lực sang **Khoảng trống năng lực (Gap = Điểm thực tế − Mức chuẩn yêu cầu)** và kết hợp với dữ liệu KPI để hiển thị trên **Ma trận 9 ô (9-Box Grid)**.
@@ -368,8 +367,10 @@ flowchart LR
    - Thiết lập Design Tokens chính thức (`--vtb-blue-dark: #005993`, `--vtb-red: #D71249`, `--vtb-blue-light: #80CEFF`, spacing, radius, shadow, typography).
    - Chuẩn hóa các component đặc thù: *Thẻ Hành vi 1–5 (BARS Stepper)*, *Huy hiệu Cờ đỏ Văn hóa (Red Flag Badge)*, *Khung Ghi chép 5 ô STAR-L*, *Biểu đồ Mạng nhện 10 Năng lực (Competency Radar Chart)*, *Lưới Ma trận 9 ô*.
 3. **Thiết kế 06 Màn hình Cốt lõi:**
-   - **Màn hình 1 – Dashboard Tổng quan Chiến dịch:** Thống kê số lượng ứng viên QL/LĐCT, tiến độ phỏng vấn, phân bố điểm năng lực theo đơn vị, cảnh báo phiên cần hiệu chỉnh.
-   - **Màn hình 2 – Thiết lập Input Vị trí & Ma trận Kịch bản Phỏng vấn 60 Phút:** Cho phép chọn trực tiếp **03 cấp hiện tại (`Nhân viên` / `Quản lý` / `Lãnh đạo cấp trung`)**, chọn **Vị trí mục tiêu phỏng vấn luôn cao hơn 01 bậc (`Phó phòng` / `Trưởng phòng` / `Phó Giám đốc` / `Giám đốc`)**, mảng nghiệp vụ và tải CV/Portfolio; tự động sinh **Output 1 (Bảng câu hỏi tối ưu 60 phút đi qua trọn vẹn 5 Năng lực Lãnh đạo + 4 câu hỏi đuổi/năng lực)** và cho phép Hội đồng ghim/tùy chỉnh câu hỏi trước giờ G.
+   - **Màn hình 1 – Dashboard Tổng quan & Quản lý Bản ghi:** Thống kê số lượng phiên theo cấp vị trí, tiến độ phỏng vấn, cảnh báo phiên cần hiệu chỉnh; bảng danh sách phiên hỗ trợ đầy đủ **Sửa thông tin phiên**, **Xóa bản ghi (kèm xác nhận)** và chuyển nhanh sang Kịch bản / Phòng Phỏng vấn / Chấm BARS / Hiệu chỉnh / Báo cáo.
+   - **Màn hình 2 – Thiết lập Input Đơn lẻ & Import Danh sách Ứng viên Theo lô:** Cho phép tạo đơn lẻ theo **Droplist 4 chức danh hiện tại** (tự động khóa +1 bậc), hoặc **Import file CSV/Excel danh sách ứng viên** (kèm tải file mẫu CSV), sau đó lựa chọn **Khởi tạo đơn lẻ từng người** hoặc **Khởi tạo đồng loạt theo lô (Batch)** — mỗi ứng viên tự động nhận Mã Bộ đề riêng chống lộ đề.
+   - **Màn hình 2B – Output 1 Kịch bản 60 Phút & Neo Tham chiếu 5 Cấp độ:** Mỗi năng lực hiển thị 03 câu hỏi Mở màn BEI chọn 1 + 04 câu hỏi đào sâu tương ứng + **Lưới Neo Hành vi đầy đủ 5 cấp độ (Điểm 1 → Điểm 5)** để Hội đồng đối chiếu chấm điểm ngay lập tức.
+   - **Màn hình 7 (Chỉ dành cho Admin) – Quản trị Tài khoản & Phân quyền:** Đăng nhập Admin (`Quanlt`) để tạo mới, chỉnh sửa, đổi mật khẩu hoặc xóa tài khoản người dùng theo đúng vai trò `Hội đồng` hoặc `Ứng viên`.
    - **Màn hình 3 – Phòng Phỏng vấn Hành vi (Live Interview Studio – 3 cột):**
      - *Cột trái:* Thanh tiến độ **Time-boxing 60 phút** (5–50–5, cảnh báo vàng ở phút thứ 8/10 của mỗi năng lực) + danh sách 5 Năng lực Lãnh đạo + thanh kiểm tra đã đủ S-T-A-R-L hay chưa.
      - *Cột giữa:* Trình ghi chép nhanh theo thẻ STAR-L (hỗ trợ gỡ băng giọng nói Speech-to-Text tiếng Việt) + **Khung AI Co-pilot** đề xuất câu hỏi đuổi *Funneling / Probing / Tôi hóa / Failure Flip* theo ngữ cảnh thực tế.

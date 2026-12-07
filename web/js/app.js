@@ -3,7 +3,40 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_KEY = 'vtb_bei_studio_state_v4';
+  const STORAGE_KEY = 'vtb_bei_studio_state_v5';
+
+  // Default RBAC User Directory (Admin Quanlt / 123456 can create new Panel & Candidate users)
+  const DEFAULT_USERS = [
+    {
+      id: 'USR-ADMIN-01',
+      username: 'Quanlt',
+      password: '123456',
+      fullName: 'Lê Thanh Quân (Admin)',
+      role: 'ADMIN',
+      unit: 'Quản trị Hệ thống · VietinBank',
+      active: true
+    },
+    {
+      id: 'USR-PANEL-01',
+      username: 'hoidong01',
+      password: '123456',
+      fullName: 'Ông Trần Đức Anh',
+      role: 'PANEL',
+      unit: 'Chủ tịch Hội đồng Đánh giá',
+      active: true
+    },
+    {
+      id: 'USR-CAND-01',
+      username: 'ungvien01',
+      password: '123456',
+      fullName: 'Phạm Hoàng Nam',
+      role: 'CANDIDATE',
+      unit: 'Khách hàng Bán lẻ (KHBL)',
+      active: true
+    }
+  ];
+
+  let loginErrorMsg = '';
 
   // In-memory audio player & auto-scoring session cache (blob URLs are session-scoped)
   let audioRuntime = {
@@ -32,7 +65,13 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.sessions) && parsed.sessions.length > 0) {
+        if (parsed && Array.isArray(parsed.sessions)) {
+          if (!Array.isArray(parsed.users) || parsed.users.length === 0) {
+            parsed.users = JSON.parse(JSON.stringify(DEFAULT_USERS));
+          }
+          if (!Array.isArray(parsed.importedCandidates)) {
+            parsed.importedCandidates = [];
+          }
           return parsed;
         }
       }
@@ -41,11 +80,15 @@
     }
     return {
       isLoggedIn: false,
-      userRole: 'PANEL', // 'PANEL' | 'CANDIDATE'
-      userName: 'Nguyễn Thanh Tùng',
-      userTitle: 'Chủ tịch Hội đồng Đánh giá',
-      activeView: 'dashboard', // dashboard | setup | guide | studio | scoring | calibration | report | library | candidate
+      currentUserId: null,
+      userRole: 'PANEL', // 'ADMIN' | 'PANEL' | 'CANDIDATE'
+      userName: 'Lê Thanh Quân',
+      userTitle: 'Quản trị Hệ thống',
+      users: JSON.parse(JSON.stringify(DEFAULT_USERS)),
+      activeView: 'dashboard', // dashboard | setup | guide | studio | scoring | calibration | report | library | candidate | admin
       dashboardFilter: 'ALL',
+      setupMode: 'SINGLE', // 'SINGLE' | 'IMPORT'
+      importedCandidates: [],
       sessions: JSON.parse(JSON.stringify(window.VTB_DATA.initialSessions)),
       activeSessionId: window.VTB_DATA.initialSessions[0].id,
       nextVariantSeed: 3,
@@ -301,27 +344,42 @@
           <div class="login-box">
             <span class="vtb-brand-ribbon"></span>
             <div class="login-box-inner">
-              <h2 class="mb-2">Đăng nhập Hệ thống</h2>
-              <p class="text-sm text-muted mb-4">Sử dụng tài khoản định danh VietinBank để truy cập không gian Hội đồng &amp; HR.</p>
-
-              <button class="btn btn-primary btn-lg w-full" id="btn-sso-login">
-                🔐 Đăng nhập qua VietinBank SSO (Hội đồng / HR)
-              </button>
-
-              <div class="divider-text">hoặc dành cho Ứng viên</div>
-
-              <div class="form-group mb-3">
-                <label class="form-label" for="cand-code">Mã phiên phỏng vấn / Email đăng ký</label>
-                <input class="form-control" id="cand-code" type="text" placeholder="VD: VTB-2026-0845 hoặc email@domain.com" value="VTB-2026-0845" />
+              <div class="flex items-center justify-between mb-2">
+                <h2>Đăng nhập Bảo mật</h2>
+                <span class="badge badge-blue">RBAC · VietinBank</span>
               </div>
+              <p class="text-sm text-muted mb-4">Nhập Tên đăng nhập và Mật khẩu do Quản trị viên (Admin) cấp để truy cập đúng phân quyền.</p>
 
-              <button class="btn btn-secondary w-full" id="btn-cand-login">
-                👤 Vào Cổng Ứng viên &amp; Tự luyện STAR-L
-              </button>
+              ${
+                loginErrorMsg
+                  ? `<div class="alert alert-danger mb-3" style="padding:0.65rem 0.85rem; font-size:0.82rem;">
+                      <span>⛔</span>
+                      <span>${escapeHtml(loginErrorMsg)}</span>
+                    </div>`
+                  : ''
+              }
+
+              <form id="login-form" autocomplete="off">
+                <div class="form-group mb-3">
+                  <label class="form-label" for="login-username">Tên đăng nhập (Username) *</label>
+                  <input class="form-control" id="login-username" type="text" placeholder="VD: Quanlt, hoidong01, ungvien01" required />
+                </div>
+
+                <div class="form-group mb-4">
+                  <label class="form-label" for="login-password">Mật khẩu (Password) *</label>
+                  <input class="form-control" id="login-password" type="password" placeholder="Nhập mật khẩu" required />
+                </div>
+
+                <button class="btn btn-primary btn-lg w-full" type="submit" id="btn-auth-login">
+                  🔐 Đăng nhập Hệ thống
+                </button>
+              </form>
 
               <div class="alert alert-info mt-4" style="font-size:0.78rem; padding:0.75rem;">
                 <span>🛡️</span>
-                <span>Bằng việc đăng nhập, anh/chị xác nhận tuân thủ Quy định Bảo mật Thông tin và Chuẩn mực Đạo đức Nghề nghiệp VietinBank.</span>
+                <div>
+                  <strong>Phân quyền bảo mật:</strong> Tài khoản <strong>Admin</strong> thiết lập người dùng mới theo đúng vai trò <strong>Hội đồng</strong> hoặc <strong>Ứng viên</strong>. Mọi truy cập trái phân quyền đều bị chặn tự động.
+                </div>
               </div>
             </div>
           </div>
@@ -335,6 +393,7 @@
      ========================================================================== */
   function renderHeader() {
     const isCand = state.userRole === 'CANDIDATE';
+    const isAdmin = state.userRole === 'ADMIN';
     const navItems = isCand
       ? [
           { id: 'candidate', label: 'Cổng Ứng viên & Tự luyện STAR-L' },
@@ -342,14 +401,18 @@
         ]
       : [
           { id: 'dashboard', label: 'Tổng quan' },
-          { id: 'setup', label: 'Thiết lập 60\' (Input)' },
-          { id: 'guide', label: 'Kịch bản 60\' (Output 1)' },
+          { id: 'setup', label: 'Thiết lập & Import' },
+          { id: 'guide', label: 'Kịch bản 60\'' },
           { id: 'studio', label: 'Phòng Phỏng vấn' },
-          { id: 'scoring', label: 'Chấm điểm BARS (Output 2)' },
+          { id: 'scoring', label: 'Chấm BARS' },
           { id: 'calibration', label: 'Hiệu chỉnh' },
-          { id: 'report', label: 'Báo cáo & IDP' },
-          { id: 'library', label: 'Khung Năng lực' }
+          { id: 'report', label: 'Báo cáo' },
+          { id: 'library', label: 'Khung NL' },
+          ...(isAdmin ? [{ id: 'admin', label: '⚙ Quản trị User' }] : [])
         ];
+
+    const roleShort = isAdmin ? 'ADMIN' : isCand ? 'UV' : 'HĐ';
+    const roleLabel = isAdmin ? 'Admin' : isCand ? 'Ứng viên' : 'Hội đồng';
 
     return `
       <header class="app-header">
@@ -378,15 +441,13 @@
           <div class="header-actions">
             ${
               !isCand
-                ? `<button class="btn btn-accent btn-sm" data-nav="setup">+ Tạo phiên 60'</button>`
+                ? `<button class="btn btn-accent btn-sm" data-nav="setup">+ Tạo / Import</button>`
                 : ''
             }
-            <button class="btn btn-ghost btn-sm" id="btn-switch-role" title="Chuyển nhanh giữa Cổng Hội đồng và Cổng Ứng viên">
-              ${isCand ? '⇄ Sang Hội đồng' : '⇄ Cổng Ứng viên'}
-            </button>
-            <div class="user-chip" id="btn-logout" style="cursor:pointer;" title="Nhấn để quay lại màn hình đăng nhập">
-              <div class="user-avatar">${isCand ? 'UV' : 'HĐ'}</div>
-              <span class="font-semibold">${isCand ? 'Ứng viên' : 'Hội đồng'}</span>
+            <div class="user-chip" id="btn-logout" style="cursor:pointer;" title="Nhấn để Đăng xuất">
+              <div class="user-avatar" style="${isAdmin ? 'background:var(--vtb-red);' : ''}">${roleShort}</div>
+              <span class="font-semibold">${escapeHtml(state.userName.split(' ').slice(-2).join(' '))} (${roleLabel})</span>
+              <span class="text-xs text-muted">↪</span>
             </div>
           </div>
         </div>
@@ -530,11 +591,12 @@
                     ${filtered
                       .map((s) => {
                         const pos = window.VTB_DATA.positions[s.targetPosition];
+                        const sheetCode = ensureSessionSheet(s).questionSheet.variantCode;
                         return `
                           <tr>
                             <td>
                               <div class="font-bold">${escapeHtml(s.candidateName)}</div>
-                              <div class="text-xs text-muted">${escapeHtml(s.id)} · ${escapeHtml(s.currentRole)}</div>
+                              <div class="text-xs text-muted">${escapeHtml(s.id)} · ${escapeHtml(s.currentRole)} · <strong>Đề ${sheetCode}</strong></div>
                             </td>
                             <td>
                               <span class="badge ${s.targetPosition === 'LDCT' ? 'badge-solid-blue' : s.targetPosition === 'QL' ? 'badge-blue' : 'badge-neutral'}">
@@ -546,20 +608,24 @@
                               <div class="text-xs text-muted">${escapeHtml(s.businessUnit)} · KPI: <strong>${escapeHtml(s.kpiRating)}</strong></div>
                             </td>
                             <td class="text-sm tabular-nums">
-                              <div><strong>60 phút</strong> (5 NL Lãnh đạo)</div>
+                              <div><strong>60 phút</strong></div>
                               <div class="text-xs text-muted">${escapeHtml(s.date)}</div>
                             </td>
                             <td>${renderStatusBadge(s.status)}</td>
-                            <td style="text-align:right; white-space:nowrap;">
-                              <button class="btn btn-ghost btn-sm" data-open-session="guide" data-sid="${s.id}">Kịch bản 60'</button>
-                              <button class="btn btn-ghost btn-sm" data-open-session="studio" data-sid="${s.id}">Phỏng vấn</button>
-                              ${
-                                s.status === 'CALIBRATING'
-                                  ? `<button class="btn btn-accent btn-sm" data-open-session="calibration" data-sid="${s.id}">Hiệu chỉnh →</button>`
-                                  : s.status === 'FINALIZED'
-                                  ? `<button class="btn btn-primary btn-sm" data-open-session="report" data-sid="${s.id}">Xem Báo cáo</button>`
-                                  : `<button class="btn btn-secondary btn-sm" data-open-session="scoring" data-sid="${s.id}">Chấm BARS</button>`
-                              }
+                            <td>
+                              <div class="action-btn-group">
+                                <button class="btn btn-ghost btn-sm" data-open-session="guide" data-sid="${s.id}">Kịch bản</button>
+                                <button class="btn btn-ghost btn-sm" data-open-session="studio" data-sid="${s.id}">Phỏng vấn</button>
+                                ${
+                                  s.status === 'CALIBRATING'
+                                    ? `<button class="btn btn-accent btn-sm" data-open-session="calibration" data-sid="${s.id}">Hiệu chỉnh</button>`
+                                    : s.status === 'FINALIZED'
+                                    ? `<button class="btn btn-primary btn-sm" data-open-session="report" data-sid="${s.id}">Báo cáo</button>`
+                                    : `<button class="btn btn-secondary btn-sm" data-open-session="scoring" data-sid="${s.id}">Chấm BARS</button>`
+                                }
+                                <button class="btn btn-ghost btn-sm" data-edit-session="${s.id}" title="Sửa thông tin phiên">✏️ Sửa</button>
+                                <button class="btn btn-danger-ghost btn-sm" data-delete-session="${s.id}" title="Xóa bản ghi">🗑️ Xóa</button>
+                              </div>
                             </td>
                           </tr>
                         `;
@@ -574,29 +640,159 @@
   }
 
   /* ==========================================================================
-     VIEW 2: INPUT STUDIO — 3-LEVEL POSITION SELECTOR
+     VIEW 2: INPUT STUDIO — SINGLE SETUP + IMPORT CANDIDATES (SINGLE / BATCH)
      ========================================================================== */
+  function renderImportPanel() {
+    const list = state.importedCandidates || [];
+    const selectedCount = list.filter((c) => c.selected && !c.createdSessionId).length;
+    const allUncreated = list.filter((c) => !c.createdSessionId);
+    const allChecked = allUncreated.length > 0 && allUncreated.every((c) => c.selected);
+
+    return `
+      <div class="card mb-4">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div>
+            <h3>📥 Import Danh sách Ứng viên (CSV / Excel) &amp; Khởi tạo Phiên (Đơn lẻ / Theo lô)</h3>
+            <span class="text-xs text-muted">Cột chuẩn: <code>Họ tên, Chức danh hiện tại (Nhân viên|Phó phòng|Trưởng phòng|Phó Giám đốc), Đơn vị, Xếp loại KPI (A++|A+|A|B|C), Lịch phỏng vấn</code></span>
+          </div>
+          <div class="flex gap-2" style="flex-wrap:wrap;">
+            <button class="btn btn-ghost btn-sm" id="btn-download-csv-tpl">📄 Tải File Mẫu CSV</button>
+            <button class="btn btn-secondary btn-sm" id="btn-load-demo-import">✨ Nạp 5 Ứng viên Mẫu (Demo)</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="import-box">
+            <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:1rem;">
+              <div style="flex:1; min-width:250px;">
+                <label class="form-label" for="inp-import-csv">Tải lên tệp CSV / TXT danh sách ứng viên (hỗ trợ UTF-8 tiếng Việt, dấu phẩy hoặc chấm phẩy)</label>
+                <input class="form-control" id="inp-import-csv" type="file" accept=".csv,.txt" style="background:#fff; padding:0.45rem;" />
+              </div>
+              <div class="text-xs text-blue" style="max-width:340px;">
+                <strong>Quy tắc tự động:</strong> Mỗi ứng viên sau khi import sẽ tự động ánh xạ <strong>Vị trí mục tiêu (+1 bậc)</strong> và khi khởi tạo theo lô sẽ tự động cấp <strong>Mã Bộ đề khác nhau (#A1, #B2, #C3...)</strong> chống lộ đề.
+              </div>
+            </div>
+
+            <div class="form-group mt-3">
+              <label class="form-label text-xs" for="inp-paste-csv">Hoặc dán nhanh nhiều dòng trực tiếp từ Excel (mỗi dòng 1 ứng viên):</label>
+              <div class="flex gap-2" style="align-items:flex-start; flex-wrap:wrap;">
+                <textarea class="form-control" id="inp-paste-csv" rows="3" style="flex:1; min-width:260px; font-size:0.82rem;" placeholder="VD: Nguyễn Văn A, Nhân viên, Khách hàng Doanh nghiệp (KHDN), A++, 08/12/2026 · 09:00&#10;Trần Thị B, Phó phòng, Khách hàng Bán lẻ (KHBL), A+, 08/12/2026 · 10:30"></textarea>
+                <button class="btn btn-primary" id="btn-parse-paste-csv">➕ Nhập vào Danh sách chờ</button>
+              </div>
+            </div>
+          </div>
+
+          ${
+            list.length > 0
+              ? `<div class="mt-4">
+                  <div class="flex items-center justify-between mb-3" style="flex-wrap:wrap; gap:0.75rem;">
+                    <div class="flex items-center gap-2">
+                      <h4 class="text-blue">Danh sách Ứng viên đã Import (${list.length} ứng viên)</h4>
+                      <span class="badge badge-blue">Đã chọn khởi tạo: ${selectedCount}</span>
+                    </div>
+                    <div class="flex gap-2" style="flex-wrap:wrap;">
+                      <button class="btn btn-ghost btn-sm" id="btn-clear-import">Xóa danh sách chờ</button>
+                      <button class="btn btn-accent" id="btn-batch-create-sessions" ${selectedCount === 0 ? 'disabled' : ''}>
+                        🚀 Khởi tạo Phiên theo Lô (${selectedCount} ứng viên đã chọn)
+                      </button>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="vtb-table">
+                      <thead>
+                        <tr>
+                          <th style="width:40px; text-align:center;">
+                            <input type="checkbox" id="cb-import-all" ${allChecked ? 'checked' : ''} />
+                          </th>
+                          <th>Họ và tên ứng viên</th>
+                          <th>Chức danh hiện tại → Mục tiêu (+1 bậc)</th>
+                          <th>Đơn vị / Mảng</th>
+                          <th>KPI</th>
+                          <th>Trạng thái</th>
+                          <th style="text-align:right;">Khởi tạo Đơn lẻ / Xóa</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${list
+                          .map((c) => {
+                            const ladder =
+                              window.VTB_DATA.promotionLadder.find((r) => r.currentTitle === c.currentRole) ||
+                              window.VTB_DATA.promotionLadder[0];
+                            return `
+                              <tr>
+                                <td style="text-align:center;">
+                                  <input type="checkbox" data-import-check="${c.id}" ${c.selected ? 'checked' : ''} ${c.createdSessionId ? 'disabled' : ''} />
+                                </td>
+                                <td class="font-bold">${escapeHtml(c.candidateName)}</td>
+                                <td>
+                                  <span class="font-semibold">${escapeHtml(ladder.currentTitle)}</span>
+                                  <span class="text-red font-bold"> → ${escapeHtml(ladder.targetTitle)}</span>
+                                </td>
+                                <td class="text-sm">${escapeHtml(c.businessUnit)}</td>
+                                <td><span class="badge badge-blue">${escapeHtml(c.kpiRating)}</span></td>
+                                <td>
+                                  ${
+                                    c.createdSessionId
+                                      ? `<span class="badge badge-success">✓ Đã tạo (${escapeHtml(c.createdSessionId)})</span>`
+                                      : `<span class="badge badge-neutral">Chờ khởi tạo</span>`
+                                  }
+                                </td>
+                                <td>
+                                  <div class="action-btn-group">
+                                    ${
+                                      c.createdSessionId
+                                        ? `<button class="btn btn-primary btn-sm" data-open-session="guide" data-sid="${c.createdSessionId}">Mở Kịch bản</button>`
+                                        : `<button class="btn btn-secondary btn-sm" data-import-single="${c.id}">▶ Tạo đơn lẻ</button>`
+                                    }
+                                    <button class="btn btn-danger-ghost btn-sm" data-import-remove="${c.id}">🗑️</button>
+                                  </div>
+                                </td>
+                              </tr>
+                            `;
+                          })
+                          .join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+  }
+
   function renderSetupView() {
     const d = state.setupDraft;
     const pos = window.VTB_DATA.positions[d.targetPosition];
+    const isImport = state.setupMode === 'IMPORT';
 
     return `
       <div class="page-header">
         <div>
-          <h1>Thiết lập Phiên Phỏng vấn Hành vi Chuẩn 60 Phút</h1>
+          <h1>Thiết lập Phiên Phỏng vấn Thăng tiến &amp; Import Danh sách Ứng viên</h1>
           <p class="page-subtitle">
-            Chọn cấp vị trí mục tiêu bên dưới. Hệ thống sẽ kích hoạt <strong>Skill Phỏng vấn Hành vi VietinBank</strong> để tạo trọn bộ câu hỏi tối ưu qua <strong>5 Năng lực Lãnh đạo</strong>, 20 câu hỏi đuổi chuyên gia và bảng neo chấm điểm <strong>BARS 1–5</strong> tương ứng.
+            Khởi tạo <strong>đơn lẻ</strong> hoặc <strong>import danh sách &amp; tạo theo lô (Batch)</strong>. Hệ thống tự động khóa quy tắc <strong>+1 bậc liền kề</strong> và cấp <strong>Mã Bộ đề khác nhau</strong> chống lộ đề cho các ứng viên cùng vị trí.
           </p>
+        </div>
+        <div class="flex gap-2">
+          <button class="btn ${!isImport ? 'btn-primary' : 'btn-ghost'}" data-setup-mode="SINGLE">👤 Tạo Phiên Đơn lẻ</button>
+          <button class="btn ${isImport ? 'btn-primary' : 'btn-ghost'}" data-setup-mode="IMPORT">📥 Import Danh sách &amp; Tạo theo Lô (${(state.importedCandidates || []).length})</button>
         </div>
       </div>
 
-      <div class="stepper">
-        <div class="step-pill active"><span>1</span> Chọn Input Vị trí (NV / QL / LĐCT)</div>
-        <div class="step-pill"><span>2</span> Xem &amp; Tùy chỉnh Kịch bản 60 Phút</div>
-        <div class="step-pill"><span>3</span> Phòng Phỏng vấn &amp; Chấm điểm BARS 1–5</div>
-      </div>
+      ${isImport ? renderImportPanel() : ''}
 
-      <div class="card mb-4">
+      ${
+        !isImport
+          ? `<div class="stepper">
+        <div class="step-pill active"><span>1</span> Chọn Chức danh hiện tại &amp; Mục tiêu (+1 bậc)</div>
+        <div class="step-pill"><span>2</span> Xem &amp; Chọn Câu hỏi Đa phiên bản 60'</div>
+        <div class="step-pill"><span>3</span> Phòng Phỏng vấn &amp; Chấm BARS 1–5</div>
+      </div>`
+          : ''
+      }
+
+      <div class="card mb-4 ${isImport ? 'hidden' : ''}">
         <div class="card-header">
           <h3>1. Chọn vị trí phỏng vấn (Input Bắt buộc)</h3>
           <span class="badge badge-blue">Phạm vi mặc định: 5 Năng lực Lãnh đạo · 60 phút</span>
@@ -631,7 +827,7 @@
         </div>
       </div>
 
-      <div class="card mb-4">
+      <div class="card mb-4 ${isImport ? 'hidden' : ''}">
         <div class="card-header">
           <h3>2. Thông tin Ứng viên &amp; Bối cảnh Đánh giá</h3>
           <span class="text-xs text-muted">Tự động cá nhân hóa kịch bản &amp; bảng chấm điểm</span>
@@ -859,10 +1055,33 @@
                     .join('')}
                 </div>
 
-                <div class="alert alert-success mt-3" style="padding:0.7rem 0.9rem; font-size:0.82rem;">
-                  <span>🎯</span>
-                  <div>
-                    <strong>Neo Đạt chuẩn (Điểm 3 – ${pos.shortTitle}):</strong> ${anchor3}
+                <!-- 5-LEVEL BARS REFERENCE GRID FOR RAPID PANEL SCORING -->
+                <div class="bars-ref-wrap">
+                  <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:0.4rem;">
+                    <div class="text-xs font-bold text-blue" style="text-transform:uppercase; letter-spacing:0.03em;">
+                      🎯 Bảng Tham chiếu Neo Đạt chuẩn Theo 05 Cấp độ (Thang BARS 1–5 chuẩn VietinBank · ${pos.shortTitle})
+                    </div>
+                    <span class="text-xs text-muted">Đối chiếu nhanh trong lúc phỏng vấn</span>
+                  </div>
+                  <div class="bars-ref-grid">
+                    ${[1, 2, 3, 4, 5]
+                      .map((lvl) => {
+                        const desc = lvl === 3 ? c.bars[3][s.targetPosition] : c.bars[lvl];
+                        const leg = window.VTB_DATA.barsLegend[lvl - 1];
+                        return `
+                          <div class="bars-ref-cell lvl-${lvl}">
+                            <div class="bars-ref-head">
+                              <span style="color:${lvl === 1 ? 'var(--vtb-red)' : lvl === 2 ? 'var(--warning)' : lvl === 5 ? 'var(--success)' : 'var(--vtb-blue-dark)'};">
+                                Cấp ${lvl}/5
+                              </span>
+                              ${lvl === 3 ? `<span class="badge badge-solid-blue" style="font-size:0.62rem; padding:0.12rem 0.4rem;">Đạt chuẩn</span>` : ''}
+                            </div>
+                            <div class="text-xs font-semibold" style="color:var(--text-secondary);">${leg.tag}</div>
+                            <div style="color:var(--text-primary);">${desc}</div>
+                          </div>
+                        `;
+                      })
+                      .join('')}
                   </div>
                 </div>
               </div>
@@ -1869,8 +2088,396 @@
   }
 
   /* ==========================================================================
-     MODALS: 6 BIASES & 3 EMAIL TEMPLATES
+     VIEW 10: ADMIN USER MANAGEMENT (ADMIN ONLY — DEFAULT: Quanlt / 123456)
      ========================================================================== */
+  function renderAdminView() {
+    if (state.userRole !== 'ADMIN') {
+      return `<div class="alert alert-danger"><span>⛔</span><div>Truy cập bị từ chối. Chức năng Quản trị Tài khoản chỉ dành cho tài khoản <strong>Admin</strong>.</div></div>`;
+    }
+    const users = state.users || [];
+    const cntAdmin = users.filter((u) => u.role === 'ADMIN').length;
+    const cntPanel = users.filter((u) => u.role === 'PANEL').length;
+    const cntCand = users.filter((u) => u.role === 'CANDIDATE').length;
+
+    return `
+      <div class="page-header">
+        <div>
+          <span class="badge badge-solid-red mb-2">QUẢN TRỊ AN TOÀN HỆ THỐNG · CHỈ DÀNH CHO ADMIN</span>
+          <h1>Quản lý Tài khoản &amp; Phân quyền Người dùng (RBAC)</h1>
+          <p class="page-subtitle">
+            Thiết lập tài khoản mới cho <strong>Hội đồng Đánh giá</strong> hoặc <strong>Ứng viên</strong>. Người dùng sau khi tạo có thể đăng nhập ngay bằng Tên đăng nhập &amp; Mật khẩu được cấp.
+          </p>
+        </div>
+      </div>
+
+      <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+        <div class="kpi-card kpi-red">
+          <div class="kpi-label">Tài khoản Quản trị (Admin)</div>
+          <div class="kpi-value tabular-nums">${cntAdmin}</div>
+          <div class="kpi-meta">Toàn quyền quản lý User &amp; dữ liệu hệ thống</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tài khoản Hội đồng Đánh giá</div>
+          <div class="kpi-value tabular-nums">${cntPanel}</div>
+          <div class="kpi-meta">Phỏng vấn, Import/Lô, Chấm BARS, Hiệu chỉnh &amp; Báo cáo</div>
+        </div>
+        <div class="kpi-card kpi-light">
+          <div class="kpi-label">Tài khoản Ứng viên</div>
+          <div class="kpi-value tabular-nums">${cntCand}</div>
+          <div class="kpi-meta">Chỉ truy cập Cổng Ứng viên &amp; Tự luyện STAR-L</div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-header">
+          <h3>➕ Tạo Tài khoản Người dùng Mới (New User)</h3>
+          <span class="text-xs text-muted">Phân quyền chặt theo vai trò Hội đồng hoặc Ứng viên</span>
+        </div>
+        <div class="card-body">
+          <form id="admin-create-user-form">
+            <div class="config-grid">
+              <div class="form-group">
+                <label class="form-label" for="nu-username">Tên đăng nhập (Username) *</label>
+                <input class="form-control" id="nu-username" type="text" placeholder="VD: hoidong02 hoặc ungvien02" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="nu-password">Mật khẩu (Password) *</label>
+                <input class="form-control" id="nu-password" type="text" placeholder="VD: 123456" value="123456" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="nu-role">Vai trò phân quyền *</label>
+                <select class="form-control" id="nu-role">
+                  <option value="PANEL">Hội đồng Đánh giá (PANEL)</option>
+                  <option value="CANDIDATE">Ứng viên (CANDIDATE)</option>
+                  <option value="ADMIN">Quản trị viên (ADMIN)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="nu-fullname">Họ và tên *</label>
+                <input class="form-control" id="nu-fullname" type="text" placeholder="VD: Bà Nguyễn Thu Hương" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="nu-unit">Đơn vị / Chức danh</label>
+                <input class="form-control" id="nu-unit" type="text" placeholder="VD: Thành viên Hội đồng · Phòng CSNS&amp;PTTC" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button class="btn btn-primary" type="submit" style="height:42px;">✓ Tạo Tài khoản Mới</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>Danh sách Tài khoản Hệ thống (${users.length} tài khoản)</h3>
+        </div>
+        <div class="table-wrap" style="border:none;">
+          <table class="vtb-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Họ và tên</th>
+                <th>Vai trò</th>
+                <th>Đơn vị / Chức danh</th>
+                <th>Trạng thái</th>
+                <th style="text-align:right;">Quản lý</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${users
+                .map((u) => {
+                  const isRoot = u.username.toLowerCase() === 'quanlt';
+                  const roleBadge =
+                    u.role === 'ADMIN'
+                      ? '<span class="badge badge-solid-red">ADMIN</span>'
+                      : u.role === 'PANEL'
+                      ? '<span class="badge badge-solid-blue">Hội đồng</span>'
+                      : '<span class="badge badge-neutral">Ứng viên</span>';
+                  return `
+                    <tr>
+                      <td class="font-bold text-blue">${escapeHtml(u.username)}</td>
+                      <td class="font-semibold">${escapeHtml(u.fullName)}</td>
+                      <td>${roleBadge}</td>
+                      <td class="text-sm text-muted">${escapeHtml(u.unit || '—')}</td>
+                      <td>
+                        <span class="badge ${u.active ? 'badge-success' : 'badge-red'}">
+                          ${u.active ? '✓ Hoạt động' : '🔒 Đã khóa'}
+                        </span>
+                      </td>
+                      <td>
+                        <div class="action-btn-group">
+                          <button class="btn btn-ghost btn-sm" data-edit-user="${u.id}">✏️ Sửa / Đổi MK</button>
+                          ${
+                            !isRoot
+                              ? `<button class="btn btn-ghost btn-sm" data-toggle-user="${u.id}">${u.active ? '🔒 Khóa' : '🔓 Mở'}</button>
+                                 <button class="btn btn-danger-ghost btn-sm" data-del-user="${u.id}">🗑️ Xóa</button>`
+                              : '<span class="text-xs text-muted" style="padding:0.3rem 0.5rem;">Tài khoản gốc</span>'
+                          }
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                })
+                .join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ==========================================================================
+     MODALS: EDIT/DELETE SESSION, EDIT USER, 6 BIASES & 3 EMAIL TEMPLATES
+     ========================================================================== */
+  function openEditSessionModal(sessionId) {
+    const s = state.sessions.find((x) => x.id === sessionId);
+    if (!s) return;
+    const html = `
+      <div class="flex flex-col gap-3">
+        <div class="form-group">
+          <label class="form-label" for="es-name">Họ và tên ứng viên *</label>
+          <input class="form-control" id="es-name" type="text" value="${escapeHtml(s.candidateName)}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="es-role">Chức danh hiện tại (Tự động đồng bộ mục tiêu +1 bậc) *</label>
+          <select class="form-control" id="es-role">
+            ${window.VTB_DATA.promotionLadder
+              .map(
+                (r) =>
+                  `<option value="${r.currentTitle}" ${s.currentRole === r.currentTitle ? 'selected' : ''}>${r.currentTitle} → Mục tiêu: ${r.targetTitle}</option>`
+              )
+              .join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="es-unit">Đơn vị / Mảng nghiệp vụ</label>
+          <input class="form-control" id="es-unit" type="text" value="${escapeHtml(s.businessUnit)}" />
+        </div>
+        <div class="flex gap-3">
+          <div class="form-group w-full">
+            <label class="form-label" for="es-kpi">Xếp loại hoàn thành KPI</label>
+            <select class="form-control" id="es-kpi">
+              ${window.VTB_DATA.kpiRatings
+                .map((k) => `<option value="${k.code}" ${s.kpiRating === k.code ? 'selected' : ''}>${k.label}</option>`)
+                .join('')}
+            </select>
+          </div>
+          <div class="form-group w-full">
+            <label class="form-label" for="es-status">Trạng thái phiên</label>
+            <select class="form-control" id="es-status">
+              ${[
+                { k: 'SCHEDULED', l: 'Đã lên lịch' },
+                { k: 'IN_PROGRESS', l: 'Đang phỏng vấn' },
+                { k: 'BLIND_SCORING', l: 'Chờ chấm độc lập' },
+                { k: 'CALIBRATING', l: 'Chờ Hiệu chỉnh' },
+                { k: 'FINALIZED', l: 'Đã chốt & Xuất IDP' }
+              ]
+                .map((st) => `<option value="${st.k}" ${s.status === st.k ? 'selected' : ''}>${st.l}</option>`)
+                .join('')}
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="es-date">Lịch phỏng vấn</label>
+          <input class="form-control" id="es-date" type="text" value="${escapeHtml(s.date)}" />
+        </div>
+      </div>
+    `;
+    openModal(
+      `✏️ Chỉnh sửa Phiên Phỏng vấn (${escapeHtml(s.id)})`,
+      html,
+      `<button class="btn btn-ghost btn-sm" id="es-cancel">Hủy</button>
+       <button class="btn btn-primary btn-sm" id="es-save">Lưu thay đổi</button>`
+    );
+    document.getElementById('es-cancel').onclick = closeModal;
+    document.getElementById('es-save').onclick = () => {
+      const nameVal = document.getElementById('es-name').value.trim();
+      if (!nameVal) {
+        showToast('Họ và tên ứng viên không được để trống.', 'warning');
+        return;
+      }
+      const chosenRole = document.getElementById('es-role').value;
+      const ladder = window.VTB_DATA.promotionLadder.find((r) => r.currentTitle === chosenRole) || window.VTB_DATA.promotionLadder[0];
+      const levelChanged = s.targetPosition !== ladder.levelCode;
+
+      s.candidateName = nameVal;
+      s.currentRole = ladder.currentTitle;
+      s.targetPosition = ladder.levelCode;
+      s.assessmentPurpose = ladder.label;
+      s.businessUnit = document.getElementById('es-unit').value.trim() || s.businessUnit;
+      s.kpiRating = document.getElementById('es-kpi').value;
+      s.status = document.getElementById('es-status').value;
+      s.date = document.getElementById('es-date').value.trim() || s.date;
+
+      if (levelChanged) {
+        const seed = Number(state.nextVariantSeed || 0);
+        state.nextVariantSeed = seed + 1;
+        s.variantSeed = seed;
+        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed);
+      }
+      saveState();
+      closeModal();
+      showToast(`Đã cập nhật thông tin phiên của ứng viên ${s.candidateName}!`, 'success');
+      render();
+    };
+  }
+
+  function openDeleteSessionModal(sessionId) {
+    const s = state.sessions.find((x) => x.id === sessionId);
+    if (!s) return;
+    openModal(
+      '🗑️ Xác nhận Xóa Bản ghi Phỏng vấn',
+      `<p>Bạn có chắc chắn muốn xóa phiên phỏng vấn <strong>${escapeHtml(s.id)}</strong> của ứng viên <strong>${escapeHtml(s.candidateName)}</strong> (${escapeHtml(s.currentRole)} → ${escapeHtml(s.assessmentPurpose.split(' (')[0])})?</p>
+       <div class="alert alert-danger mt-3"><span>⚠️</span><div>Toàn bộ ghi chép STAR-L và điểm chấm của phiên này sẽ bị xóa khỏi danh sách và không thể hoàn tác.</div></div>`,
+      `<button class="btn btn-ghost btn-sm" id="ds-cancel">Hủy</button>
+       <button class="btn btn-accent btn-sm" id="ds-confirm">Xác nhận Xóa</button>`
+    );
+    document.getElementById('ds-cancel').onclick = closeModal;
+    document.getElementById('ds-confirm').onclick = () => {
+      state.sessions = state.sessions.filter((x) => x.id !== sessionId);
+      if (state.activeSessionId === sessionId) {
+        state.activeSessionId = state.sessions.length > 0 ? state.sessions[0].id : null;
+      }
+      saveState();
+      closeModal();
+      showToast(`Đã xóa bản ghi phiên phỏng vấn của ${s.candidateName}.`, 'info');
+      render();
+    };
+  }
+
+  function openEditUserModal(userId) {
+    const u = (state.users || []).find((x) => x.id === userId);
+    if (!u) return;
+    const isRoot = u.username.toLowerCase() === 'quanlt';
+    const html = `
+      <div class="flex flex-col gap-3">
+        <div class="form-group">
+          <label class="form-label">Tên đăng nhập (Username)</label>
+          <input class="form-control" type="text" value="${escapeHtml(u.username)}" disabled />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eu-name">Họ và tên *</label>
+          <input class="form-control" id="eu-name" type="text" value="${escapeHtml(u.fullName)}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eu-pass">Mật khẩu mới *</label>
+          <input class="form-control" id="eu-pass" type="text" value="${escapeHtml(u.password)}" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eu-role">Vai trò phân quyền</label>
+          <select class="form-control" id="eu-role" ${isRoot ? 'disabled' : ''}>
+            <option value="PANEL" ${u.role === 'PANEL' ? 'selected' : ''}>Hội đồng Đánh giá (PANEL)</option>
+            <option value="CANDIDATE" ${u.role === 'CANDIDATE' ? 'selected' : ''}>Ứng viên (CANDIDATE)</option>
+            <option value="ADMIN" ${u.role === 'ADMIN' ? 'selected' : ''}>Quản trị viên (ADMIN)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="eu-unit">Đơn vị / Chức danh</label>
+          <input class="form-control" id="eu-unit" type="text" value="${escapeHtml(u.unit || '')}" />
+        </div>
+      </div>
+    `;
+    openModal(
+      `✏️ Cập nhật Tài khoản (${escapeHtml(u.username)})`,
+      html,
+      `<button class="btn btn-ghost btn-sm" id="eu-cancel">Hủy</button>
+       <button class="btn btn-primary btn-sm" id="eu-save">Lưu cập nhật</button>`
+    );
+    document.getElementById('eu-cancel').onclick = closeModal;
+    document.getElementById('eu-save').onclick = () => {
+      const fn = document.getElementById('eu-name').value.trim();
+      const pw = document.getElementById('eu-pass').value.trim();
+      if (!fn || !pw) {
+        showToast('Họ tên và Mật khẩu không được để trống.', 'warning');
+        return;
+      }
+      u.fullName = fn;
+      u.password = pw;
+      if (!isRoot) u.role = document.getElementById('eu-role').value;
+      u.unit = document.getElementById('eu-unit').value.trim();
+      saveState();
+      closeModal();
+      showToast(`Đã cập nhật tài khoản "${u.username}" thành công!`, 'success');
+      render();
+    };
+  }
+
+  /* CSV Parser for Candidate List Import (supports comma, semicolon, tab from Excel) */
+  function parseImportedCandidateLines(rawText) {
+    const lines = (rawText || '')
+      .replace(/^\uFEFF/, '')
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    const added = [];
+    lines.forEach((line, idx) => {
+      // Skip header line
+      if (idx === 0 && /họ\s*tên|ho\s*ten|ứng\s*viên|chức\s*danh/i.test(line)) return;
+      const delim = line.includes('\t') ? '\t' : line.includes(';') ? ';' : ',';
+      const cols = line.split(delim).map((c) => c.trim().replace(/^"|"$/g, ''));
+      const name = cols[0];
+      if (!name) return;
+
+      const rawRole = (cols[1] || 'Nhân viên').toLowerCase();
+      let role = 'Nhân viên';
+      if (rawRole.includes('phó giám đốc') || rawRole.includes('pgđ')) role = 'Phó Giám đốc';
+      else if (rawRole.includes('trưởng phòng') || rawRole.includes('tp')) role = 'Trưởng phòng';
+      else if (rawRole.includes('phó phòng') || rawRole.includes('pp')) role = 'Phó phòng';
+
+      const unit = cols[2] || 'Khách hàng Doanh nghiệp (KHDN)';
+      const rawKpi = (cols[3] || 'A+').toUpperCase();
+      const validKpi = ['A++', 'A+', 'A', 'B', 'C'].includes(rawKpi) ? rawKpi : 'A+';
+      const dateStr = cols[4] || '';
+
+      added.push({
+        id: `IMP-${Date.now()}-${Math.floor(Math.random() * 9999)}-${idx}`,
+        candidateName: name,
+        currentRole: role,
+        businessUnit: unit,
+        kpiRating: validKpi,
+        date: dateStr,
+        selected: true,
+        createdSessionId: null
+      });
+    });
+    return added;
+  }
+
+  function createSessionFromCandidateObj(candObj) {
+    const ladder =
+      window.VTB_DATA.promotionLadder.find((r) => r.currentTitle === candObj.currentRole) ||
+      window.VTB_DATA.promotionLadder[0];
+    const seed = Number(state.nextVariantSeed || 0);
+    state.nextVariantSeed = seed + 1;
+    const now = new Date();
+    const defaultDate = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} · ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const newId = `VTB-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const newSession = {
+      id: newId,
+      candidateName: candObj.candidateName,
+      currentRole: ladder.currentTitle,
+      targetPosition: ladder.levelCode,
+      businessUnit: candObj.businessUnit || 'Khách hàng Doanh nghiệp (KHDN)',
+      assessmentPurpose: ladder.label,
+      date: candObj.date || defaultDate,
+      kpiRating: candObj.kpiRating || 'A+',
+      status: 'SCHEDULED',
+      variantSeed: seed,
+      questionSheet: window.VTB_QBANK.generateSheet(ladder.levelCode, seed),
+      redFlags: [],
+      starlNotes: {},
+      assessors: [],
+      finalScores: null,
+      calibrationNote: ''
+    };
+    state.sessions.unshift(newSession);
+    candObj.createdSessionId = newId;
+    candObj.selected = false;
+    return newSession;
+  }
+
   function openBiasesModal() {
     const html = window.VTB_DATA.sixBiases
       .map(
@@ -1948,18 +2555,40 @@
       return;
     }
 
+    // Strict RBAC route guard
+    if (state.userRole === 'CANDIDATE' && !['candidate', 'library'].includes(state.activeView)) {
+      state.activeView = 'candidate';
+    }
+    if (state.userRole !== 'ADMIN' && state.activeView === 'admin') {
+      state.activeView = 'dashboard';
+    }
+
+    const needsSession = ['guide', 'studio', 'scoring', 'calibration', 'report'].includes(state.activeView);
     let mainHtml = '';
-    switch (state.activeView) {
-      case 'dashboard': mainHtml = renderDashboardView(); break;
-      case 'setup': mainHtml = renderSetupView(); break;
-      case 'guide': mainHtml = renderGuideView(); break;
-      case 'studio': mainHtml = renderStudioView(); break;
-      case 'scoring': mainHtml = renderScoringView(); break;
-      case 'calibration': mainHtml = renderCalibrationView(); break;
-      case 'report': mainHtml = renderReportView(); break;
-      case 'library': mainHtml = renderLibraryView(); break;
-      case 'candidate': mainHtml = renderCandidateView(); break;
-      default: mainHtml = renderDashboardView();
+    if (needsSession && (!state.sessions || state.sessions.length === 0)) {
+      mainHtml = `
+        <div class="card">
+          <div class="card-body" style="text-align:center; padding:3rem 1.5rem;">
+            <h2 class="mb-2">Chưa có phiên phỏng vấn nào</h2>
+            <p class="text-sm text-muted mb-4">Danh sách phiên phỏng vấn hiện đang trống. Vui lòng tạo phiên đơn lẻ hoặc import danh sách ứng viên để bắt đầu.</p>
+            <button class="btn btn-primary" data-nav="setup">+ Tạo phiên / Import Danh sách Ứng viên</button>
+          </div>
+        </div>
+      `;
+    } else {
+      switch (state.activeView) {
+        case 'dashboard': mainHtml = renderDashboardView(); break;
+        case 'setup': mainHtml = renderSetupView(); break;
+        case 'guide': mainHtml = renderGuideView(); break;
+        case 'studio': mainHtml = renderStudioView(); break;
+        case 'scoring': mainHtml = renderScoringView(); break;
+        case 'calibration': mainHtml = renderCalibrationView(); break;
+        case 'report': mainHtml = renderReportView(); break;
+        case 'library': mainHtml = renderLibraryView(); break;
+        case 'candidate': mainHtml = renderCandidateView(); break;
+        case 'admin': mainHtml = renderAdminView(); break;
+        default: mainHtml = renderDashboardView();
+      }
     }
 
     root.innerHTML = `
@@ -1971,27 +2600,36 @@
   }
 
   function bindEvents() {
-    // Login buttons
-    const ssoBtn = document.getElementById('btn-sso-login');
-    if (ssoBtn) {
-      ssoBtn.onclick = () => {
-        state.isLoggedIn = true;
-        state.userRole = 'PANEL';
-        state.activeView = 'dashboard';
-        saveState();
-        showToast('Đăng nhập thành công qua VietinBank SSO (Hội đồng Đánh giá).', 'success');
-        render();
-      };
-    }
+    // Authenticated RBAC Login Form
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+      loginForm.onsubmit = (e) => {
+        e.preventDefault();
+        const uInput = (document.getElementById('login-username').value || '').trim();
+        const pInput = (document.getElementById('login-password').value || '').trim();
+        const users = state.users && state.users.length ? state.users : DEFAULT_USERS;
+        const found = users.find((u) => u.username.toLowerCase() === uInput.toLowerCase() && u.password === pInput);
 
-    const candBtn = document.getElementById('btn-cand-login');
-    if (candBtn) {
-      candBtn.onclick = () => {
+        if (!found) {
+          loginErrorMsg = 'Sai Tên đăng nhập hoặc Mật khẩu. Vui lòng kiểm tra lại hoặc liên hệ Admin (Quanlt).';
+          render();
+          return;
+        }
+        if (!found.active) {
+          loginErrorMsg = `Tài khoản "${found.username}" hiện đang bị khóa. Vui lòng liên hệ Admin để mở khóa.`;
+          render();
+          return;
+        }
+
+        loginErrorMsg = '';
         state.isLoggedIn = true;
-        state.userRole = 'CANDIDATE';
-        state.activeView = 'candidate';
+        state.currentUserId = found.id;
+        state.userRole = found.role;
+        state.userName = found.fullName;
+        state.userTitle = found.unit || found.role;
+        state.activeView = found.role === 'CANDIDATE' ? 'candidate' : 'dashboard';
         saveState();
-        showToast('Chào mừng anh/chị đến với Cổng Ứng viên VietinBank!', 'success');
+        showToast(`Đăng nhập thành công: ${found.fullName} (${found.role === 'ADMIN' ? 'Quản trị viên' : found.role === 'PANEL' ? 'Hội đồng' : 'Ứng viên'}).`, 'success');
         render();
       };
     }
@@ -2001,30 +2639,20 @@
       el.onclick = () => navigate(el.dataset.nav);
     });
 
-    const switchRoleBtn = document.getElementById('btn-switch-role');
-    if (switchRoleBtn) {
-      switchRoleBtn.onclick = () => {
-        if (state.userRole === 'PANEL') {
-          state.userRole = 'CANDIDATE';
-          navigate('candidate');
-        } else {
-          state.userRole = 'PANEL';
-          navigate('dashboard');
-        }
-      };
-    }
-
     const logoutBtn = document.getElementById('btn-logout');
     if (logoutBtn) {
       logoutBtn.onclick = () => {
         stopTimer();
         state.isLoggedIn = false;
+        state.currentUserId = null;
+        loginErrorMsg = '';
         saveState();
+        showToast('Đã đăng xuất an toàn khỏi hệ thống.', 'info');
         render();
       };
     }
 
-    // Dashboard filters & open session
+    // Dashboard filters, Open, Edit & Delete session
     document.querySelectorAll('[data-dash-filter]').forEach((btn) => {
       btn.onclick = () => {
         state.dashboardFilter = btn.dataset.dashFilter;
@@ -2035,6 +2663,241 @@
 
     document.querySelectorAll('[data-open-session]').forEach((btn) => {
       btn.onclick = () => navigate(btn.dataset.openSession, btn.dataset.sid);
+    });
+
+    document.querySelectorAll('[data-edit-session]').forEach((btn) => {
+      btn.onclick = () => openEditSessionModal(btn.dataset.editSession);
+    });
+
+    document.querySelectorAll('[data-delete-session]').forEach((btn) => {
+      btn.onclick = () => openDeleteSessionModal(btn.dataset.deleteSession);
+    });
+
+    // Setup Mode Switcher (Single vs Import/Batch)
+    document.querySelectorAll('[data-setup-mode]').forEach((btn) => {
+      btn.onclick = () => {
+        state.setupMode = btn.dataset.setupMode;
+        saveState();
+        render();
+      };
+    });
+
+    // Import Candidate List Events (CSV Template, Demo 5, File Upload, Paste, Single/Batch Create)
+    const dlCsvBtn = document.getElementById('btn-download-csv-tpl');
+    if (dlCsvBtn) {
+      dlCsvBtn.onclick = () => {
+        const csvContent =
+          '\uFEFFHọ tên,Chức danh hiện tại,Đơn vị,Xếp loại KPI,Lịch phỏng vấn\n' +
+          'Nguyễn Văn An,Nhân viên,Khách hàng Doanh nghiệp (KHDN),A++,08/12/2026 · 08:30\n' +
+          'Lê Thị Bình,Phó phòng,Khách hàng Bán lẻ (KHBL),A+,08/12/2026 · 10:00\n' +
+          'Trần Quốc Cường,Trưởng phòng,Chi nhánh Tổng hợp,A+,08/12/2026 · 14:00\n' +
+          'Phạm Thu Dung,Phó Giám đốc,Chi nhánh Tổng hợp,A++,08/12/2026 · 15:30\n';
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'DanhSach_UngVien_VietinBank_Mau.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Đã tải tệp mẫu DanhSach_UngVien_VietinBank_Mau.csv!', 'success');
+      };
+    }
+
+    const demoImportBtn = document.getElementById('btn-load-demo-import');
+    if (demoImportBtn) {
+      demoImportBtn.onclick = () => {
+        const sampleText =
+          'Nguyễn Văn An,Nhân viên,Khách hàng Doanh nghiệp (KHDN),A++,08/12/2026 · 08:30\n' +
+          'Hoàng Thị Mai,Nhân viên,Khách hàng Bán lẻ (KHBL),A+,08/12/2026 · 09:45\n' +
+          'Lê Minh Đức,Phó phòng,Khách hàng Doanh nghiệp (KHDN),A+,08/12/2026 · 11:00\n' +
+          'Trần Quốc Cường,Trưởng phòng,Chi nhánh Tổng hợp,A++,08/12/2026 · 14:00\n' +
+          'Phạm Thu Dung,Phó Giám đốc,Chi nhánh Tổng hợp,A++,08/12/2026 · 15:30';
+        const items = parseImportedCandidateLines(sampleText);
+        state.importedCandidates = [...items, ...(state.importedCandidates || [])];
+        saveState();
+        showToast(`Đã nạp ${items.length} ứng viên mẫu sẵn sàng khởi tạo đơn lẻ hoặc theo lô!`, 'success');
+        render();
+      };
+    }
+
+    const csvFileInput = document.getElementById('inp-import-csv');
+    if (csvFileInput) {
+      csvFileInput.onchange = () => {
+        const file = csvFileInput.files && csvFileInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const items = parseImportedCandidateLines(ev.target.result || '');
+          if (items.length === 0) {
+            showToast('Không đọc được dòng ứng viên hợp lệ từ tệp CSV.', 'warning');
+            return;
+          }
+          state.importedCandidates = [...items, ...(state.importedCandidates || [])];
+          saveState();
+          showToast(`Đã import thành công ${items.length} ứng viên từ tệp "${file.name}"!`, 'success');
+          render();
+        };
+        reader.readAsText(file, 'UTF-8');
+      };
+    }
+
+    const pasteCsvBtn = document.getElementById('btn-parse-paste-csv');
+    if (pasteCsvBtn) {
+      pasteCsvBtn.onclick = () => {
+        const ta = document.getElementById('inp-paste-csv');
+        const items = parseImportedCandidateLines(ta ? ta.value : '');
+        if (items.length === 0) {
+          showToast('Vui lòng dán ít nhất 01 dòng thông tin ứng viên (Họ tên, Chức danh, Đơn vị, KPI).', 'warning');
+          return;
+        }
+        state.importedCandidates = [...items, ...(state.importedCandidates || [])];
+        saveState();
+        showToast(`Đã nhập ${items.length} ứng viên vào danh sách chờ khởi tạo!`, 'success');
+        render();
+      };
+    }
+
+    const cbAll = document.getElementById('cb-import-all');
+    if (cbAll) {
+      cbAll.onchange = () => {
+        (state.importedCandidates || []).forEach((c) => {
+          if (!c.createdSessionId) c.selected = cbAll.checked;
+        });
+        saveState();
+        render();
+      };
+    }
+
+    document.querySelectorAll('[data-import-check]').forEach((cb) => {
+      cb.onchange = () => {
+        const item = (state.importedCandidates || []).find((c) => c.id === cb.dataset.importCheck);
+        if (item) item.selected = cb.checked;
+        saveState();
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-import-remove]').forEach((btn) => {
+      btn.onclick = () => {
+        state.importedCandidates = (state.importedCandidates || []).filter((c) => c.id !== btn.dataset.importRemove);
+        saveState();
+        render();
+      };
+    });
+
+    const clearImportBtn = document.getElementById('btn-clear-import');
+    if (clearImportBtn) {
+      clearImportBtn.onclick = () => {
+        state.importedCandidates = [];
+        saveState();
+        showToast('Đã xóa sạch danh sách ứng viên chờ import.', 'info');
+        render();
+      };
+    }
+
+    // Create SINGLE session from imported candidate row
+    document.querySelectorAll('[data-import-single]').forEach((btn) => {
+      btn.onclick = () => {
+        const item = (state.importedCandidates || []).find((c) => c.id === btn.dataset.importSingle);
+        if (!item) return;
+        const created = createSessionFromCandidateObj(item);
+        state.activeSessionId = created.id;
+        saveState();
+        showToast(`Đã khởi tạo phiên đơn lẻ cho ${created.candidateName} (Bộ đề ${created.questionSheet.variantCode})!`, 'success');
+        navigate('guide');
+      };
+    });
+
+    // Create BATCH sessions from all selected imported candidates
+    const batchCreateBtn = document.getElementById('btn-batch-create-sessions');
+    if (batchCreateBtn) {
+      batchCreateBtn.onclick = () => {
+        const targets = (state.importedCandidates || []).filter((c) => c.selected && !c.createdSessionId);
+        if (targets.length === 0) {
+          showToast('Vui lòng tích chọn ít nhất 01 ứng viên chưa khởi tạo.', 'warning');
+          return;
+        }
+        const createdCodes = [];
+        targets.forEach((item) => {
+          const s = createSessionFromCandidateObj(item);
+          createdCodes.push(`${s.candidateName} (${s.questionSheet.variantCode})`);
+        });
+        saveState();
+        showToast(`Đã khởi tạo theo lô thành công ${targets.length} phiên phỏng vấn với Bộ đề riêng chống lộ đề!`, 'success');
+        navigate('dashboard');
+      };
+    }
+
+    // Admin User Management Events
+    const adminCreateForm = document.getElementById('admin-create-user-form');
+    if (adminCreateForm) {
+      adminCreateForm.onsubmit = (e) => {
+        e.preventDefault();
+        const username = document.getElementById('nu-username').value.trim();
+        const password = document.getElementById('nu-password').value.trim();
+        const role = document.getElementById('nu-role').value;
+        const fullName = document.getElementById('nu-fullname').value.trim();
+        const unit = document.getElementById('nu-unit').value.trim();
+
+        if (!username || !password || !fullName) {
+          showToast('Vui lòng điền đủ Username, Mật khẩu và Họ tên.', 'warning');
+          return;
+        }
+        if ((state.users || []).some((u) => u.username.toLowerCase() === username.toLowerCase())) {
+          showToast(`Tên đăng nhập "${username}" đã tồn tại. Vui lòng chọn tên khác.`, 'danger');
+          return;
+        }
+        state.users.push({
+          id: `USR-${Date.now()}`,
+          username,
+          password,
+          fullName,
+          role,
+          unit: unit || (role === 'PANEL' ? 'Thành viên Hội đồng' : role === 'CANDIDATE' ? 'Ứng viên dự tuyển' : 'Quản trị viên'),
+          active: true
+        });
+        saveState();
+        showToast(`Đã tạo tài khoản "${username}" (Vai trò: ${role === 'PANEL' ? 'Hội đồng' : role === 'CANDIDATE' ? 'Ứng viên' : 'Admin'}) thành công!`, 'success');
+        render();
+      };
+    }
+
+    document.querySelectorAll('[data-edit-user]').forEach((btn) => {
+      btn.onclick = () => openEditUserModal(btn.dataset.editUser);
+    });
+
+    document.querySelectorAll('[data-toggle-user]').forEach((btn) => {
+      btn.onclick = () => {
+        const u = (state.users || []).find((x) => x.id === btn.dataset.toggleUser);
+        if (!u) return;
+        u.active = !u.active;
+        saveState();
+        showToast(`Đã ${u.active ? 'mở khóa' : 'khóa'} tài khoản "${u.username}".`, 'info');
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-del-user]').forEach((btn) => {
+      btn.onclick = () => {
+        const u = (state.users || []).find((x) => x.id === btn.dataset.delUser);
+        if (!u) return;
+        openModal(
+          '🗑️ Xác nhận Xóa Tài khoản',
+          `<p>Bạn chắc chắn muốn xóa tài khoản <strong>${escapeHtml(u.username)}</strong> (${escapeHtml(u.fullName)})?</p>`,
+          `<button class="btn btn-ghost btn-sm" id="du-cancel">Hủy</button>
+           <button class="btn btn-accent btn-sm" id="du-confirm">Xóa tài khoản</button>`
+        );
+        document.getElementById('du-cancel').onclick = closeModal;
+        document.getElementById('du-confirm').onclick = () => {
+          state.users = state.users.filter((x) => x.id !== u.id);
+          saveState();
+          closeModal();
+          showToast(`Đã xóa tài khoản "${u.username}".`, 'info');
+          render();
+        };
+      };
     });
 
     const emailBtn = document.getElementById('btn-open-emails');

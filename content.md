@@ -71,15 +71,17 @@
   3. **Chấm điểm Độc lập & Kiểm soát Cờ đỏ:** Loại bỏ thiên kiến đánh giá với cơ chế Blind Scoring, Hiệu chỉnh Hội đồng (Calibration) và cảnh báo sớm rủi ro tuân thủ.
 - **Khẩu hiệu chân trang Hero:** *"An toàn – Hiệu quả – Bền vững · Khát vọng tầm cao mới"*
 
-### 3.2. Khung Đăng nhập (Bên phải – Thẻ trắng tối giản)
-- **Tiêu đề Form:** `Đăng nhập Hệ thống`
-- **Phụ đề:** `Sử dụng tài khoản định danh VietinBank để tiếp tục.`
-- **Nút đăng nhập chính (Primary CTA – `#005993`):** `Đăng nhập qua VietinBank SSO`
-- **Đường phân cách:** `hoặc dành cho Ứng viên bên ngoài`
+### 3.2. Khung Đăng nhập Bảo mật Theo Tài khoản & Phân quyền (Admin / Hội đồng / Ứng viên)
+- **Tiêu đề Form:** `Đăng nhập Hệ thống Bảo mật`
+- **Phụ đề:** `Nhập Tên đăng nhập và Mật khẩu do Quản trị viên (Admin) cấp để truy cập đúng phân quyền.`
 - **Trường nhập liệu:**
-  - `Mã phiên phỏng vấn / Email đăng ký` *(Placeholder: `VD: VTB-2026-0842 hoặc email@domain.com`)*
-  - `Mã xác thực OTP` *(Placeholder: `Nhập 6 chữ số được gửi về email`)*
-- **Nút phụ (Secondary CTA):** `Vào Cổng Ứng viên`
+  - `Tên đăng nhập (Username)` *(Placeholder: `VD: Quanlt hoặc tên tài khoản được cấp`)*
+  - `Mật khẩu (Password)` *(Placeholder: `Nhập mật khẩu`)*
+- **Nút đăng nhập chính (Primary CTA – `#005993`):** `🔐 Đăng nhập Hệ thống`
+- **Phân quyền tự động sau đăng nhập:**
+  - **Admin (`Quanlt`):** Toàn quyền vận hành + Trang **Quản trị Tài khoản** (Tạo/Sửa/Xóa tài khoản mới cho `Hội đồng` hoặc `Ứng viên`).
+  - **Hội đồng (`PANEL`):** Toàn quyền tổ chức phỏng vấn, import/khởi tạo lô, chấm điểm BARS, hiệu chỉnh & xuất báo cáo (không truy cập quản trị tài khoản).
+  - **Ứng viên (`CANDIDATE`):** Chỉ truy cập **Cổng Ứng viên & Tự luyện STAR-L** và **Thư viện Khung Năng lực** (không thể tự chuyển sang vai trò Hội đồng).
 - **Ghi chú bảo mật nhỏ:** `Bằng việc đăng nhập, anh/chị xác nhận tuân thủ Quy định Bảo mật Thông tin và Chuẩn mực Đạo đức Nghề nghiệp VietinBank.`
 
 ---
@@ -100,7 +102,16 @@
 ### 4.3. Bảng Danh sách Phiên Phỏng vấn (Table Copy)
 - **Tiêu đề khu vực:** `Danh sách Phiên Phỏng vấn & Đánh giá Năng lực`
 - **Bộ lọc nhanh (Filter Tabs):** `Tất cả` | `Nhân viên (Tiềm năng)` | `Quản lý (Cấp III)` | `Lãnh đạo cấp trung (Cấp II)` | `Cần Hiệu chỉnh`
-- **Cột bảng:** `Ứng viên & Mã hồ sơ` · `Vị trí đầu vào` · `Đơn vị / Chiến dịch` · `Thời lượng` · `Trạng thái` · `Hành động`
+- **Cột bảng:** `Ứng viên & Mã hồ sơ` · `Vị trí đầu vào` · `Mục tiêu (+1 bậc) & Đơn vị` · `Lịch 60'` · `Trạng thái` · `Hành động (Kịch bản · Phỏng vấn · Chấm/Báo cáo · ✏️ Sửa · 🗑️ Xóa)`
+- **Hộp thoại Sửa bản ghi:** Cho phép cập nhật nhanh Họ tên, Chức danh hiện tại (tự đồng bộ +1 bậc), Đơn vị, Xếp loại KPI (`A++..C`), Lịch phỏng vấn và Trạng thái.
+- **Hộp thoại Xác nhận Xóa:** `Xác nhận xóa phiên phỏng vấn của ứng viên [Họ tên]? Thao tác này không thể hoàn tác.`
+
+### 4.4. Khu vực Import Danh sách Ứng viên & Khởi tạo Phiên (Đơn lẻ / Theo lô)
+- **Tiêu đề:** `📥 Import Danh sách Ứng viên & Khởi tạo Phiên Phỏng vấn (Đơn lẻ / Theo lô)`
+- **Thao tác hỗ trợ:** `📄 Tải File Mẫu CSV` · `📂 Chọn file CSV danh sách ứng viên` · `✨ Nạp danh sách mẫu 5 ứng viên (Demo)`
+- **Nút khởi tạo:**
+  - *Đơn lẻ:* `▶ Tạo phiên đơn lẻ` (trên từng dòng ứng viên trong bảng chờ)
+  - *Theo lô (Batch):* `🚀 Khởi tạo Phiên theo Lô ([N] ứng viên đã chọn)` — tự động cấp Bộ đề riêng (`#A1, #B2, #C3...`) cho từng ứng viên cùng vị trí.
 - **Nhãn Trạng thái (Status Pills):**
   - `Đã lên lịch` *(Xanh nhạt)*
   - `Đang phỏng vấn` *(Đỏ nhấn kèm chấm nhấp nháy)*
@@ -188,6 +199,12 @@
   - `Phương án 2 · [Góc Xử lý Khó khăn / Biến động]` (`"Bạn hãy chia sẻ..."`)
   - `Phương án 3 · [Góc Tối ưu / Thuyết phục / Phản chứng]` (`"Bạn hãy trình bày..."`)
   - *Cơ chế tương tác:* Khi Ban Giám khảo nhấn chọn bất kỳ phương án nào trong 3 câu, **Bộ 04 Câu hỏi Đào sâu làm rõ** ngay bên dưới lập tức chuyển sang bộ câu hỏi khớp chính xác với tình huống của câu vừa chọn + kèm nút **`+ Tạo thêm câu hỏi đào sâu theo tình huống`**.
+- **Lưới Tham chiếu Neo Hành vi 5 Cấp độ (Ngay dưới mỗi năng lực để Hội đồng chấm nhanh):**
+  - **Cấp 1 (Đỏ):** Không thể hiện hành vi / Cờ đỏ.
+  - **Cấp 2 (Vàng cam):** Có thể hiện nhưng chưa rõ / Dưới chuẩn.
+  - **Cấp 3 (Xanh đậm — Nổi bật):** **Đạt chuẩn vị trí mục tiêu (+1 bậc)** tương ứng cấp `NV / QL / LĐCT`.
+  - **Cấp 4 (Xanh dương):** Vượt chuẩn — Kết quả vượt trội cho đơn vị.
+  - **Cấp 5 (Xanh lá):** Xuất sắc — Tiên phong, lan tỏa cho toàn Ngân hàng.
 
 ### 6.2. Lời thoại Mở màn & Kết thúc Chuẩn Phong thái VietinBank (Script Card)
 - **Mở màn (Phút 00:00 – 05:00 | Gợi ý cho Chủ tịch Hội đồng):**

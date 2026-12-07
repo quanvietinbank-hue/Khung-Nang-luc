@@ -874,6 +874,74 @@
   font-weight: 600;
 }
 
+/* ---------- 10C. 5-LEVEL BARS QUICK REFERENCE GRID (IN 60-MIN GUIDE) ---------- */
+.bars-ref-wrap {
+  margin-top: 1rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  padding: 0.85rem;
+}
+
+.bars-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.55rem;
+  margin-top: 0.6rem;
+}
+
+.bars-ref-cell {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.7rem;
+  font-size: 0.77rem;
+  line-height: 1.42;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.bars-ref-cell.lvl-1 { border-top-color: var(--vtb-red); background: #fff8fa; }
+.bars-ref-cell.lvl-2 { border-top-color: var(--warning); background: #fffdf5; }
+.bars-ref-cell.lvl-3 { border-top-color: var(--vtb-blue-dark); background: var(--vtb-blue-soft); border-color: var(--vtb-blue-border); box-shadow: 0 2px 8px rgba(0, 89, 147, 0.08); }
+.bars-ref-cell.lvl-4 { border-top-color: #0284c7; background: #f5fbff; }
+.bars-ref-cell.lvl-5 { border-top-color: var(--success); background: #f3fcf8; }
+
+.bars-ref-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  font-weight: 800;
+  font-size: 0.78rem;
+}
+
+/* ---------- 10D. COMPACT TABLE ACTIONS & IMPORT / ADMIN ---------- */
+.action-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: flex-end;
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--vtb-red);
+  border-color: var(--vtb-red-border);
+}
+.btn-danger-ghost:hover:not(:disabled) {
+  background: var(--vtb-red-soft);
+}
+
+.import-box {
+  border: 2px dashed var(--vtb-blue-dark);
+  border-radius: var(--radius-md);
+  background: var(--vtb-blue-soft);
+  padding: 1.1rem 1.25rem;
+}
+
 /* ---------- 11. RESPONSIVE ---------- */
 @media (max-width: 1180px) {
   .studio-layout { grid-template-columns: 240px 1fr; }
@@ -884,7 +952,7 @@
 @media (max-width: 960px) {
   .login-shell { grid-template-columns: 1fr; }
   .login-hero { padding: 2rem; }
-  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid, .q-option-grid {
+  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid, .q-option-grid, .bars-ref-grid {
     grid-template-columns: 1fr;
   }
   .timebox-bar { grid-template-columns: repeat(2, 1fr); }
