@@ -99,7 +99,9 @@
         businessUnit: 'Khách hàng Doanh nghiệp (KHDN)',
         assessmentPurpose: 'Trưởng phòng (Hiện tại: Phó phòng → +1 bậc)',
         kpiRating: 'A++',
-        cvFileName: ''
+        uploadedFiles: [], // [{ id, name, sizeText, category: 'CV'|'KPI'|'OTHER', extractedText }]
+        profileNotes: '',
+        profileAnalysis: null
       },
       studioActiveComp: 'LD-01',
       studioCheckedProbes: {},
@@ -885,19 +887,111 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="form-label" for="inp-cv">Tải CV / Portfolio (Tùy chọn · Tự động ẩn danh PII)</label>
-              <input class="form-control" id="inp-cv" type="file" accept=".pdf,.doc,.docx" />
+              <label class="form-label" for="inp-cand-date">Lịch phỏng vấn dự kiến</label>
+              <input class="form-control" id="inp-cand-date" type="text" placeholder="VD: 08/12/2026 · 09:00" value="${escapeHtml(d.scheduledDate || '')}" />
             </div>
           </div>
 
-          <div class="flex items-center justify-between mt-5" style="padding-top:1.25rem; border-top:1px solid var(--border-light); flex-wrap:wrap; gap:1rem;">
-            <div class="text-sm text-muted">
-              <strong>Cấu trúc sinh tự động:</strong> 5' Mở màn + 10' × 5 Năng lực Lãnh đạo (05 Lead BEI + 20 Câu hỏi đuổi) + 5' Chốt phiên = <strong>60 phút</strong>.
+          <!-- MULTI-FILE UPLOAD (CV + WORK RESULTS / KPI) & PROFILE ANALYZER -->
+          <div class="multi-file-panel">
+            <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:0.75rem;">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="badge badge-solid-blue">HỒ SƠ ĐA TỆP · ẨN DANH PII</span>
+                  <h4 style="color:var(--vtb-blue-dark);">📂 Tải nhiều file: File CV &amp; File Kết quả Công việc / KPI</h4>
+                </div>
+                <p class="text-xs text-muted mt-1" style="margin-bottom:0;">
+                  Chọn nhiều tệp cùng lúc hoặc bổ sung dần (.pdf, .doc, .docx, .xls, .xlsx, .csv, .txt), sau đó nhấn <strong>Phân tích Thông tin Ứng viên</strong> để cá nhân hóa câu hỏi sát thực tế.
+                </p>
+              </div>
+              <div class="flex gap-2" style="flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" id="btn-demo-profile-files">✨ Nạp Bộ hồ sơ Mẫu (CV + KQ KPI)</button>
+                <button class="btn btn-secondary btn-sm" id="btn-analyze-profile">🔍 Phân tích Thông tin Ứng viên</button>
+              </div>
             </div>
-            <div class="flex gap-2">
-              <button class="btn btn-secondary" id="btn-preview-guide">Xem nhanh Kịch bản 60'</button>
+
+            <div class="mt-3">
+              <input class="form-control" id="inp-profile-files" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" style="background:#fff; padding:0.45rem;" />
+            </div>
+
+            ${
+              (d.uploadedFiles || []).length > 0
+                ? `<div class="file-chip-list">
+                    ${d.uploadedFiles
+                      .map(
+                        (f) => `
+                      <div class="file-chip-row">
+                        <div class="flex items-center gap-2">
+                          <span class="badge ${f.category === 'CV' ? 'badge-blue' : f.category === 'KPI' ? 'badge-success' : 'badge-neutral'}">
+                            ${f.category === 'CV' ? '📄 File CV' : f.category === 'KPI' ? '📊 KQ Công việc / KPI' : '📎 Tài liệu bổ trợ'}
+                          </span>
+                          <strong>${escapeHtml(f.name)}</strong>
+                          <span class="text-xs text-muted">(${escapeHtml(f.sizeText)})</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <select class="form-control" data-file-cat="${f.id}" style="width:auto; padding:0.2rem 0.5rem; font-size:0.76rem;">
+                            <option value="CV" ${f.category === 'CV' ? 'selected' : ''}>File CV / Lý lịch</option>
+                            <option value="KPI" ${f.category === 'KPI' ? 'selected' : ''}>KQ Công việc / KPI</option>
+                            <option value="OTHER" ${f.category === 'OTHER' ? 'selected' : ''}>Tài liệu bổ trợ</option>
+                          </select>
+                          <button class="btn btn-danger-ghost btn-sm" data-remove-file="${f.id}" style="padding:0.2rem 0.5rem;">✕</button>
+                        </div>
+                      </div>
+                    `
+                      )
+                      .join('')}
+                  </div>`
+                : `<div class="text-xs text-muted mt-2">Chưa có tệp nào được tải lên. Bạn có thể chọn đồng thời cả File CV và File Báo cáo Kết quả công việc / KPI.</div>`
+            }
+
+            <div class="form-group mt-3">
+              <label class="form-label text-xs" for="inp-profile-notes">Tóm tắt thành tích / Dữ liệu trích xuất từ CV &amp; Kết quả công việc (Tùy chọn giúp AI phân tích sâu hơn):</label>
+              <textarea class="form-control" id="inp-profile-notes" rows="2" style="font-size:0.82rem;" placeholder="VD: 5 năm kinh nghiệm KHDN, tăng trưởng dư nợ 125% kế hoạch năm 2025, phát triển 15 KH FDI mới, triển khai dashboard Power BI và kèm cặp 3 cán bộ mới...">${escapeHtml(d.profileNotes || '')}</textarea>
+            </div>
+
+            ${
+              d.profileAnalysis
+                ? `<div class="profile-analysis-box">
+                    <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:0.5rem;">
+                      <div class="flex items-center gap-2">
+                        <span class="badge badge-success">✓ ĐÃ PHÂN TÍCH HỒ SƠ (${d.profileAnalysis.analyzedAt})</span>
+                        <strong class="text-sm" style="color:#065f46;">Kết quả Phân tích Thông tin Ứng viên — Sẵn sàng cá nhân hóa Câu hỏi 60 Phút</strong>
+                      </div>
+                      <span class="text-xs text-muted">${escapeHtml(d.profileAnalysis.summaryLine)}</span>
+                    </div>
+                    <ul style="margin:0.6rem 0 0; padding-left:1.2rem; font-size:0.82rem; color:var(--text-secondary); display:grid; gap:0.25rem;">
+                      ${d.profileAnalysis.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+                    </ul>
+                    <div class="text-xs font-bold text-blue mt-3">GIẢ THUYẾT NĂNG LỰC CẦN KIỂM CHỨNG THEO 5 NĂNG LỰC LÃNH ĐẠO:</div>
+                    <div class="hypo-grid">
+                      ${window.VTB_DATA.leadershipCompetencies
+                        .map(
+                          (c) => `
+                        <div class="hypo-cell">
+                          <div class="font-bold text-blue mb-1">${c.order}. ${c.shortName}</div>
+                          <div>${escapeHtml(d.profileAnalysis.hypothesesByComp[c.code])}</div>
+                        </div>
+                      `
+                        )
+                        .join('')}
+                    </div>
+                  </div>`
+                : ''
+            }
+          </div>
+
+          <!-- READINESS CHECK & CREATE INTERVIEW SHEET ACTION BAR -->
+          <div class="flex items-center justify-between mt-5" style="padding-top:1.25rem; border-top:1px solid var(--border-light); flex-wrap:wrap; gap:1rem;">
+            <div class="flex items-center gap-2" style="flex-wrap:wrap;">
+              <span class="badge ${(d.candidateName || '').trim() ? 'badge-success' : 'badge-warning'}">${(d.candidateName || '').trim() ? '✓' : '○'} Họ tên ứng viên</span>
+              <span class="badge badge-success">✓ ${escapeHtml(d.currentRole)} → ${escapeHtml(d.assessmentPurpose.split(' (')[0])}</span>
+              <span class="badge badge-success">✓ KPI ${escapeHtml(d.kpiRating)}</span>
+              <span class="badge ${d.profileAnalysis ? 'badge-success' : 'badge-neutral'}">${d.profileAnalysis ? '✓ Đã phân tích hồ sơ' : '○ Chưa phân tích hồ sơ'}</span>
+            </div>
+            <div class="flex gap-2" style="flex-wrap:wrap;">
+              <button class="btn btn-secondary" id="btn-analyze-profile-bottom">🔍 Phân tích Ứng viên</button>
               <button class="btn btn-primary btn-lg" id="btn-create-session">
-                Sinh Bảng Câu hỏi 60 Phút &amp; Bảng Chấm điểm BARS →
+                📝 Tạo Phiếu Phỏng vấn
               </button>
             </div>
           </div>
@@ -953,6 +1047,23 @@
           </div>
         </div>
       </div>
+
+      <!-- Personalized Candidate Profile Summary Box on the 60-Min Sheet (if analyzed) -->
+      ${
+        s.profileAnalysis
+          ? `<div class="profile-analysis-box mb-4">
+              <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:0.5rem;">
+                <div class="flex items-center gap-2">
+                  <span class="badge badge-success">💡 PHIẾU ĐÃ CÁ NHÂN HÓA THEO HỒ SƠ &amp; KẾT QUẢ CÔNG VIỆC</span>
+                  <strong class="text-sm" style="color:#065f46;">${escapeHtml(s.profileAnalysis.summaryLine)}</strong>
+                </div>
+              </div>
+              <ul style="margin:0.5rem 0 0; padding-left:1.2rem; font-size:0.81rem; color:var(--text-secondary); display:grid; gap:0.2rem;">
+                ${s.profileAnalysis.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+              </ul>
+            </div>`
+          : ''
+      }
 
       <!-- 60-Min Time-Boxing Bar -->
       <div class="card mb-4">
@@ -2314,7 +2425,7 @@
         const seed = Number(state.nextVariantSeed || 0);
         state.nextVariantSeed = seed + 1;
         s.variantSeed = seed;
-        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed);
+        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed, s.profileAnalysis);
       }
       saveState();
       closeModal();
@@ -2960,6 +3071,123 @@
     bindSetupInput('inp-cand-name', 'candidateName');
     bindSetupInput('inp-unit', 'businessUnit');
     bindSetupInput('inp-kpi', 'kpiRating');
+    bindSetupInput('inp-cand-date', 'scheduledDate');
+    bindSetupInput('inp-profile-notes', 'profileNotes');
+
+    // Update readiness chip live when typing candidate name
+    const nameInputEl = document.getElementById('inp-cand-name');
+    if (nameInputEl) {
+      nameInputEl.onblur = () => render();
+    }
+
+    // Multi-file Upload (CV + Work Results / KPI)
+    const profileFilesInput = document.getElementById('inp-profile-files');
+    if (profileFilesInput) {
+      profileFilesInput.onchange = () => {
+        const files = Array.from(profileFilesInput.files || []);
+        if (files.length === 0) return;
+        if (!Array.isArray(state.setupDraft.uploadedFiles)) state.setupDraft.uploadedFiles = [];
+
+        let pendingReads = 0;
+        const finishBatch = () => {
+          state.setupDraft.profileAnalysis = null;
+          saveState();
+          showToast(`Đã tải lên ${files.length} tệp hồ sơ! Nhấn "Phân tích Thông tin Ứng viên" để cá nhân hóa câu hỏi.`, 'success');
+          render();
+        };
+
+        files.forEach((f, idx) => {
+          const lowName = f.name.toLowerCase();
+          let cat = 'OTHER';
+          if (/cv|lylich|resume|profile|hoso/.test(lowName)) cat = 'CV';
+          else if (/kpi|ketqua|baocao|htcv|thanhtich|danhgia|doanhso/.test(lowName)) cat = 'KPI';
+          else if (idx === 0 && !state.setupDraft.uploadedFiles.some((x) => x.category === 'CV')) cat = 'CV';
+          else cat = 'KPI';
+
+          const entry = {
+            id: `FILE-${Date.now()}-${Math.floor(Math.random() * 9999)}-${idx}`,
+            name: f.name,
+            sizeText: f.size >= 1024 * 1024 ? `${(f.size / (1024 * 1024)).toFixed(2)} MB` : `${Math.max(1, Math.round(f.size / 1024))} KB`,
+            category: cat,
+            extractedText: ''
+          };
+          state.setupDraft.uploadedFiles.push(entry);
+
+          if (/\.(txt|csv)$/i.test(f.name)) {
+            pendingReads += 1;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              entry.extractedText = String(ev.target.result || '').slice(0, 4000);
+              pendingReads -= 1;
+              if (pendingReads === 0) finishBatch();
+            };
+            reader.readAsText(f, 'UTF-8');
+          }
+        });
+        if (pendingReads === 0) finishBatch();
+      };
+    }
+
+    document.querySelectorAll('[data-file-cat]').forEach((sel) => {
+      sel.onchange = () => {
+        const f = (state.setupDraft.uploadedFiles || []).find((x) => x.id === sel.dataset.fileCat);
+        if (f) f.category = sel.value;
+        saveState();
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-remove-file]').forEach((btn) => {
+      btn.onclick = () => {
+        state.setupDraft.uploadedFiles = (state.setupDraft.uploadedFiles || []).filter((x) => x.id !== btn.dataset.removeFile);
+        state.setupDraft.profileAnalysis = null;
+        saveState();
+        render();
+      };
+    });
+
+    const demoProfileFilesBtn = document.getElementById('btn-demo-profile-files');
+    if (demoProfileFilesBtn) {
+      demoProfileFilesBtn.onclick = () => {
+        const d = state.setupDraft;
+        const safeName = (d.candidateName || 'Nguyen_Van_Minh').replace(/\s+/g, '_');
+        d.uploadedFiles = [
+          {
+            id: `FILE-DEMO-CV-${Date.now()}`,
+            name: `CV_${safeName}_VietinBank.pdf`,
+            sizeText: '420 KB',
+            category: 'CV',
+            extractedText: '6 năm kinh nghiệm mảng KHDN và phát triển khách hàng doanh nghiệp FDI/SME, trực tiếp kèm cặp 3 cán bộ mới, đạt chứng chỉ phân tích dữ liệu Power BI.'
+          },
+          {
+            id: `FILE-DEMO-KPI-${Date.now()}`,
+            name: `BaoCao_KetQua_KPI_2025_2026_${safeName}.xlsx`,
+            sizeText: '185 KB',
+            category: 'KPI',
+            extractedText: 'Hoàn thành xuất sắc vượt trội A++, tăng trưởng dư nợ 126% kế hoạch, CASA tăng 28%, tỷ lệ nợ xấu 0,4%, sáng kiến checklist giải ngân rút ngắn 30% thời gian xử lý và triển khai eFAST.'
+          }
+        ];
+        d.profileNotes = 'Tăng trưởng dư nợ 126% kế hoạch năm 2025–2026, phát triển 15 khách hàng FDI/SME, CASA tăng 28%, nợ xấu 0,4%, sáng kiến rút ngắn 30% thời gian giải ngân và ứng dụng Power BI/eFAST.';
+        d.profileAnalysis = null;
+        saveState();
+        showToast('Đã nạp bộ 02 tệp mẫu (File CV + File Kết quả công việc KPI)! Nhấn "Phân tích Thông tin Ứng viên".', 'success');
+        render();
+      };
+    }
+
+    const runProfileAnalysis = () => {
+      const d = state.setupDraft;
+      const analysis = window.VTB_ENGINE.analyzeCandidateProfile(d, d.uploadedFiles || [], d.profileNotes || '');
+      d.profileAnalysis = analysis;
+      saveState();
+      showToast('Đã phân tích xong hồ sơ CV & Kết quả công việc! Các câu hỏi khi tạo phiếu sẽ được cá nhân hóa sát thực tế.', 'success');
+      render();
+    };
+
+    const analyzeBtnTop = document.getElementById('btn-analyze-profile');
+    if (analyzeBtnTop) analyzeBtnTop.onclick = runProfileAnalysis;
+    const analyzeBtnBottom = document.getElementById('btn-analyze-profile-bottom');
+    if (analyzeBtnBottom) analyzeBtnBottom.onclick = runProfileAnalysis;
 
     // Audio Upload & Auto-Scoring Events (active in both Studio & Scoring views)
     const audioFileInput = document.getElementById('inp-audio-file');
@@ -3029,10 +3257,23 @@
 
     const createSession = (goStudio = false) => {
       const d = state.setupDraft;
-      const candName = (d.candidateName || '').trim() || 'Ứng viên Mẫu VietinBank';
+      const candName = (d.candidateName || '').trim();
+      if (!candName) {
+        showToast('Vui lòng nhập "Họ và tên ứng viên *" trước khi Tạo Phiếu Phỏng vấn.', 'warning');
+        const nameEl = document.getElementById('inp-cand-name');
+        if (nameEl) nameEl.focus();
+        return;
+      }
+
+      // Ensure profile analysis is computed so questions are grounded in the candidate's real context
+      const analysis =
+        d.profileAnalysis ||
+        window.VTB_ENGINE.analyzeCandidateProfile(d, d.uploadedFiles || [], d.profileNotes || '');
+
       const newId = `VTB-2026-${Math.floor(1000 + Math.random() * 9000)}`;
       const now = new Date();
-      const dateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} · ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const defaultDateStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} · ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const dateStr = (d.scheduledDate || '').trim() || defaultDateStr;
 
       const seed = Number(state.nextVariantSeed || 0);
       state.nextVariantSeed = seed + 1;
@@ -3048,7 +3289,9 @@
         kpiRating: d.kpiRating,
         status: 'IN_PROGRESS',
         variantSeed: seed,
-        questionSheet: window.VTB_QBANK.generateSheet(d.targetPosition, seed),
+        uploadedFiles: JSON.parse(JSON.stringify(d.uploadedFiles || [])),
+        profileAnalysis: JSON.parse(JSON.stringify(analysis)),
+        questionSheet: window.VTB_QBANK.generateSheet(d.targetPosition, seed, analysis),
         redFlags: [],
         starlNotes: {},
         assessors: [],
@@ -3060,23 +3303,17 @@
       state.studioActiveComp = 'LD-01';
       state.blindDraftScores = {};
       state.setupDraft.candidateName = '';
+      state.setupDraft.scheduledDate = '';
+      state.setupDraft.uploadedFiles = [];
+      state.setupDraft.profileNotes = '';
+      state.setupDraft.profileAnalysis = null;
       saveState();
-      showToast(`Đã tạo Phiếu Phỏng vấn Thăng tiến Bộ đề ${newSession.questionSheet.variantCode} (${d.currentRole} → ${d.assessmentPurpose.split(' (')[0]} · 03 câu chọn/năng lực)!`, 'success');
+      showToast(`Đã tạo Phiếu Phỏng vấn cá nhân hóa Bộ đề ${newSession.questionSheet.variantCode} cho ${candName} (${d.currentRole} → ${d.assessmentPurpose.split(' (')[0]})!`, 'success');
       navigate(goStudio ? 'studio' : 'guide');
     };
 
     const createBtn = document.getElementById('btn-create-session');
     if (createBtn) createBtn.onclick = () => createSession(false);
-
-    const previewGuideBtn = document.getElementById('btn-preview-guide');
-    if (previewGuideBtn) {
-      previewGuideBtn.onclick = () => {
-        const s = getActiveSession();
-        s.targetPosition = state.setupDraft.targetPosition;
-        saveState();
-        navigate('guide');
-      };
-    }
 
     // Guide quick position switcher
     document.querySelectorAll('[data-quick-pos]').forEach((btn) => {
@@ -3086,7 +3323,7 @@
         const seed = Number(state.nextVariantSeed || 0);
         state.nextVariantSeed = seed + 1;
         s.variantSeed = seed;
-        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed);
+        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed, s.profileAnalysis);
         saveState();
         showToast(`Đã chuyển kịch bản sang cấp ${window.VTB_DATA.positions[s.targetPosition].shortTitle} (Bộ đề ${s.questionSheet.variantCode}).`, 'info');
         render();
@@ -3101,7 +3338,7 @@
         const seed = Number(state.nextVariantSeed || 0);
         state.nextVariantSeed = seed + 1;
         s.variantSeed = seed;
-        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed);
+        s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed, s.profileAnalysis);
         saveState();
         showToast(`Đã sinh Bộ đề mới ${s.questionSheet.variantCode} khác biệt về hình thức & tình huống (Chống lộ đề)!`, 'success');
         render();

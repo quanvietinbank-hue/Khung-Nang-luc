@@ -745,8 +745,9 @@ window.VTB_QBANK = (function () {
   /**
    * Generate a unique 60-minute interview sheet with 3 selectable BEI options per Leadership Competency.
    * Different variantSeed values for the SAME position produce different question subsets, orderings, and openers.
+   * If profileAnalysis is provided, personalizes Option 1 phrasing and adds a profile-grounded probe hint so questions feel close to the candidate's real work!
    */
-  function generateSheet(levelCode, variantSeed) {
+  function generateSheet(levelCode, variantSeed, profileAnalysis) {
     const seed = Number(variantSeed || 0);
     const codeLabel = VARIANT_LABELS[seed % VARIANT_LABELS.length];
     const comps = ['LD-01', 'LD-02', 'LD-03', 'LD-04', 'LD-05'];
@@ -763,6 +764,7 @@ window.VTB_QBANK = (function () {
       variantSeed: seed,
       variantCode: codeLabel,
       levelCode: levelCode,
+      isPersonalized: !!profileAnalysis,
       optionsByComp: {},
       selectedOptionByComp: {},
       extraProbesByComp: {}
@@ -773,12 +775,22 @@ window.VTB_QBANK = (function () {
       const order = rotations[(seed + cIdx) % rotations.length];
       const options = order.map((poolIdx, optIdx) => {
         const base = pool[poolIdx];
+        let leadText = rephraseOpener(base.lead, seed, cIdx, optIdx);
+        const probes = base.probes.map((p) => ({ ...p }));
+
+        // Blend candidate profile context naturally into Option 1 while preserving "Bạn hãy chia sẻ/trình bày/kể lại..."
+        if (optIdx === 0 && profileAnalysis && profileAnalysis.warmOpenersByComp && profileAnalysis.warmOpenersByComp[compCode]) {
+          const ctxPrefix = profileAnalysis.warmOpenersByComp[compCode];
+          leadText = `${ctxPrefix}${leadText.charAt(0).toLowerCase()}${leadText.slice(1)}`;
+        }
+
         return {
           id: base.id,
           optionNo: optIdx + 1,
           angle: base.angle,
-          lead: rephraseOpener(base.lead, seed, cIdx, optIdx),
-          probes: base.probes.map((p) => ({ ...p }))
+          isPersonalized: optIdx === 0 && !!profileAnalysis,
+          lead: leadText,
+          probes: probes
         };
       });
       sheet.optionsByComp[compCode] = options;

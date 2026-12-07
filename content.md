@@ -179,8 +179,12 @@
     - `A — Hoàn thành tốt`
     - `B — Hoàn thành`
     - `C — Chưa hoàn thành`
-  - `Hồ sơ ứng viên (Tùy chọn):` *Kéo thả file CV, Portfolio hoặc Tóm tắt thành tích (PDF/DOCX, tối đa 10MB). Dữ liệu được tự động ẩn danh thông tin định danh cá nhân (PII) trước khi xử lý.*
-- **Nút hành động chính (Full-brand CTA – `#005993`):** `Sinh Bảng Câu hỏi 60 Phút & Bảng Chấm điểm BARS →`
+  - **`Hồ sơ ứng viên (Tải nhiều file: File CV & File Kết quả công việc / KPI):`**
+    - Cho phép chọn **nhiều tệp cùng lúc hoặc bổ sung từng tệp** (`.pdf, .doc, .docx, .xls, .xlsx, .csv, .txt`), tự động gắn nhãn `📄 File CV` / `📊 Kết quả công việc – KPI` và tự động ẩn danh thông tin định danh cá nhân (PII).
+    - **Nút Phân tích trước khi tạo câu hỏi:** **`🔍 Phân tích Thông tin Ứng viên`** — trích xuất dấu ấn thành tích từ CV & kết quả công việc, chỉ ra giả thuyết năng lực cần kiểm chứng ở 5 Năng lực Lãnh đạo và cá nhân hóa ngữ cảnh câu hỏi cho gần gũi, sát thực tế.
+- **Thanh hành động sau khi nhập đầy đủ thông tin:**
+  - Chỉ báo hoàn thiện thông tin: `✓ Họ tên · ✓ Chức danh & +1 bậc · ✓ Đơn vị & KPI · ✓ Hồ sơ & Phân tích`
+  - **Nút hành động chính (Full-brand CTA – `#005993`):** **`📝 Tạo Phiếu Phỏng vấn`** *(sinh ngay Phiếu Phỏng vấn 60 Phút đa phiên bản cá nhân hóa theo hồ sơ ứng viên & Bảng Neo BARS 5 cấp độ)*.
 
 ---
 

@@ -457,11 +457,112 @@ window.VTB_ENGINE = (function () {
     return { starlNotes, suggestedScores, rationales, detectedRedFlags, evalPreview };
   }
 
+  /**
+   * Candidate Profile & Work-Results Analyzer (CV + KPI/Performance Files -> Personalized Interview Insights)
+   */
+  function analyzeCandidateProfile(draft, files, extraNotes) {
+    const fileList = Array.isArray(files) ? files : [];
+    const name = (draft && draft.candidateName) || 'Ứng viên';
+    const currentRole = (draft && draft.currentRole) || 'Nhân viên';
+    const targetTitle = ((draft && draft.assessmentPurpose) || 'Phó phòng').split(' (')[0];
+    const unit = (draft && draft.businessUnit) || 'Khách hàng Doanh nghiệp (KHDN)';
+    const kpi = (draft && draft.kpiRating) || 'A+';
+
+    const combinedText = [
+      extraNotes || '',
+      ...fileList.map((f) => `${f.name || ''} ${f.extractedText || ''}`)
+    ]
+      .join('\n')
+      .trim();
+    const low = combinedText.toLowerCase();
+
+    const cvFiles = fileList.filter((f) => f.category === 'CV');
+    const kpiFiles = fileList.filter((f) => f.category === 'KPI');
+
+    // Extract concrete banking/business topics mentioned in uploaded CV & KPI files
+    const topicDict = [
+      { kw: ['dư nợ', 'tín dụng', 'giải ngân'], label: 'tăng trưởng dư nợ & giải ngân tín dụng' },
+      { kw: ['casa', 'huy động', 'tiền gửi'], label: 'phát triển CASA & huy động vốn' },
+      { kw: ['efast', 'ipay', 'ngân hàng số', 'chuyển đổi số'], label: 'chuyển đổi số (iPay/eFAST)' },
+      { kw: ['power bi', 'dashboard', 'dữ liệu', 'ai'], label: 'phân tích dữ liệu (Power BI/Dashboard/AI)' },
+      { kw: ['fdi', 'sme', 'doanh nghiệp lớn', 'khdn'], label: 'khai thác khách hàng doanh nghiệp (SME/FDI)' },
+      { kw: ['bán lẻ', 'thẻ', 'bancassurance', 'khbl'], label: 'phát triển khách hàng bán lẻ & bán chéo' },
+      { kw: ['nợ xấu', 'nợ nhóm', 'rủi ro', 'tuân thủ', 'thẩm định'], label: 'kiểm soát chất lượng tín dụng & rủi ro' },
+      { kw: ['đào tạo', 'kèm cặp', 'coaching', 'next gen', 'nhóm'], label: 'kèm cặp & dẫn dắt đội ngũ' },
+      { kw: ['sáng kiến', 'cải tiến', 'quy trình', 'agile'], label: 'sáng kiến cải tiến quy trình / Agile' }
+    ];
+
+    const detectedTopics = topicDict.filter((t) => t.kw.some((k) => low.includes(k))).map((t) => t.label);
+    const kpiNumbers = (combinedText.match(/\d+(?:[.,]\d+)?\s*(?:%|tỷ|triệu|khách hàng|cán bộ|top\s*\d+)/gi) || []);
+    const otherNumbers = (combinedText.match(/\d+(?:[.,]\d+)?\s*(?:năm|tháng|ngày)/gi) || []);
+    const detectedNumbers = [...kpiNumbers, ...otherNumbers].slice(0, 4);
+
+    // Build crisp executive highlights
+    const highlights = [
+      `Lộ trình thăng tiến (+1 bậc): Từ ${currentRole} hướng tới vị trí mục tiêu ${targetTitle} tại mảng ${unit}.`,
+      `Hiệu suất công việc gần nhất: Xếp loại ${kpi} (${(window.VTB_DATA.kpiRatings.find((x) => x.code === kpi) || {}).label || kpi}) — ${
+        kpi === 'A++' || kpi === 'A+'
+          ? 'thành tích nổi bật, cần kiểm chứng khả năng chuyển từ giỏi cá nhân sang dẫn dắt tập thể.'
+          : kpi === 'A'
+          ? 'nền tảng ổn định, cần đào sâu bước bứt phá tạo kết quả vượt trội cho đơn vị.'
+          : 'cần làm rõ nguyên nhân hạn chế KPI và bài học vượt khó thực tế.'
+      }`,
+      fileList.length > 0
+        ? `Hồ sơ đã phân tích (${fileList.length} tệp — ẩn danh PII): ${cvFiles.length} file CV/Lý lịch, ${kpiFiles.length} file Kết quả công việc/KPI${fileList.length - cvFiles.length - kpiFiles.length > 0 ? `, ${fileList.length - cvFiles.length - kpiFiles.length} tài liệu bổ trợ` : ''}.`
+        : 'Phân tích dựa trên thông tin chức danh, đơn vị và xếp loại KPI (khuyến nghị bổ sung file CV & Báo cáo KPI để tăng độ sâu).',
+      detectedTopics.length > 0
+        ? `Trọng tâm thực chiến ghi nhận từ hồ sơ: ${detectedTopics.slice(0, 3).join('; ')}${detectedNumbers.length ? ` (số liệu nổi bật: ${detectedNumbers.join(', ')})` : ''}.`
+        : `Ngữ cảnh nghiệp vụ trọng tâm: Tối ưu hiệu quả mảng ${unit} gắn với khẩu vị rủi ro và chuyển đổi số VietinBank.`
+    ];
+
+    const topicPhrase =
+      detectedTopics.length > 0
+        ? detectedTopics[0]
+        : `mảng ${unit}`;
+
+    const metricHint =
+      detectedNumbers.length > 0
+        ? ` (đặc biệt gắn với kết quả ${detectedNumbers[0]} trong báo cáo công việc)`
+        : ` (gắn với kết quả hoàn thành KPI ${kpi})`;
+
+    // Tailored verification hypotheses for each of the 5 Leadership Competencies
+    const hypothesesByComp = {
+      'LD-01': `Kiểm chứng tư duy hoạch định ở tầm ${targetTitle}: khả năng kết nối kết quả ${topicPhrase}${metricHint} với định hướng dài hơi của đơn vị.`,
+      'LD-02': `Tách bạch thành tích cá nhân với năng lực dẫn dắt: kiểm chứng cách ứng viên kèm cặp, tạo động lực hoặc trao quyền khi bước từ ${currentRole} lên ${targetTitle}.`,
+      'LD-03': `Khai thác sáng kiến thực chất tại ${unit}: phân biệt cải tiến do chính ứng viên đề xuất/bảo trợ với việc làm theo chỉ đạo sẵn.`,
+      'LD-04': `Kiểm soát Cờ đỏ trọng yếu: dưới áp lực duy trì KPI ${kpi} ở mảng ${unit}, ứng viên có giữ vững kỷ luật phòng ngừa rủi ro và tuân thủ không?`,
+      'LD-05': `Kiểm chứng mức độ ứng dụng công nghệ/dữ liệu/AI thực tế trong ${topicPhrase} đi đôi với kỷ luật bảo mật thông tin ngân hàng.`
+    };
+
+    const warmOpenersByComp = {
+      'LD-01': `Gắn với thực tế công tác tại mảng ${unit} và kết quả KPI ${kpi}${detectedNumbers[0] ? ` (${detectedNumbers[0]})` : ''}, `,
+      'LD-02': `Khi chuẩn bị bước từ ${currentRole} lên vị trí ${targetTitle} tại ${unit}, `,
+      'LD-03': `Xuất phát từ những điểm nghẽn thực tế bạn từng gặp trong ${topicPhrase}, `,
+      'LD-04': `Trong bối cảnh áp lực hoàn thành KPI ${kpi} tại mảng ${unit}, `,
+      'LD-05': `Liên hệ trực tiếp với hoạt động số hóa và khai thác dữ liệu tại ${unit}, `
+    };
+
+    return {
+      analyzedAt: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }),
+      candidateName: name,
+      fileCount: fileList.length,
+      cvCount: cvFiles.length,
+      kpiCount: kpiFiles.length,
+      detectedTopics,
+      detectedNumbers,
+      highlights,
+      hypothesesByComp,
+      warmOpenersByComp,
+      summaryLine: `Đã phân tích ${fileList.length} tệp hồ sơ (CV: ${cvFiles.length} · KQ công việc: ${kpiFiles.length}) — Cá nhân hóa ngữ cảnh "${topicPhrase}" cho lộ trình ${currentRole} → ${targetTitle}.`
+    };
+  }
+
   return {
     renderRadarSVG,
     evaluateReadiness,
     renderNineBoxHTML,
     analyzeStarlNudges,
-    autoScoreFromTranscript
+    autoScoreFromTranscript,
+    analyzeCandidateProfile
   };
 })();
