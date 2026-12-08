@@ -996,6 +996,93 @@
   line-height: 1.42;
 }
 
+/* ---------- 10E. 9-CRITERIA WEIGHTED EVALUATION SHEET ---------- */
+.c9-item-card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-left: 5px solid var(--vtb-blue-dark);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+}
+
+.c9-item-head {
+  padding: 0.95rem 1.2rem;
+  background: linear-gradient(90deg, #f3f8fe 0%, #ffffff 70%);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.c9-score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 96px;
+  flex-shrink: 0;
+}
+
+.c9-perspective-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.c9-scale-click-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.c9-scale-cell {
+  background: #fff;
+  border: 1.5px solid var(--border-light);
+  border-top: 3px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.7rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.c9-scale-cell:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xs);
+  border-color: var(--vtb-blue-light);
+}
+
+.c9-scale-cell.lvl-1 { border-top-color: var(--vtb-red); }
+.c9-scale-cell.lvl-2 { border-top-color: var(--warning); }
+.c9-scale-cell.lvl-3 { border-top-color: var(--vtb-blue-dark); }
+.c9-scale-cell.lvl-4 { border-top-color: #0284c7; }
+.c9-scale-cell.lvl-5 { border-top-color: var(--success); }
+
+.c9-scale-cell.selected {
+  border-color: var(--vtb-blue-dark);
+  background: var(--vtb-blue-soft);
+  box-shadow: 0 4px 12px rgba(0, 89, 147, 0.14);
+}
+
+.c9-scale-cell.lvl-1.selected {
+  border-color: var(--vtb-red);
+  background: var(--vtb-red-soft);
+}
+
+.c9-scale-cell.lvl-5.selected {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
 /* ---------- 11. RESPONSIVE ---------- */
 @media (max-width: 1180px) {
   .studio-layout { grid-template-columns: 240px 1fr; }
@@ -1006,7 +1093,7 @@
 @media (max-width: 960px) {
   .login-shell { grid-template-columns: 1fr; }
   .login-hero { padding: 2rem; }
-  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid, .q-option-grid, .bars-ref-grid, .hypo-grid {
+  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid, .q-option-grid, .bars-ref-grid, .hypo-grid, .c9-scale-click-grid {
     grid-template-columns: 1fr;
   }
   .timebox-bar { grid-template-columns: repeat(2, 1fr); }

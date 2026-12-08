@@ -72,6 +72,7 @@ Trong mỗi năng lực cần đánh giá, người phỏng vấn (hoặc AI Co-
    - `00–05 phút`: Mở màn & thống nhất nguyên tắc STAR-L.
    - `05–55 phút`: **10 phút × 5 Năng lực Lãnh đạo** (*Tầm nhìn chiến lược → Phát triển đội ngũ → Đổi mới sáng tạo → Cân bằng rủi ro và phát triển → Chuyển đổi số*). Ở mỗi năng lực, Ban Giám khảo chọn **01 trong 03 câu hỏi gợi ý** rồi dùng **04 câu hỏi đào sâu tương ứng** để khai thác đủ S-T-A-R-L.
    - `55–60 phút`: Hỏi chốt, ứng viên đặt câu hỏi & kết thúc.
+   - **Chế độ Biểu mẫu 09 Tiêu chí Trọng số (`11.11% × 8 + 11.12% = 100%`):** Khi đánh giá chi tiết theo 09 tiêu chí hành vi cụ thể của VietinBank, áp dụng bộ **04 góc hỏi BEI đa chiều & sáng tạo** cho từng tiêu chí (*Góc 1 Thực chiến Trực diện · Góc 2 Lăng kính 360° Đội ngũ/Khách hàng · Góc 3 Phản chứng/Nghịch cảnh · Góc 4 Sáng tạo & Đảo ngược*) kết hợp thang điểm 5 chính thức (*1: Hoàn toàn không thể hiện → 2: Thể hiện 1 phần → 3: Trọn vẹn có kết quả → 4: Vượt trội cho đơn vị → 5: Vượt trội cho đơn vị & có sự chia sẻ cho đơn vị khác cùng thực hiện*).
 4. Xuất kèm **Bảng gợi ý chấm điểm hành vi BARS 1–5** đúng cấp vị trí mục tiêu (+1 bậc) từ [expert-question-bank.md](./references/expert-question-bank.md).
 
 ### Bước 2: Mở màn & Thiết lập Bối cảnh (5 phút)

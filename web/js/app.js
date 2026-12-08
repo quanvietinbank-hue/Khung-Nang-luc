@@ -405,6 +405,7 @@
           { id: 'dashboard', label: 'Tổng quan' },
           { id: 'setup', label: 'Thiết lập & Import' },
           { id: 'guide', label: 'Kịch bản 60\'' },
+          { id: 'criteria9', label: '📋 Phiếu 9 Tiêu chí' },
           { id: 'studio', label: 'Phòng Phỏng vấn' },
           { id: 'scoring', label: 'Chấm BARS' },
           { id: 'calibration', label: 'Hiệu chỉnh' },
@@ -2589,6 +2590,243 @@
     return newSession;
   }
 
+  /* ==========================================================================
+     VIEW 11: PHIẾU 9 TIÊU CHÍ (TRỌNG SỐ 100% · CÂU HỎI ĐA CHIỀU · THANG 5 ĐIỂM)
+     ========================================================================== */
+  function ensureCriteria9Sheet(s) {
+    if (!s) return window.VTB_CRITERIA9.getDefaultSheet(0);
+    if (!s.criteria9Sheet) {
+      const seed = typeof s.variantSeed === 'number' ? s.variantSeed : 0;
+      s.criteria9Sheet = window.VTB_CRITERIA9.getDefaultSheet(seed);
+    }
+    return s.criteria9Sheet;
+  }
+
+  function openCriteria9GuideModal() {
+    const html = `
+      <div class="alert alert-info mb-3">
+        <span>📏</span>
+        <div><strong>Đánh giá theo thang điểm 5 (Chuẩn biểu mẫu 9 Tiêu chí VietinBank):</strong></div>
+      </div>
+      ${window.VTB_CRITERIA9.SCALE_5.map(
+        (lv) => `
+        <div class="mb-3" style="padding:0.75rem 0.9rem; border-radius:8px; border:1px solid var(--border-light); border-left:4px solid ${
+          lv.score === 1 ? 'var(--vtb-red)' : lv.score === 2 ? 'var(--warning)' : lv.score === 5 ? 'var(--success)' : 'var(--vtb-blue-dark)'
+        }; background:var(--bg-subtle);">
+          <div class="font-bold" style="color:${lv.score === 1 ? 'var(--vtb-red)' : lv.score === 5 ? 'var(--success)' : 'var(--vtb-blue-dark)'};">${lv.title}: ${lv.official}</div>
+        </div>
+      `
+      ).join('')}
+    `;
+    openModal('Hướng dẫn Chấm điểm — Thang điểm 5 Chuẩn VietinBank', html, '<button class="btn btn-primary btn-sm" id="c9-guide-ok">Đã hiểu</button>');
+    document.getElementById('c9-guide-ok').onclick = closeModal;
+  }
+
+  function renderCriteria9View() {
+    const s = getActiveSession();
+    const sheet = ensureCriteria9Sheet(s);
+    const summary = window.VTB_CRITERIA9.calculateWeightedSummary(sheet.scores);
+
+    let ratingBadge = '<span class="badge badge-neutral">Chưa hoàn tất chấm</span>';
+    if (summary.scoredCount === summary.totalCriteria) {
+      if (summary.weightedScore >= 4.0) ratingBadge = '<span class="badge badge-success">★ Vượt trội (Đạt chuẩn cao / Lan tỏa)</span>';
+      else if (summary.weightedScore >= 3.0) ratingBadge = '<span class="badge badge-solid-blue">✓ Đạt chuẩn Thăng tiến</span>';
+      else ratingBadge = '<span class="badge badge-solid-red">⚠ Dưới chuẩn · Cần phát triển thêm</span>';
+    }
+
+    return `
+      <div class="page-header">
+        <div>
+          <div class="flex items-center gap-2 mb-2" style="flex-wrap:wrap;">
+            <span class="badge badge-solid-blue">PHIẾU ĐÁNH GIÁ 09 TIÊU CHÍ · TRỌNG SỐ 100.00%</span>
+            <span class="badge badge-blue">Skill BEI Đa chiều &amp; Sáng tạo (4 Góc hỏi / Tiêu chí)</span>
+          </div>
+          <h1>Phỏng vấn Hành vi &amp; Chấm điểm Theo 09 Tiêu chí Trọng số</h1>
+          <p class="page-subtitle">
+            Mỗi tiêu chí gắn đúng trọng số (<strong>11.11% × 8 + 11.12% = 100%</strong>), cung cấp <strong>04 góc câu hỏi BEI đa dạng, sáng tạo từ nhiều phía</strong> (Thực chiến · Lăng kính 360° · Phản chứng · Sáng tạo/Lan tỏa) và <strong>gợi ý chấm điểm chuẩn thang 5 điểm</strong>.
+          </p>
+        </div>
+        <div class="flex gap-2 no-print" style="flex-wrap:wrap;">
+          <button class="btn btn-ghost btn-sm" id="btn-c9-guide-modal">ⓘ Hướng dẫn chấm điểm</button>
+          <button class="btn btn-secondary btn-sm" id="btn-c9-rotate">🎲 Đổi bộ câu hỏi đa chiều</button>
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 In / Xuất PDF</button>
+        </div>
+      </div>
+
+      <!-- Candidate Switcher & Live Weighted Score Bar -->
+      <div class="card mb-4">
+        <div class="card-body" style="padding:1rem 1.25rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
+          <div class="flex items-center gap-3" style="flex-wrap:wrap;">
+            <div class="form-group" style="min-width:260px;">
+              <label class="form-label text-xs" for="c9-session-select">Ứng viên đang đánh giá:</label>
+              <select class="form-control" id="c9-session-select" style="padding:0.42rem 0.7rem; font-size:0.86rem;">
+                ${state.sessions
+                  .map(
+                    (sess) =>
+                      `<option value="${sess.id}" ${sess.id === s.id ? 'selected' : ''}>${escapeHtml(sess.candidateName)} (${escapeHtml(sess.currentRole)} → ${escapeHtml(sess.assessmentPurpose.split(' (')[0])})</option>`
+                  )
+                  .join('')}
+              </select>
+            </div>
+            <div>
+              <div class="text-xs text-muted">Đơn vị / KPI gần nhất</div>
+              <div class="text-sm font-semibold">${escapeHtml(s.businessUnit)} · KPI: <span class="text-blue">${escapeHtml(s.kpiRating)}</span></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4" style="flex-wrap:wrap;">
+            <div style="text-align:right;">
+              <div class="text-xs text-muted">Tiến độ chấm · Trọng số</div>
+              <div class="font-bold text-sm tabular-nums">${summary.scoredCount}/${summary.totalCriteria} tiêu chí · ${summary.totalWeight.toFixed(2)}%</div>
+            </div>
+            <div style="text-align:right; padding-left:1rem; border-left:2px solid var(--border-light);">
+              <div class="text-xs text-muted">Điểm Tổng hợp (Có trọng số)</div>
+              <div class="tabular-nums font-bold" style="font-size:1.55rem; color:var(--vtb-blue-dark); line-height:1.1;">
+                ${summary.weightedScore.toFixed(2)} <span class="text-xs text-muted">/ 5.00</span>
+              </div>
+              <div class="mt-1">${ratingBadge}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Official 5-Point Scale Strip (Image 3 verbatim) -->
+      <div class="alert alert-info mb-4">
+        <span>📌</span>
+        <div class="text-xs" style="line-height:1.55;">
+          <strong>Thang điểm 5 chính thức:</strong>
+          <strong>1 điểm:</strong> Hoàn toàn không thể hiện hành vi ·
+          <strong>2 điểm:</strong> Có thể hiện 1 phần của hành vi ·
+          <strong>3 điểm:</strong> Thể hiện trọn vẹn hành vi và mang đến kết quả ·
+          <strong>4 điểm:</strong> Thể hiện trọn vẹn hành vi mang đến kết quả vượt trội cho đơn vị ·
+          <strong>5 điểm:</strong> Thể hiện trọn vẹn hành vi mang đến kết quả vượt trội cho đơn vị và có sự chia sẻ cho đơn vị khác cùng thực hiện.
+        </div>
+      </div>
+
+      <!-- 9 Official Weighted Criterion Cards -->
+      ${window.VTB_CRITERIA9.CRITERIA.map((cr) => {
+        const currentScore = Number(sheet.scores[cr.id] || 0);
+        const selQId = sheet.selectedQuestionById[cr.id] || cr.questions[0].id;
+        const activeQ = cr.questions.find((q) => q.id === selQId) || cr.questions[0];
+        const noteText = sheet.notes[cr.id] || '';
+        const weightedPart = currentScore ? (currentScore * (cr.weight / 100)).toFixed(3) : '0.000';
+
+        return `
+          <article class="c9-item-card" id="c9-${cr.id}">
+            <div class="c9-item-head">
+              <div style="flex:1;">
+                <div class="flex items-center gap-2 mb-1" style="flex-wrap:wrap;">
+                  <span class="badge badge-solid-blue">Tiêu chí ${cr.order}/9</span>
+                  <span class="badge badge-blue">${cr.competencyGroup}</span>
+                  <span class="badge badge-neutral tabular-nums">Trọng số: ${cr.weight.toFixed(2)}%</span>
+                </div>
+                <h3 style="font-size:1rem; line-height:1.4; color:var(--text-primary);">
+                  ${cr.title} <span class="text-blue">(${cr.weight.toFixed(2)}%)</span>
+                </h3>
+              </div>
+
+              <div class="c9-score-box">
+                <label class="text-xs font-bold text-muted" for="c9-sel-${cr.id}">Điểm</label>
+                <select class="form-control tabular-nums" id="c9-sel-${cr.id}" data-c9-score-select="${cr.id}" style="width:82px; text-align:center; font-weight:800; font-size:1rem; color:var(--vtb-blue-dark); padding:0.35rem;">
+                  <option value="0" ${currentScore === 0 ? 'selected' : ''}>—</option>
+                  ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${currentScore === n ? 'selected' : ''}>${n}</option>`).join('')}
+                </select>
+                <span class="text-xs text-muted tabular-nums">Quy đổi: <strong>${weightedPart}</strong></span>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <!-- 4 Creative Multi-Perspective Question Selector -->
+              <div class="text-xs font-bold text-blue mb-2" style="text-transform:uppercase; letter-spacing:0.03em;">
+                Chọn góc câu hỏi Hành vi BEI đa chiều &amp; sáng tạo (04 phía khác nhau):
+              </div>
+              <div class="c9-perspective-tabs no-print">
+                ${cr.questions
+                  .map(
+                    (q) => `
+                  <button class="btn btn-sm ${q.id === activeQ.id ? 'btn-primary' : 'btn-ghost'}" data-c9-pick-q="${cr.id}" data-c9-qid="${q.id}">
+                    ${q.perspective}
+                  </button>
+                `
+                  )
+                  .join('')}
+              </div>
+
+              <div class="lead-question-box" style="margin-bottom:0.85rem;">
+                <div class="text-xs font-bold mb-1" style="color:var(--vtb-blue-dark);">${activeQ.perspective} — Câu hỏi Mở màn BEI</div>
+                "${activeQ.lead}"
+              </div>
+
+              <!-- 4 Matched Probing Questions -->
+              <div class="probe-list mb-3">
+                ${activeQ.probes
+                  .map((pr, idx) => {
+                    const pKey = `c9_${s.id}_${activeQ.id}_${idx}`;
+                    const checked = !!state.studioCheckedProbes[pKey];
+                    return `
+                      <div class="probe-item ${checked ? 'checked' : ''}" data-toggle-probe="${pKey}" style="padding:0.6rem 0.75rem; font-size:0.82rem;">
+                        <input type="checkbox" ${checked ? 'checked' : ''} style="margin-top:2px; pointer-events:none;" />
+                        <div>
+                          <span class="badge ${pr.tag.includes('5đ') || pr.tag.includes('4–5') ? 'badge-success' : pr.tag.includes('Cờ đỏ') ? 'badge-red' : 'badge-blue'} mb-1">${pr.tag}</span>
+                          <div>${pr.text}</div>
+                        </div>
+                      </div>
+                    `;
+                  })
+                  .join('')}
+              </div>
+
+              <!-- Interactive 5-Point Scoring Suggestions (Click any level 1..5 to score!) -->
+              <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:0.4rem;">
+                <div class="text-xs font-bold text-secondary" style="text-transform:uppercase; letter-spacing:0.03em;">
+                  🎯 Gợi ý Đánh giá Theo 05 Thang điểm (Nhấn trực tiếp vào ô 1–5 để chấm điểm):
+                </div>
+                <span class="text-xs text-muted">Đang chọn: <strong>${currentScore ? `${currentScore} điểm` : 'Chưa chấm'}</strong></span>
+              </div>
+              <div class="c9-scale-click-grid">
+                ${window.VTB_CRITERIA9.SCALE_5.map((lv) => {
+                  const isSel = currentScore === lv.score;
+                  return `
+                    <div class="c9-scale-cell lvl-${lv.score} ${isSel ? 'selected' : ''}" data-c9-click-score="${cr.id}" data-c9-val="${lv.score}" role="button" tabindex="0">
+                      <div class="bars-ref-head">
+                        <span style="color:${lv.score === 1 ? 'var(--vtb-red)' : lv.score === 2 ? 'var(--warning)' : lv.score === 5 ? 'var(--success)' : 'var(--vtb-blue-dark)'};">
+                          ${lv.title} ${isSel ? '✓' : ''}
+                        </span>
+                      </div>
+                      <div class="text-xs font-bold" style="color:var(--text-secondary);">${lv.official}</div>
+                      <div class="text-xs text-muted" style="margin-top:2px;">${cr.rubric[lv.score]}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="form-group mt-3">
+                <label class="form-label text-xs" for="c9-note-${cr.id}">Ghi chú bằng chứng STAR-L &amp; căn cứ chấm điểm (Tiêu chí ${cr.order}):</label>
+                <textarea class="form-control c9-note-input" id="c9-note-${cr.id}" data-c9-note="${cr.id}" rows="2" style="font-size:0.82rem;" placeholder="Ghi nhanh tình huống thực tế (S-T), hành động của ứng viên (A), kết quả định lượng (R) và mức độ chia sẻ cho đơn vị khác (nếu chấm 5 điểm)...">${escapeHtml(noteText)}</textarea>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')}
+
+      <div class="card">
+        <div class="card-body flex items-center justify-between" style="flex-wrap:wrap; gap:1rem;">
+          <div>
+            <div class="text-sm font-bold text-blue">
+              Tổng điểm Phiếu 09 Tiêu chí (Có trọng số 100%):
+              <span class="tabular-nums" style="font-size:1.35rem;">${summary.weightedScore.toFixed(2)} / 5.00</span>
+            </div>
+            <div class="text-xs text-muted">Đã chấm ${summary.scoredCount}/9 tiêu chí · Tự động lưu theo hồ sơ ${escapeHtml(s.candidateName)}</div>
+          </div>
+          <div class="flex gap-2 no-print">
+            <button class="btn btn-ghost" id="btn-c9-reset">↺ Xóa điểm chấm lại</button>
+            <button class="btn btn-primary btn-lg" onclick="window.print()">🖨 Xuất PDF Phiếu 09 Tiêu chí</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function openBiasesModal() {
     const html = window.VTB_DATA.sixBiases
       .map(
@@ -2674,7 +2912,7 @@
       state.activeView = 'dashboard';
     }
 
-    const needsSession = ['guide', 'studio', 'scoring', 'calibration', 'report'].includes(state.activeView);
+    const needsSession = ['guide', 'criteria9', 'studio', 'scoring', 'calibration', 'report'].includes(state.activeView);
     let mainHtml = '';
     if (needsSession && (!state.sessions || state.sessions.length === 0)) {
       mainHtml = `
@@ -2691,6 +2929,7 @@
         case 'dashboard': mainHtml = renderDashboardView(); break;
         case 'setup': mainHtml = renderSetupView(); break;
         case 'guide': mainHtml = renderGuideView(); break;
+        case 'criteria9': mainHtml = renderCriteria9View(); break;
         case 'studio': mainHtml = renderStudioView(); break;
         case 'scoring': mainHtml = renderScoringView(); break;
         case 'calibration': mainHtml = renderCalibrationView(); break;
@@ -3013,6 +3252,88 @@
 
     const emailBtn = document.getElementById('btn-open-emails');
     if (emailBtn) emailBtn.onclick = openEmailTemplatesModal;
+
+    // 9-Criteria Tab Events (View 11)
+    const c9GuideBtn = document.getElementById('btn-c9-guide-modal');
+    if (c9GuideBtn) c9GuideBtn.onclick = openCriteria9GuideModal;
+
+    const c9SessSel = document.getElementById('c9-session-select');
+    if (c9SessSel) {
+      c9SessSel.onchange = () => {
+        state.activeSessionId = c9SessSel.value;
+        saveState();
+        render();
+      };
+    }
+
+    const c9RotateBtn = document.getElementById('btn-c9-rotate');
+    if (c9RotateBtn) {
+      c9RotateBtn.onclick = () => {
+        const s = getActiveSession();
+        const cur = ensureCriteria9Sheet(s);
+        const nextSeed = (Number(cur.variantSeed || 0) + 1) % 4;
+        const fresh = window.VTB_CRITERIA9.getDefaultSheet(nextSeed);
+        cur.variantSeed = nextSeed;
+        cur.selectedQuestionById = fresh.selectedQuestionById;
+        saveState();
+        showToast('Đã xoay sang bộ câu hỏi đa chiều & sáng tạo mới cho cả 09 tiêu chí!', 'success');
+        render();
+      };
+    }
+
+    document.querySelectorAll('[data-c9-pick-q]').forEach((btn) => {
+      btn.onclick = () => {
+        const s = getActiveSession();
+        const cur = ensureCriteria9Sheet(s);
+        cur.selectedQuestionById[btn.dataset.c9PickQ] = btn.dataset.c9Qid;
+        saveState();
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-c9-click-score]').forEach((cell) => {
+      cell.onclick = () => {
+        const s = getActiveSession();
+        const cur = ensureCriteria9Sheet(s);
+        cur.scores[cell.dataset.c9ClickScore] = Number(cell.dataset.c9Val);
+        saveState();
+        render();
+      };
+    });
+
+    document.querySelectorAll('[data-c9-score-select]').forEach((sel) => {
+      sel.onchange = () => {
+        const s = getActiveSession();
+        const cur = ensureCriteria9Sheet(s);
+        const val = Number(sel.value);
+        if (val >= 1 && val <= 5) cur.scores[sel.dataset.c9ScoreSelect] = val;
+        else delete cur.scores[sel.dataset.c9ScoreSelect];
+        saveState();
+        render();
+      };
+    });
+
+    document.querySelectorAll('.c9-note-input').forEach((ta) => {
+      ta.oninput = () => {
+        const s = getActiveSession();
+        const cur = ensureCriteria9Sheet(s);
+        cur.notes[ta.dataset.c9Note] = ta.value;
+        saveState();
+      };
+    });
+
+    const c9ResetBtn = document.getElementById('btn-c9-reset');
+    if (c9ResetBtn) {
+      c9ResetBtn.onclick = () => {
+        const s = getActiveSession();
+        const cur = ensureCriteria9Sheet(s);
+        cur.scores = {};
+        cur.notes = {};
+        saveState();
+        showToast('Đã đặt lại điểm chấm Phiếu 09 Tiêu chí.', 'info');
+        render();
+      };
+    }
 
     // Setup View: 2-way sync between 3 Position Cards, Current Role droplist, and +1 Target Role droplist
     document.querySelectorAll('[data-select-pos]').forEach((card) => {

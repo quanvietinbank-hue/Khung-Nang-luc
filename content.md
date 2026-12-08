@@ -36,8 +36,10 @@
 - **Brand Lockup (Góc trái):** `[Logo VietinBank]` | **VietinBank BEI Studio** — *Hệ thống Phỏng vấn Hành vi & Đánh giá Năng lực*
 - **Menu chính (Dành cho Hội đồng & HR):**
   - `Tổng quan` (Dashboard)
-  - `Thiết lập Phỏng vấn 60'` (Input & Sinh kịch bản)
-  - `Phòng Phỏng vấn` (Live Studio)
+  - `Thiết lập & Import` (Đơn lẻ, Đa tệp CV/KPI & Theo lô)
+  - `Kịch bản 60'` (Output 1 · 5 Năng lực Lãnh đạo)
+  - `📋 Phiếu 9 Tiêu chí` (Trọng số 100% · 36 câu BEI đa chiều · Thang 5 điểm)
+  - `Phòng Phỏng vấn` (Live Studio & Nhập Ghi âm AI)
   - `Chấm điểm & Hiệu chỉnh` (BARS & Calibration)
   - `Báo cáo & IDP` (Radar & 9-Box)
   - `Thư viện Khung Năng lực` (Tra cứu 10 NL × 40 Hành vi)
