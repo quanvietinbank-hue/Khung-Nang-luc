@@ -468,3 +468,25 @@
 > Chúc anh/chị tiếp tục bứt phá và kiến tạo nhiều dấu ấn thành công cùng VietinBank!  
 > **Trân trọng,**  
 > *Phòng Chính sách Nhân sự & Phát triển Tổ chức — VietinBank*
+
+---
+
+## PHẦN 13: NỘI DUNG UX CHUẨN CHUYÊN GIA TUYỂN DỤNG (6 GÓC ĐA CHIỀU · CHỐNG TRÙNG ĐỀ · GIẢI MÃ 3 TÍN HIỆU)
+
+### 13.1. Nhãn Nhận diện Bộ đề Riêng Chống trùng Nội dung
+- **Badge trên Kịch bản 60':** `Bộ đề riêng #S1..#S6 · Chống trùng nội dung`
+- **Badge trên Tab Phiếu 09 Tiêu chí:** `Bộ đề riêng #C1..#C6 (#C1–#C6 · Chống trùng nội dung)` · `54 Câu hỏi 6 góc đa chiều · 216 Câu đào sâu`
+- **Nút xoay bộ đề:** `🎲 Đổi bộ đề khác (#S1–#S6)` / `🎲 Đổi bộ đề khác (#C1–#C6)`
+- **Nút mở rộng góc nhìn trên Phiếu 9 Tiêu chí:** `👁 Mở rộng đủ 6 góc hỏi` ↔ `🔒 Chỉ hiện 3 góc của Đề #C1`
+- **Thông điệp định vị trên Dashboard:** Hiển thị đồng thời mã bộ đề `Đề #S1 · 9TC #C1` ngay dưới tên từng ứng viên để HR/Admin xác nhận trực quan rằng không có 02 ứng viên liền kề nào dùng chung bộ câu hỏi.
+
+### 13.2. Khối Gợi ý Giải mã Câu trả lời (3 Tín hiệu Chuyên gia)
+Hiển thị trực tiếp dưới câu hỏi đang chọn tại **Kịch bản 60'**, **Phòng Phỏng vấn Trực tiếp** và **Tab Phiếu 09 Tiêu chí**:
+- **Tiêu đề khối:** `🧭 Gợi ý Giải mã Câu trả lời (Chuẩn Chuyên gia Tuyển dụng)` — *Soi nhanh tín hiệu hành vi thật vs. lý thuyết/làm màu*
+- **Cột 1 (Xanh lá):** `🟢 Tín hiệu Xanh (Điểm 3–5)` — Mô tả bằng chứng cụ thể xác nhận hành vi đạt chuẩn / vượt trội / lan tỏa cho chính câu hỏi đang hỏi.
+- **Cột 2 (Vàng hổ phách):** `🟡 Tín hiệu Vàng (Cần hỏi đuổi)` — Dấu hiệu câu trả lời còn lửng lơ cần dùng ngay bộ 4 câu hỏi đuổi phía trên để kiểm chứng.
+- **Cột 3 (Đỏ VietinBank):** `🔴 Cờ đỏ / Làm màu (Điểm 1–2)` — Dấu hiệu trả lời lý thuyết sáo rỗng, đổ lỗi, vi phạm kỷ luật rủi ro hoặc mất an toàn bảo mật dữ liệu AI/số.
+
+### 13.3. Ngôn ngữ Giao tiếp Chuyên gia Gần gũi (Tone & Voice Guidelines)
+- **Không đọc đề mục sách giáo khoa:** Thay *"Trình bày năng lực quản trị sự thay đổi"* bằng *"Nếu tôi hỏi nhóm cán bộ lâu năm ngại công nghệ trong phòng bạn, họ sẽ kể bạn đã đồng hành giúp họ vượt sức ì ra sao?"*
+- **Mở đầu giàu tính kể chuyện:** Luôn dẫn ứng viên về một sự kiện thực tế cụ thể (`"Bạn hãy kể lại..."`, `"Bạn hãy chia sẻ một lần..."`, `"Nếu hôm nay tôi gọi điện hỏi..."`) để tối đa hóa bằng chứng hành vi theo Khung Năng lực VietinBank.

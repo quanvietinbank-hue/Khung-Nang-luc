@@ -34,12 +34,28 @@ Skill này phục vụ **Phần mềm Phỏng vấn Thăng tiến theo Khung Nă
 
 ---
 
-## 2. Nguyên tắc Cốt lõi của Phỏng vấn Hành vi Hiện đại (BEI)
+## 2. Tư duy & Nghệ thuật Đặt câu hỏi của Chuyên gia Tuyển dụng (Master Recruiter BEI)
 
-1. **Hành vi quá khứ là chỉ báo chính xác nhất cho hiệu suất tương lai:** Tập trung vào sự kiện có thật trong **12–24 tháng gần nhất** thay vì hỏi lý thuyết (*"Anh/chị nghĩ thế nào về..."*).
-2. **Mô hình Tảng băng trôi (Iceberg Model):** Không dừng lại ở kiến thức/kỹ năng bề nổi; phải đào sâu xuống **suy nghĩ, động cơ, hệ giá trị và phản ứng cảm xúc** của ứng viên khi đối mặt áp lực thực tế.
-3. **Bằng chứng quan sát được (Evidence-Based):** Mọi điểm số (1–5) đều phải gắn với trích dẫn hành vi cụ thể theo cấu trúc **STAR-L**, tuyệt đối không chấm theo cảm tính hoặc ấn tượng chung.
-4. **Cân bằng Hiệu quả – Rủi ro – Văn hóa:** Với đặc thù ngành Ngân hàng và triết lý *"An toàn – Hiệu quả – Bền vững"* của VietinBank, ứng viên đạt KPI cao nhưng vi phạm **Chính trực**, **Cân bằng rủi ro** hoặc **Chuẩn mực văn hóa ứng xử** phải bị gắn cờ đỏ (Red Flag).
+Đóng vai **Chuyên gia Phỏng vấn Tuyển dụng & Assessment Center** giàu kinh nghiệm thực chiến:
+
+1. **Gần gũi, đời thường — Tuyệt đối KHÔNG đọc tên năng lực kiểu sách giáo khoa:** Thay vì hỏi khô cứng *"Bạn hãy trình bày về năng lực Tầm nhìn chiến lược..."*, hãy đặt câu hỏi bằng những tình huống thật, sống động trong đời sống ngân hàng (buổi họp giao ban sáng thứ Hai, ngày cuối quý chốt số, 5 giờ chiều khách VIP đòi ngoại lệ, lúc nhân viên giỏi xin nghỉ việc, lúc ứng dụng công nghệ mới gặp phản ứng...).
+2. **Đa chiều từ 06 Góc tiếp cận Khác biệt Nội dung (6-Angle Multi-Dimensional Matrix):** Để khai thác trọn vẹn phần chìm của *Tảng băng trôi McClelland*, mỗi năng lực / tiêu chí được hỏi từ **06 góc hoàn toàn khác nhau về bối cảnh**:
+   - **Góc A — Câu chuyện Đáng nhớ nhất (Peak Experience):** Dấu ấn thực chiến tự hào nhất của ứng viên.
+   - **Góc B — Lăng kính 360° Người trong cuộc (Mirror View):** Hỏi qua góc nhìn của nhân viên, đồng nghiệp, khách hàng hoặc tuyến kiểm soát (*"Nếu hôm nay tôi gọi điện hỏi nhân sự trong nhóm bạn..."*).
+   - **Góc C — Khoảnh khắc "Căng như dây đàn" (High-Stakes Crunch):** Áp lực thời gian, xung đột chỉ tiêu vs rủi ro, khủng hoảng bất ngờ.
+   - **Góc D — Cú vấp & Bước ngoặt (Failure & Recovery):** Lần tính sai, trao quyền hỏng hoặc ý tưởng bị bác — đo bản lĩnh trung thực và năng lực học hỏi chuyển hóa (**L**).
+   - **Góc E — Bài toán Thiếu nguồn lực / Ý kiến Trái chiều (Constraint & Dissent):** Khi nhân sự ít, ngân sách hẹp hoặc tập thể không đồng tình.
+   - **Góc F — Dấu ấn Lan tỏa & Dẫn dắt (Legacy & Ripple Effect):** Thứ ứng viên để lại giúp đội ngũ mạnh lên kể cả khi vắng mặt và **chia sẻ sang đơn vị khác cùng thực hiện** (phân định rõ Điểm 4 vs Điểm 5).
+3. **Mỗi Ứng viên 01 Bộ Câu hỏi Riêng Khác biệt Nội dung (Zero-Overlap Candidate Decks `#S1..#S6`):**
+   - Trong đợt phỏng vấn nhiều ứng viên cùng vị trí, hệ thống phân bổ xoay vòng **6 bộ đề riêng biệt** trên nền 6 góc nội dung khác nhau:
+     - *Ứng viên 1 (`#S1`):* `[Góc A, Góc C, Góc E]` · *Ứng viên 2 (`#S2`):* `[Góc B, Góc D, Góc F]` (**0% câu trùng nhau!**)
+     - *Ứng viên 3 (`#S3`):* `[Góc C, Góc F, Góc A]` · *Ứng viên 4 (`#S4`):* `[Góc D, Góc A, Góc B]`
+     - *Ứng viên 5 (`#S5`):* `[Góc E, Góc B, Góc C]` · *Ứng viên 6 (`#S6`):* `[Góc F, Góc E, Góc D]`
+   - Bảo đảm **nội dung câu hỏi khác nhau rõ rệt giữa các ứng viên** để triệt tiêu học tủ/lộ đề, nhưng **100% cùng bám chặt 01 Khung Năng lực Hành vi** để chấm điểm công bằng trên thang chuẩn 1–5.
+4. **Giải mã Câu trả lời theo Bộ 3 Đèn Tín hiệu Chuyên gia (🟢 Xanh · 🟡 Vàng · 🔴 Đỏ):**
+   - **🟢 Tín hiệu Xanh (Hành vi thật · Điểm 3–5):** Kể rõ bối cảnh gần (12–24 tháng), rõ quyết định của "Tôi", có số liệu định lượng, có tác động đơn vị & chia sẻ đơn vị khác.
+   - **🟡 Tín hiệu Vàng (Cần hỏi đuổi ngay · Điểm 2–3):** Dùng nhiều từ *"chúng tôi"*, nói chung chung chưa rõ bước làm hoặc thiếu kết quả đo lường R.
+   - **🔴 Cờ đỏ (Bẫy làm màu / Dưới chuẩn · Điểm 1–2):** Nói lý thuyết (*"theo tôi thì nên..."*), đổ lỗi cho cấp dưới/khách hàng/cơ chế, châm chước quy trình rủi ro, chủ quan bảo mật.
 
 ---
 

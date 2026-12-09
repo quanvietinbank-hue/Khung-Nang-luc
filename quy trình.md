@@ -617,3 +617,32 @@ Một nền tảng đánh giá lãnh đạo không chỉ cần "chạy đúng k�
 Sau khi phê duyệt quy trình này, dự án có thể khởi động ngay **Giai đoạn 2 & Prototype MVP** bằng cách:
 1. Chạy thử nghiệm ngay Skill [vietinbank-behavioral-interview](file:///c:/Khung%20Nang%20Luc/.agents/skills/vietinbank-behavioral-interview/SKILL.md) trên một tình huống phỏng vấn mô phỏng (ví dụ: ứng viên vị trí *Giám đốc Chi nhánh* hoặc *Trưởng phòng QHKH*) để kiểm chứng độ sắc bén của bộ câu hỏi chuyên gia và bảng chấm điểm.
 2. Dựng bản **Web Prototype tương tác (MVP)** theo đúng VietinBank Design System (bao gồm: Chọn cấp vị trí QL/LĐCT, Phòng Phỏng vấn Hành vi 3 cột, Bảng chấm BARS 1–5, Cảnh báo Cờ đỏ và Báo cáo Radar Gap + IDP) để trình diễn và lấy ý kiến Hội đồng chuyên môn trước khi phát triển chính thức.
+
+---
+
+## PHẦN 8: CẬP NHẬT CHUẨN CHUYÊN GIA TUYỂN DỤNG (MASTER RECRUITER BEI · 6 GÓC ĐA CHIỀU & CHỐNG TRÙNG ĐỀ)
+
+Nhằm nâng tầm chất lượng khai thác hành vi thật, loại bỏ cảm giác "hỏi theo sách giáo khoa" và đảm bảo **mỗi ứng viên tham gia phỏng vấn đều nhận được một bộ câu hỏi khác biệt rõ rệt về nội dung** nhưng vẫn đo lường công bằng cùng một **Khung Năng lực Hành vi VietinBank**, hệ thống và Skill `vietinbank-behavioral-interview` được chuẩn hóa theo 4 trụ cột nâng cấp sau:
+
+### 8.1. Nghệ thuật Đặt câu hỏi Gần gũi – Đa chiều (6 Góc tiếp cận A–F)
+Thay vì đọc nguyên văn tên năng lực, Chuyên gia Tuyển dụng chuyển hóa từng chỉ báo hành vi thành câu chuyện đời thường, sát thực chiến ngân hàng VietinBank qua **6 góc khai thác hoàn toàn khác nhau về bối cảnh**:
+1. **Góc A · Thực chiến Đời thường:** Tình huống quen thuộc đầu tuần, đầu quý, giao ban phòng, xử lý hồ sơ hay khách hàng thực tế.
+2. **Góc B · Lăng kính 360° (Sếp / Cấp dưới / Đồng nghiệp / Khách hàng):** Hỏi phản chiếu qua góc nhìn của người làm việc cùng để hạn chế câu trả lời tự tô hồng.
+3. **Góc C · Áp lực & Điểm nóng (High-Stakes):** Bối cảnh căng thẳng, cao điểm cuối quý, xung đột lợi ích hoặc khách hàng VIP tạo sức ép.
+4. **Góc D · Cú vấp & Phản chứng Chân thực (Failure & Pivot):** Hỏi về kế hoạch vỡ nhịp, quyết định phải bẻ lái, lần kèm cặp khó hoặc lỗi bị lọt lưới — rất khó học thuộc/làm màu.
+5. **Góc E · Sáng tạo trong Nguồn lực Hẹp:** Bài toán thiếu người, thời gian ngắn, giải pháp "phương án thứ 3" hoặc ứng dụng công nghệ/AI sáng tạo.
+6. **Góc F · Dấu ấn Lan tỏa & Phân định Điểm 5:** Khai thác khả năng chuẩn hóa, đóng gói và chia sẻ cho phòng/đơn vị khác cùng thực hiện.
+
+### 8.2. Quy mô Ngân hàng Câu hỏi & Cơ chế Cấp Bộ đề Riêng (0% Trùng lặp Liền kề)
+- **Kịch bản 60 Phút (5 Năng lực Lãnh đạo):** `5 năng lực × 3 cấp (NV/QL/LĐCT) × 6 góc hỏi` = **90 câu hỏi mở màn BEI độc lập** × `4 câu đào sâu theo tình huống` = **360 câu hỏi đuổi**.
+- **Tab Phiếu 09 Tiêu chí Trọng số 100.00% (`11.11% × 8 + 11.12%`):** `9 tiêu chí × 6 góc hỏi` = **54 câu hỏi mở màn BEI độc lập** × `4 câu đào sâu` = **216 câu hỏi đuổi**.
+- **Tổng kho câu hỏi toàn hệ thống:** **144 câu hỏi mở màn BEI khác biệt nội dung + 576 câu hỏi đào sâu chuyên gia**.
+- **Thuật toán Cấp Bộ đề Riêng Chống trùng (`#S1..#S6` và `#C1..#C6`):**
+  - Bộ đề `#S1` / `#C1` chọn tổ hợp góc `[A, C, E]`; Bộ đề `#S2` / `#C2` chọn tổ hợp góc `[B, D, F]` → **tỷ lệ trùng nội dung giữa 2 ứng viên phỏng vấn liên tiếp = 0%**.
+  - 6 ứng viên liên tiếp cùng một vị trí (khởi tạo đơn lẻ hoặc tạo theo lô từ danh sách import) được tự động cấp tuần tự 6 mã bộ đề riêng (`#S1..#S6` và `#C1..#C6`) với **6 kịch bản mặc định hoàn toàn khác nhau**.
+
+### 8.3. Gợi ý Giải mã 3 Tín hiệu Chuyên gia (🟢 Xanh · 🟡 Vàng · 🔴 Đỏ)
+Mỗi câu hỏi trong toàn bộ **144 câu BEI** đều đi kèm khung giải mã tức thời hiển thị ngay trên **Kịch bản 60'**, **Phòng Phỏng vấn Trực tiếp** và **Phiếu 09 Tiêu chí**, giúp Hội đồng chấm điểm sắc bén và đồng nhất:
+- **🟢 Tín hiệu Xanh (Điểm 3–5):** Dấu hiệu hành vi thật, chủ động, có số liệu định lượng, có góc nhìn hệ thống hoặc lan tỏa cho đơn vị khác.
+- **🟡 Tín hiệu Vàng (Cần hỏi đuổi ngay):** Trả lời chung chung ("chúng tôi"), thiếu vai trò cá nhân, thiếu số liệu kiểm chứng hoặc chỉ làm ở mức sự vụ.
+- **🔴 Cờ đỏ / Làm màu (Điểm 1–2):** Nói lý thuyết suông, đổ lỗi ngoại cảnh, làm tắt quy trình/đánh đổi rủi ro, hoặc thiếu bảo mật dữ liệu khi ứng dụng AI/số hóa.

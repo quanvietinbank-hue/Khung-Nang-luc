@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_KEY = 'vtb_bei_studio_state_v5';
+  const STORAGE_KEY = 'vtb_bei_studio_state_v6';
 
   // Default RBAC User Directory (Admin Quanlt / 123456 can create new Panel & Candidate users)
   const DEFAULT_USERS = [
@@ -140,13 +140,47 @@
 
   function ensureSessionSheet(s) {
     if (!s) return s;
-    if (!s.questionSheet || s.questionSheet.levelCode !== s.targetPosition) {
+    const sampleOpt =
+      s.questionSheet &&
+      s.questionSheet.optionsByComp &&
+      s.questionSheet.optionsByComp['LD-01'] &&
+      s.questionSheet.optionsByComp['LD-01'][0];
+    const hasEvalGuide = !!(sampleOpt && sampleOpt.evalGuide);
+    if (!s.questionSheet || s.questionSheet.levelCode !== s.targetPosition || !hasEvalGuide) {
       const idx = Math.max(0, state.sessions.indexOf(s));
       const seed = typeof s.variantSeed === 'number' ? s.variantSeed : idx;
       s.variantSeed = seed;
-      s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed);
+      s.questionSheet = window.VTB_QBANK.generateSheet(s.targetPosition, seed, s.profileAnalysis);
     }
     return s;
+  }
+
+  function renderEvalGuideBox(evalGuide) {
+    if (!evalGuide) return '';
+    return `
+      <div class="eval-cue-wrap">
+        <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:0.35rem;">
+          <span class="text-xs font-bold text-blue" style="text-transform:uppercase; letter-spacing:0.03em;">
+            🧭 Gợi ý Giải mã Câu trả lời (Chuẩn Chuyên gia Tuyển dụng)
+          </span>
+          <span class="text-xs text-muted">Soi nhanh tín hiệu hành vi thật vs. lý thuyết/làm màu</span>
+        </div>
+        <div class="eval-cue-grid">
+          <div class="eval-cue-cell cue-green">
+            <div class="eval-cue-title">🟢 Tín hiệu Xanh (Điểm 3–5)</div>
+            <div>${escapeHtml(evalGuide.green)}</div>
+          </div>
+          <div class="eval-cue-cell cue-yellow">
+            <div class="eval-cue-title">🟡 Tín hiệu Vàng (Cần hỏi đuổi)</div>
+            <div>${escapeHtml(evalGuide.yellow)}</div>
+          </div>
+          <div class="eval-cue-cell cue-red">
+            <div class="eval-cue-title">🔴 Cờ đỏ / Làm màu (Điểm 1–2)</div>
+            <div>${escapeHtml(evalGuide.red)}</div>
+          </div>
+        </div>
+      </div>
+    `;
   }
 
   function getSelectedQuestion(s, compCode) {
@@ -595,11 +629,12 @@
                       .map((s) => {
                         const pos = window.VTB_DATA.positions[s.targetPosition];
                         const sheetCode = ensureSessionSheet(s).questionSheet.variantCode;
+                        const c9Code = ensureCriteria9Sheet(s).variantCode;
                         return `
                           <tr>
                             <td>
                               <div class="font-bold">${escapeHtml(s.candidateName)}</div>
-                              <div class="text-xs text-muted">${escapeHtml(s.id)} · ${escapeHtml(s.currentRole)} · <strong>Đề ${sheetCode}</strong></div>
+                              <div class="text-xs text-muted">${escapeHtml(s.id)} · ${escapeHtml(s.currentRole)} · <strong class="text-blue">Đề ${sheetCode}</strong> · <span>9TC ${c9Code}</span></div>
                             </td>
                             <td>
                               <span class="badge ${s.targetPosition === 'LDCT' ? 'badge-solid-blue' : s.targetPosition === 'QL' ? 'badge-blue' : 'badge-neutral'}">
@@ -1018,13 +1053,13 @@
           </div>
           <h1>Bảng Câu hỏi Phỏng vấn Hành vi — 5 Năng lực Lãnh đạo (60 Phút)</h1>
           <p class="page-subtitle">
-            Được tối ưu hóa bởi Skill <strong>vietinbank-behavioral-interview</strong> cho cấp vị trí <strong>${pos.shortTitle}</strong>.
-            Mỗi năng lực phân bổ đúng <strong>10 phút</strong> gồm 01 câu Mở màn BEI và 04 câu hỏi đuổi chuyên gia.
+            Được thiết kế bởi Chuyên gia Phỏng vấn Hành vi (<strong>vietinbank-behavioral-interview</strong>) từ ngân hàng <strong>90 câu hỏi 6 góc đa chiều gần gũi</strong> cho cấp <strong>${pos.shortTitle}</strong>.
+            Mỗi ứng viên nhận <strong>Bộ đề riêng (#S1..#S6 — 0% trùng câu hỏi giữa ứng viên liền kề)</strong>, kèm <strong>Gợi ý Giải mã 🟢/🟡/🔴</strong> và <strong>Bảng neo BARS 5 cấp độ</strong>.
           </p>
         </div>
         <div class="flex gap-2 no-print" style="flex-wrap:wrap;">
-          <span class="badge badge-solid-blue" style="padding:0.5rem 0.85rem;">Bộ đề ${ensureSessionSheet(s).questionSheet.variantCode} · Chống lộ đề</span>
-          <button class="btn btn-secondary" id="btn-rotate-sheet">🎲 Đổi phiên bản đề khác</button>
+          <span class="badge badge-solid-blue" style="padding:0.5rem 0.85rem;">Bộ đề riêng ${ensureSessionSheet(s).questionSheet.variantCode} · Chống trùng nội dung</span>
+          <button class="btn btn-secondary" id="btn-rotate-sheet">🎲 Đổi bộ đề khác (#S1–#S6)</button>
           <button class="btn btn-ghost" onclick="window.print()">🖨 In / Xuất PDF</button>
           <button class="btn btn-secondary" data-nav="scoring">Bảng chấm BARS 1–5</button>
           <button class="btn btn-accent" data-nav="studio">▶ Vào Phòng Phỏng vấn Trực tiếp</button>
@@ -1166,6 +1201,8 @@
                     })
                     .join('')}
                 </div>
+
+                ${renderEvalGuideBox(selected.evalGuide)}
 
                 <!-- 5-LEVEL BARS REFERENCE GRID FOR RAPID PANEL SCORING -->
                 <div class="bars-ref-wrap">
@@ -1434,6 +1471,8 @@
               <div class="text-xs font-bold mb-1" style="color:var(--vtb-blue-dark);">Câu ${selected.optionNo}/3 · ${selected.angle}</div>
               "${selected.lead}"
             </div>
+
+            ${renderEvalGuideBox(selected.evalGuide)}
 
             <div class="flex justify-between items-center mb-2">
               <span class="text-xs font-bold text-secondary">CÂU HỎI ĐÀO SÂU TƯƠNG ỨNG TÌNH HUỐNG CÂU ${selected.optionNo}:</span>
@@ -2578,6 +2617,7 @@
       status: 'SCHEDULED',
       variantSeed: seed,
       questionSheet: window.VTB_QBANK.generateSheet(ladder.levelCode, seed),
+      criteria9Sheet: window.VTB_CRITERIA9.getDefaultSheet(seed),
       redFlags: [],
       starlNotes: {},
       assessors: [],
@@ -2595,9 +2635,15 @@
      ========================================================================== */
   function ensureCriteria9Sheet(s) {
     if (!s) return window.VTB_CRITERIA9.getDefaultSheet(0);
-    if (!s.criteria9Sheet) {
-      const seed = typeof s.variantSeed === 'number' ? s.variantSeed : 0;
-      s.criteria9Sheet = window.VTB_CRITERIA9.getDefaultSheet(seed);
+    const idx = Math.max(0, state.sessions.indexOf(s));
+    const seed = typeof s.variantSeed === 'number' ? s.variantSeed : idx;
+    if (!s.criteria9Sheet || !s.criteria9Sheet.deckOptionsById || !s.criteria9Sheet.variantCode) {
+      const prevScores = (s.criteria9Sheet && s.criteria9Sheet.scores) || {};
+      const prevNotes = (s.criteria9Sheet && s.criteria9Sheet.notes) || {};
+      const fresh = window.VTB_CRITERIA9.getDefaultSheet(seed);
+      fresh.scores = prevScores;
+      fresh.notes = prevNotes;
+      s.criteria9Sheet = fresh;
     }
     return s.criteria9Sheet;
   }
@@ -2639,16 +2685,20 @@
         <div>
           <div class="flex items-center gap-2 mb-2" style="flex-wrap:wrap;">
             <span class="badge badge-solid-blue">PHIẾU ĐÁNH GIÁ 09 TIÊU CHÍ · TRỌNG SỐ 100.00%</span>
-            <span class="badge badge-blue">Skill BEI Đa chiều &amp; Sáng tạo (4 Góc hỏi / Tiêu chí)</span>
+            <span class="badge badge-blue">Bộ đề riêng ${sheet.variantCode} (#C1–#C6 · Chống trùng nội dung)</span>
+            <span class="badge badge-neutral">54 Câu hỏi 6 góc đa chiều · 216 Câu đào sâu</span>
           </div>
           <h1>Phỏng vấn Hành vi &amp; Chấm điểm Theo 09 Tiêu chí Trọng số</h1>
           <p class="page-subtitle">
-            Mỗi tiêu chí gắn đúng trọng số (<strong>11.11% × 8 + 11.12% = 100%</strong>), cung cấp <strong>04 góc câu hỏi BEI đa dạng, sáng tạo từ nhiều phía</strong> (Thực chiến · Lăng kính 360° · Phản chứng · Sáng tạo/Lan tỏa) và <strong>gợi ý chấm điểm chuẩn thang 5 điểm</strong>.
+            Mỗi tiêu chí gắn đúng trọng số (<strong>11.11% × 8 + 11.12% = 100%</strong>). Hệ thống cấp <strong>Bộ đề riêng (${sheet.variantCode})</strong> gồm <strong>03 góc hỏi không trùng lặp với ứng viên liền kề</strong> (trích từ <strong>06 góc hỏi gần gũi, đa chiều</strong>), kèm <strong>Gợi ý Giải mã 🟢/🟡/🔴</strong> và <strong>thang 5 điểm chính thức</strong>.
           </p>
         </div>
         <div class="flex gap-2 no-print" style="flex-wrap:wrap;">
           <button class="btn btn-ghost btn-sm" id="btn-c9-guide-modal">ⓘ Hướng dẫn chấm điểm</button>
-          <button class="btn btn-secondary btn-sm" id="btn-c9-rotate">🎲 Đổi bộ câu hỏi đa chiều</button>
+          <button class="btn btn-ghost btn-sm" id="btn-c9-toggle-all">
+            ${sheet.showAllAngles ? `🔒 Chỉ hiện 3 góc của Đề ${sheet.variantCode}` : '👁 Mở rộng đủ 6 góc hỏi'}
+          </button>
+          <button class="btn btn-secondary btn-sm" id="btn-c9-rotate">🎲 Đổi bộ đề khác (#C1–#C6)</button>
           <button class="btn btn-primary btn-sm" onclick="window.print()">🖨 In / Xuất PDF</button>
         </div>
       </div>
@@ -2706,8 +2756,11 @@
       <!-- 9 Official Weighted Criterion Cards -->
       ${window.VTB_CRITERIA9.CRITERIA.map((cr) => {
         const currentScore = Number(sheet.scores[cr.id] || 0);
-        const selQId = sheet.selectedQuestionById[cr.id] || cr.questions[0].id;
-        const activeQ = cr.questions.find((q) => q.id === selQId) || cr.questions[0];
+        const deckQs = sheet.showAllAngles
+          ? cr.questions
+          : window.VTB_CRITERIA9.getDeckQuestions(cr.id, sheet.variantSeed);
+        const selQId = sheet.selectedQuestionById[cr.id] || deckQs[0].id;
+        const activeQ = cr.questions.find((q) => q.id === selQId) || deckQs[0];
         const noteText = sheet.notes[cr.id] || '';
         const weightedPart = currentScore ? (currentScore * (cr.weight / 100)).toFixed(3) : '0.000';
 
@@ -2736,12 +2789,19 @@
             </div>
 
             <div class="card-body">
-              <!-- 4 Creative Multi-Perspective Question Selector -->
-              <div class="text-xs font-bold text-blue mb-2" style="text-transform:uppercase; letter-spacing:0.03em;">
-                Chọn góc câu hỏi Hành vi BEI đa chiều &amp; sáng tạo (04 phía khác nhau):
+              <!-- Multi-Perspective Question Selector (Assigned 3-Angle Zero-Overlap Deck or All 6 Angles) -->
+              <div class="flex items-center justify-between mb-2" style="flex-wrap:wrap; gap:0.4rem;">
+                <div class="text-xs font-bold text-blue" style="text-transform:uppercase; letter-spacing:0.03em;">
+                  ${
+                    sheet.showAllAngles
+                      ? 'Chọn 01 trong 06 góc câu hỏi Hành vi BEI đa chiều (Toàn bộ 6 góc):'
+                      : `Bộ đề riêng ${sheet.variantCode} — 03 góc hỏi không trùng lặp (Ban Giám khảo chọn 01 góc phù hợp):`
+                  }
+                </div>
+                <span class="text-xs text-muted">${activeQ.id}</span>
               </div>
               <div class="c9-perspective-tabs no-print">
-                ${cr.questions
+                ${deckQs
                   .map(
                     (q) => `
                   <button class="btn btn-sm ${q.id === activeQ.id ? 'btn-primary' : 'btn-ghost'}" data-c9-pick-q="${cr.id}" data-c9-qid="${q.id}">
@@ -2753,7 +2813,7 @@
               </div>
 
               <div class="lead-question-box" style="margin-bottom:0.85rem;">
-                <div class="text-xs font-bold mb-1" style="color:var(--vtb-blue-dark);">${activeQ.perspective} — Câu hỏi Mở màn BEI</div>
+                <div class="text-xs font-bold mb-1" style="color:var(--vtb-blue-dark);">${activeQ.perspective} — Câu hỏi Mở màn BEI gần gũi</div>
                 "${activeQ.lead}"
               </div>
 
@@ -2775,6 +2835,8 @@
                   })
                   .join('')}
               </div>
+
+              ${renderEvalGuideBox(activeQ.evalGuide)}
 
               <!-- Interactive 5-Point Scoring Suggestions (Click any level 1..5 to score!) -->
               <div class="flex items-center justify-between" style="flex-wrap:wrap; gap:0.4rem;">
@@ -3266,17 +3328,30 @@
       };
     }
 
+    const c9ToggleAllBtn = document.getElementById('btn-c9-toggle-all');
+    if (c9ToggleAllBtn) {
+      c9ToggleAllBtn.onclick = () => {
+        const s = getActiveSession();
+        const cur = ensureCriteria9Sheet(s);
+        cur.showAllAngles = !cur.showAllAngles;
+        saveState();
+        render();
+      };
+    }
+
     const c9RotateBtn = document.getElementById('btn-c9-rotate');
     if (c9RotateBtn) {
       c9RotateBtn.onclick = () => {
         const s = getActiveSession();
         const cur = ensureCriteria9Sheet(s);
-        const nextSeed = (Number(cur.variantSeed || 0) + 1) % 4;
+        const nextSeed = (Number(cur.variantSeed || 0) + 1) % 6;
         const fresh = window.VTB_CRITERIA9.getDefaultSheet(nextSeed);
         cur.variantSeed = nextSeed;
+        cur.variantCode = fresh.variantCode;
+        cur.deckOptionsById = fresh.deckOptionsById;
         cur.selectedQuestionById = fresh.selectedQuestionById;
         saveState();
-        showToast('Đã xoay sang bộ câu hỏi đa chiều & sáng tạo mới cho cả 09 tiêu chí!', 'success');
+        showToast(`Đã xoay sang Bộ đề riêng ${fresh.variantCode} (khác biệt nội dung & góc hỏi cho cả 09 tiêu chí)!`, 'success');
         render();
       };
     }
@@ -3613,6 +3688,7 @@
         uploadedFiles: JSON.parse(JSON.stringify(d.uploadedFiles || [])),
         profileAnalysis: JSON.parse(JSON.stringify(analysis)),
         questionSheet: window.VTB_QBANK.generateSheet(d.targetPosition, seed, analysis),
+        criteria9Sheet: window.VTB_CRITERIA9.getDefaultSheet(seed),
         redFlags: [],
         starlNotes: {},
         assessors: [],

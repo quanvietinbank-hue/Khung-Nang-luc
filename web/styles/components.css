@@ -1083,6 +1083,58 @@
   background: var(--success-soft);
 }
 
+/* ---------- 10F. MASTER RECRUITER 3-SIGNAL EVALUATION CUES (GREEN/YELLOW/RED) ---------- */
+.eval-cue-wrap {
+  margin-top: 0.75rem;
+  margin-bottom: 0.9rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: #fafcff;
+  padding: 0.75rem 0.85rem;
+}
+
+.eval-cue-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+}
+
+.eval-cue-cell {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.65rem;
+  font-size: 0.77rem;
+  line-height: 1.42;
+}
+
+.eval-cue-cell.cue-green {
+  border-left-color: var(--success);
+  background: #f4fcf7;
+}
+
+.eval-cue-cell.cue-yellow {
+  border-left-color: var(--warning);
+  background: #fffdf4;
+}
+
+.eval-cue-cell.cue-red {
+  border-left-color: var(--vtb-red);
+  background: #fff7f9;
+}
+
+.eval-cue-title {
+  font-weight: 800;
+  font-size: 0.74rem;
+  margin-bottom: 0.2rem;
+}
+
+.cue-green .eval-cue-title { color: #047857; }
+.cue-yellow .eval-cue-title { color: #b45309; }
+.cue-red .eval-cue-title { color: var(--vtb-red); }
+
 /* ---------- 11. RESPONSIVE ---------- */
 @media (max-width: 1180px) {
   .studio-layout { grid-template-columns: 240px 1fr; }
@@ -1093,7 +1145,7 @@
 @media (max-width: 960px) {
   .login-shell { grid-template-columns: 1fr; }
   .login-hero { padding: 2rem; }
-  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid, .q-option-grid, .bars-ref-grid, .hypo-grid, .c9-scale-click-grid {
+  .kpi-grid, .position-grid, .config-grid, .report-grid, .probe-list, .ai-score-summary-grid, .q-option-grid, .bars-ref-grid, .hypo-grid, .c9-scale-click-grid, .eval-cue-grid {
     grid-template-columns: 1fr;
   }
   .timebox-bar { grid-template-columns: repeat(2, 1fr); }

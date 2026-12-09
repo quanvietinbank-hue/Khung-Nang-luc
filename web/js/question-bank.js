@@ -1,764 +1,908 @@
 /* ==========================================================================
-   VIETINBANK BEI STUDIO — MULTI-VERSION ANTI-LEAK QUESTION BANK (60 BEI × 240 PROBES)
-   - 5 Leadership Competencies × 3 Levels (NV / QL / LDCT) × 4 Scenario Variants = 60 Lead BEI
-   - Every Lead BEI uses narrative example openers:
-     "Bạn hãy chia sẻ...", "Bạn hãy trình bày...", "Bạn hãy kể lại..."
-   - Each question carries 4 tailored follow-up probing questions matched to its exact situation.
-   - Anti-Repeat Generator produces distinct 3-option sheets per competency for same-position candidates.
+   VIETINBANK BEI STUDIO — MASTER RECRUITER MULTI-DIMENSIONAL QUESTION BANK
+   - 5 Leadership Competencies × 3 Levels (NV / QL / LDCT) × 6 DISTINCT CONTENT ANGLES
+     = 90 unique, conversational, relatable BEI Lead Questions
+     × 4 situation-matched expert probes = 360 Follow-up Probes
+     + 90 question-specific Green / Yellow / Red Expert Decoding Guides!
+   - Zero-Overlap Candidate Deck Allocator (#S1..#S6):
+     Adjacent candidates (#S1 vs #S2) receive 0% overlapping questions while measuring
+     the EXACT same VietinBank Competency Framework fairly!
    ========================================================================== */
 
 window.VTB_QBANK = (function () {
+  const DECK_PATTERNS = [
+    [0, 2, 4], // #S1: A, C, E (0% overlap with #S2!)
+    [1, 3, 5], // #S2: B, D, F (0% overlap with #S1!)
+    [2, 5, 0], // #S3: C, F, A
+    [3, 0, 1], // #S4: D, A, B
+    [4, 1, 2], // #S5: E, B, C
+    [5, 4, 3]  // #S6: F, E, D
+  ];
+
+  const DECK_CODES = ['#S1', '#S2', '#S3', '#S4', '#S5', '#S6'];
+
+  function q(id, angle, lead, p1, p2, p3, p4, green, yellow, red) {
+    return {
+      id,
+      angle,
+      lead,
+      probes: [
+        { tag: 'Phễu S–T', text: p1 },
+        { tag: 'Tôi hóa A', text: p2 },
+        { tag: 'Kiểm chứng R', text: p3 },
+        { tag: 'Bài học / Lan tỏa L', text: p4 }
+      ],
+      evalGuide: { green, yellow, red }
+    };
+  }
+
   const BANK = {
     'LD-01': {
       NV: [
-        {
-          id: 'LD01-NV-V1',
-          angle: 'V1 · Lập kế hoạch vượt mục tiêu',
-          lead: 'Bạn hãy kể lại một mục tiêu hoặc chỉ tiêu lớn của phòng trong năm qua mà bạn đã chủ động lập kế hoạch dài hơi hơn thường lệ để hoàn thành vượt mức hoặc đóng góp vào mục tiêu chung của đơn vị.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Tại thời điểm nhận chỉ tiêu đó, bạn phân tích thấy yếu tố bối cảnh và rào cản lớn nhất là gì?' },
-            { tag: 'Tôi hóa A', text: 'Chính xác bạn đã tự chia nhỏ lộ trình theo tuần/tháng và phân bổ quỹ thời gian cá nhân như thế nào?' },
-            { tag: 'Kiểm chứng R', text: 'Kết quả định lượng cuối kỳ đạt bao nhiêu % kế hoạch và vượt mức trung bình của nhóm ra sao?' },
-            { tag: 'Bài học L', text: 'Từ kế hoạch đó, bạn đã đúc rút nguyên tắc lập kế hoạch nào để áp dụng cho các kỳ tiếp theo?' }
-          ]
-        },
-        {
-          id: 'LD01-NV-V2',
-          angle: 'V2 · Xoay chuyển khi kế hoạch lệch tiến độ',
-          lead: 'Bạn hãy chia sẻ một tình huống thực tế khi kế hoạch công việc quan trọng của bạn đột ngột bị ảnh hưởng bởi biến động thị trường hoặc thay đổi chính sách, buộc bạn phải điều chỉnh hướng đi kịp thời.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Dấu hiệu sớm nào giúp bạn nhận ra kế hoạch ban đầu sẽ không còn khả thi nếu giữ nguyên?' },
-            { tag: 'Tôi hóa A', text: 'Khi phát hiện lệch tiến độ, trực tiếp bạn đã đề xuất phương án điều chỉnh nào với cấp trên và triển khai ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Sau điều chỉnh, bạn đã cứu vãn hoặc bù đắp được chính xác bao nhiêu % mục tiêu đề ra?' },
-            { tag: 'Phản chứng L', text: 'Nếu được quay lại thời điểm trước biến động, bạn sẽ chuẩn bị kịch bản dự phòng nào sớm hơn?' }
-          ]
-        },
-        {
-          id: 'LD01-NV-V3',
-          angle: 'V3 · Kết nối công việc với định hướng đơn vị',
-          lead: 'Bạn hãy trình bày một ví dụ cụ thể về lần bạn nhận ra một cơ hội kinh doanh hoặc tối ưu vận hành phù hợp với định hướng trọng tâm của Chi nhánh/Đơn vị và chủ động biến nó thành hành động thực tế.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Bạn dựa trên thông tin hay định hướng nào của đơn vị để nhận diện cơ hội đó là trọng tâm cần ưu tiên?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã tự thu thập dữ liệu, xây dựng đề xuất và phối hợp với các bộ phận liên quan theo các bước nào?' },
-            { tag: 'Kiểm chứng R', text: 'Hành động chủ động đó mang lại giá trị đo lường cụ thể nào cho phòng/đơn vị (doanh số, CASA, giờ công)?' },
-            { tag: 'Bài học L', text: 'Trải nghiệm đó giúp bạn thay đổi góc nhìn như thế nào khi chuẩn bị bước lên vai trò Phó phòng?' }
-          ]
-        },
-        {
-          id: 'LD01-NV-V4',
-          angle: 'V4 · Ưu tiên nguồn lực khi quá tải đa nhiệm vụ',
-          lead: 'Bạn hãy kể lại một giai đoạn cao điểm bạn phải đồng thời đảm nhận nhiều nhiệm vụ quan trọng có hạn chót sát nhau; bạn đã xác định thứ tự ưu tiên theo mục tiêu lớn và tổ chức thực hiện như thế nào?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Trong loạt đầu việc đó, bạn dùng tiêu chí nào để quyết định việc nào làm trước, việc nào dời lại hoặc xin hỗ trợ?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã trao đổi với quản lý trực tiếp và đồng nghiệp thế nào để không ảnh hưởng tiến độ chung của phòng?' },
-            { tag: 'Kiểm chứng R', text: 'Cuối giai đoạn cao điểm, có nhiệm vụ nào bị trễ hạn không và mức độ hoàn thành tổng thể đạt bao nhiêu %?' },
-            { tag: 'Phản chứng L', text: 'Có quyết định ưu tiên nào khi đó khiến bạn phải rút kinh nghiệm sâu sắc sau này không?' }
-          ]
-        }
+        q('LD01-NV-A', 'Góc A · Dấu ấn lập kế hoạch',
+          'Bạn hãy kể lại một đợt chỉ tiêu khó trong năm qua mà thay vì làm tới đâu hay tới đó, bạn đã tự ngồi vẽ ra lộ trình dài hơi hơn hẳn thói quen cũ để về đích sớm.',
+          'Lúc bắt đầu vẽ lộ trình đó, bạn nhìn thấy rào cản lớn nhất nào có thể khiến mình hụt chỉ tiêu?',
+          'Chính xác bạn đã chia nhỏ mục tiêu theo từng tuần và sắp xếp nguồn lực cá nhân ra sao?',
+          'Cuối đợt bạn vượt kế hoạch chính xác bao nhiêu % so với mức trung bình của nhóm?',
+          'Cách lập kế hoạch này có được bạn chia sẻ lại cho đồng nghiệp trong phòng cùng áp dụng không?',
+          'Nêu rõ lộ trình có mốc thời gian, tự phân nhóm ưu tiên, có con số vượt kế hoạch cụ thể.',
+          'Có lập danh sách việc nhưng còn chung chung, chưa rõ tiêu chí ưu tiên hay con số trước–sau.',
+          'Chỉ chờ sếp giao việc từng ngày, làm theo cảm hứng hoặc nói lý thuyết "cần lập kế hoạch".'),
+        q('LD01-NV-B', 'Góc B · Lăng kính Sếp & Đồng nghiệp (360°)',
+          'Nếu hôm nay tôi gọi điện hỏi người quản lý trực tiếp của bạn về một lần bạn chủ động đề xuất cách làm giúp cả phòng bám sát mục tiêu quý, bạn nghĩ sếp sẽ kể lại câu chuyện nào?',
+          'Vì sao lúc đó sếp đánh giá đề xuất của bạn sát với định hướng chung của đơn vị?',
+          'Riêng bạn đã chuẩn bị dữ liệu và thuyết phục sếp lẫn đồng nghiệp như thế nào?',
+          'Đề xuất đó sau khi áp dụng mang lại kết quả định lượng cụ thể gì cho phòng?',
+          'Từ góc nhìn sếp, bạn thấy mình cần rèn thêm điều gì để sẵn sàng lên vị trí Phó phòng?',
+          'Phản ánh trung thực góc nhìn cấp trên, nêu rõ giá trị đóng góp cụ thể vào mục tiêu chung của phòng.',
+          'Nói chung chung "sếp khen tôi chăm chỉ", thiếu sự kiện và đề xuất cụ thể.',
+          'Chỉ kể công việc sự vụ cá nhân, không gắn được với bức tranh mục tiêu của phòng/đơn vị.'),
+        q('LD01-NV-C', 'Góc C · Khoảnh khắc "Căng như dây đàn"',
+          'Bạn hãy chia sẻ một tuần cao điểm cuối quý khi hàng loạt hồ sơ, chỉ tiêu và yêu cầu gấp dồn về cùng lúc; bạn đã quyết định làm việc nào trước, việc nào dời lại để không vỡ kế hoạch?',
+          'Trong 5–6 đầu việc dồn dập lúc đó, việc nào có tác động lớn nhất tới mục tiêu chung?',
+          'Bạn đã trao đổi thẳng thắn với khách hàng và cấp trên thế nào về những việc buộc phải lùi lịch?',
+          'Kết thúc tuần cao điểm đó, tỷ lệ hoàn thành đúng hạn và chất lượng hồ sơ của bạn đạt mức nào?',
+          'Kinh nghiệm sắp xếp ưu tiên dưới áp lực đó giúp bạn rút ra nguyên tắc làm việc nào cho sau này?',
+          'Có tiêu chí chọn lọc việc trọng yếu sắc bén, biết thương lượng mốc thời gian, không bỏ sót mục tiêu chính.',
+          'Cố làm hết bằng cách tăng ca triền miên nhưng không biết phân loại việc quan trọng vs việc gấp.',
+          'Rối loạn ưu tiên, để trễ hạn việc quan trọng hoặc đổ lỗi cho khối lượng công việc quá nhiều.'),
+        q('LD01-NV-D', 'Góc D · Cú vấp & Điều chỉnh hướng đi',
+          'Bạn hãy trình bày một lần kế hoạch bạn chuẩn bị rất kỹ bỗng dưng bị lệch nhịp vì thị trường đổi chiều hoặc chính sách thay đổi đột ngột; bạn đã xử lý cú lệch đó ra sao?',
+          'Tín hiệu sớm nào cho bạn biết kế hoạch cũ không còn chạy được nữa?',
+          'Trong 48 giờ đầu khi kế hoạch bị lệch, bạn đã xoay trục sang phương án B nào và báo cáo ai?',
+          'Sau khi điều chỉnh, bạn đã cứu vãn hoặc bù đắp được chính xác bao nhiêu % mục tiêu ban đầu?',
+          'Bài học lớn nhất từ cú lệch nhịp đó đã thay đổi cách bạn dự phòng rủi ro kế hoạch thế nào?',
+          'Bình tĩnh nhận diện sớm độ lệch, chủ động xoay trục có giải pháp thay thế và báo cáo minh bạch.',
+          'Nhận ra chậm, phải đợi sếp nhắc mới điều chỉnh lại kế hoạch.',
+          'Đứng hình chờ chỉ đạo hoặc cố làm tiếp theo kế hoạch cũ dù biết chắc không đạt.'),
+        q('LD01-NV-E', 'Góc E · Bài toán nguồn lực hạn chế',
+          'Bạn hãy chia sẻ một nhiệm vụ khó mà bạn được giao với thời gian rất ngắn hoặc thiếu công cụ hỗ trợ; bạn đã tổ chức lại cách làm như thế nào để vẫn đạt mục tiêu?',
+          'Thiếu hụt lớn nhất lúc đó là gì và vì sao không thể xin thêm nguồn lực ngay?',
+          'Bạn đã tối ưu từng bước công việc hoặc huy động sự phối hợp từ các bộ phận khác ra sao?',
+          'Kết quả cuối cùng có đạt yêu cầu về cả tiến độ lẫn chất lượng không? Hãy nêu con số cụ thể.',
+          'Cách làm gọn nhẹ đó có tiếp tục được duy trì sau khi nhiệm vụ kết thúc không?',
+          'Tư duy linh hoạt, biết cắt bỏ bước thừa, tận dụng đòn bẩy nguồn lực sẵn có để đạt đích.',
+          'Kể nhiều về khó khăn thiếu thốn nhưng hành động xoay xở của bản thân chưa rõ.',
+          'Than phiền thiếu người/thiếu công cụ và lấy đó làm lý do không hoàn thành mục tiêu.'),
+        q('LD01-NV-F', 'Góc F · Dấu ấn Lan tỏa cho nhóm',
+          'Bạn hãy kể lại một lần bạn chủ động xây dựng một bảng theo dõi tiến độ hoặc lịch trình làm việc cho bản thân, rồi thấy hiệu quả quá tốt nên đã chia sẻ để cả nhóm cùng dùng theo.',
+          'Vấn đề lặp đi lặp lại nào trong công việc hàng ngày khiến bạn nghĩ ra công cụ theo dõi đó?',
+          'Bạn đã tự thiết kế những chỉ số gì trong bảng theo dõi và hướng dẫn đồng nghiệp dùng ra sao?',
+          'Cả nhóm sau khi dùng chung đã tiết kiệm được bao nhiêu thời gian hoặc tăng năng suất bao nhiêu %?',
+          'Có phòng hay bộ phận nào khác biết tới và xin mẫu của bạn về dùng không?',
+          'Chủ động hệ thống hóa công việc, mang lại hiệu quả thực tế cho cả nhóm và có tính chia sẻ lan tỏa.',
+          'Chỉ dùng cho cá nhân, chưa chứng minh được tác động rõ lên tập thể.',
+          'Chưa từng chủ động tạo thói quen theo dõi tiến độ có hệ thống.')
       ],
       QL: [
-        {
-          id: 'LD01-QL-V1',
-          angle: 'V1 · Chuyển hóa chiến lược thành kế hoạch phòng',
-          lead: 'Bạn hãy trình bày một lần bạn tiếp nhận định hướng và chỉ tiêu thách thức từ Ban Giám đốc, sau đó chuyển hóa thành kế hoạch hành động, phân bổ nguồn lực và giao việc rõ ràng cho từng thành viên trong phòng.',
-          probes: [
-            { tag: 'Phễu – Phân tích', text: 'Trước khi chia kế hoạch, bạn đã phân tích điểm mạnh, điểm nghẽn và năng lực từng cán bộ dựa trên dữ liệu nào?' },
-            { tag: 'Tôi hóa – Truyền thông', text: 'Chính xác bạn đã truyền thông bối cảnh ra sao để nhân viên hiểu "tại sao phải làm" thay vì chỉ nhận chỉ tiêu?' },
-            { tag: 'Kiểm chứng – Giám sát', text: 'Cơ chế theo dõi tiến độ hàng tuần của bạn là gì? Hãy nêu 1 nút thắt cụ thể bạn trực tiếp tháo gỡ cùng nhân viên.' },
-            { tag: 'Kết quả & Điều chỉnh R–L', text: 'Kết quả cuối kỳ phòng đạt bao nhiêu % kế hoạch và bạn đã chuẩn hóa lại quy trình giao việc ra sao?' }
-          ]
-        },
-        {
-          id: 'LD01-QL-V2',
-          angle: 'V2 · Điều chỉnh kế hoạch phòng trước biến động lớn',
-          lead: 'Bạn hãy chia sẻ một tình huống thực tế khi kế hoạch kinh doanh hoặc vận hành giữa năm của phòng gặp rào cản lớn ngoài dự kiến, buộc bạn phải tái cấu trúc mục tiêu và điều phối lại nguồn lực để vẫn về đích.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Thời điểm nào bạn phát hiện kế hoạch cũ không thể giúp phòng về đích và mức độ thiếu hụt lúc đó là bao nhiêu?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã trực tiếp điều chuyển nguồn lực, thay đổi phân khúc khách hàng hay cách làm việc cụ thể ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Bạn đã báo cáo, thuyết phục Ban Giám đốc thế nào và kết quả cuối năm phòng đạt những con số cụ thể nào?' },
-            { tag: 'Failure Flip L', text: 'Trong quá trình xoay chuyển đó, có quyết định nào chưa hiệu quả khiến bạn phải sửa ngay không?' }
-          ]
-        },
-        {
-          id: 'LD01-QL-V3',
-          angle: 'V3 · Định hướng & tạo đồng thuận đội ngũ trước mục tiêu khó',
-          lead: 'Bạn hãy kể lại một giai đoạn phòng bạn được giao một nhiệm vụ chiến lược mới khiến nhiều cán bộ lo ngại không khả thi; bạn đã phân tích bối cảnh và dẫn dắt đội ngũ tin tưởng triển khai như thế nào?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Nỗi lo hoặc phản đối lớn nhất từ đội ngũ lúc đó là gì và nguyên nhân gốc rễ nằm ở đâu?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã dùng lập luận, dữ liệu và lộ trình từng bước cụ thể nào để giải tỏa tâm lý và tạo sự đồng lòng?' },
-            { tag: 'Kiểm chứng R', text: 'Mất bao lâu để toàn phòng bắt nhịp và kết quả thực hiện nhiệm vụ chiến lược đó đạt mức nào?' },
-            { tag: 'Bài học L', text: 'Bạn rút ra bài học gì về nghệ thuật truyền thông định hướng của người quản lý cấp phòng?' }
-          ]
-        },
-        {
-          id: 'LD01-QL-V4',
-          angle: 'V4 · Phân tích xu hướng & đề xuất chương trình hành động mới',
-          lead: 'Bạn hãy chia sẻ một ví dụ gần đây khi bạn chủ động phân tích sự thay đổi của thị trường hoặc hành vi khách hàng để đề xuất một chương trình hành động mới cho phòng lên cấp trên phê duyệt.',
-          probes: [
-            { tag: 'Phễu – Dữ liệu', text: 'Những chỉ báo thị trường hoặc số liệu nội bộ nào cho thấy phòng cần hành động ngay trước đối thủ?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã dự trù nguồn lực, chi phí và các mốc kiểm soát chính trong đề xuất đó như thế nào?' },
-            { tag: 'Kiểm chứng R', text: 'Sau khi triển khai, chương trình đó đóng góp chính xác bao nhiêu vào hiệu quả chung của phòng/đơn vị?' },
-            { tag: 'Phản chứng L', text: 'Nếu nhân rộng chương trình này lên quy mô nhiều phòng hơn ở vị trí cao hơn, bạn sẽ điều chỉnh điểm nào?' }
-          ]
-        }
+        q('LD01-QL-A', 'Góc A · Sáng thứ Hai đầu quý với chỉ tiêu mới',
+          'Bạn hãy kể lại một đầu quý hoặc đầu năm khi Ban Giám đốc giao chỉ tiêu tăng trưởng rất cao cho phòng; từ lúc nhận số trên giấy đến khi cả phòng chạy đều, chính xác bạn đã làm những bước gì?',
+          'Trước khi chia số cho từng người, bạn đã phân tích dữ liệu thị trường và năng lực nội tại phòng thế nào?',
+          'Bạn đã truyền thông trong cuộc họp phòng ra sao để anh em thấy mục tiêu khả thi chứ không chỉ là ép số?',
+          'Cơ chế theo dõi tiến độ hàng tuần của bạn là gì và cuối kỳ phòng đạt chính xác bao nhiêu %?',
+          'Cách chuyển hóa mục tiêu đó đã giúp phòng ổn định nhịp tăng trưởng ở các quý sau thế nào?',
+          'Phân tích dữ liệu trước khi phân bổ, truyền thông truyền lửa rõ "tại sao", có nhịp giám sát & về đích ấn tượng.',
+          'Chia đều chỉ tiêu cơ học theo đầu người, thiếu phân tích thế mạnh từng nhân sự hoặc thiếu theo dõi giữa kỳ.',
+          'Chỉ chuyển tiếp email chỉ tiêu từ trên xuống, không có kế hoạch hành động hay tháo gỡ cho đội ngũ.'),
+        q('LD01-QL-B', 'Góc B · Lăng kính Nhân viên tuyến đầu (360°)',
+          'Nếu tôi hỏi ngẫu nhiên một chuyên viên trong phòng bạn: "Sếp bạn có giúp bạn hiểu công việc hàng ngày của mình đóng góp thế nào vào chiến lược Chi nhánh không?", họ sẽ kể lại một buổi làm việc cụ thể nào?',
+          'Bối cảnh buổi làm việc hay cuộc họp đó là gì? Lúc đó đội ngũ đang mơ hồ về định hướng nào?',
+          'Chính xác bạn đã giải thích và nối mục tiêu lớn của Ngân hàng vào từng đầu việc cụ thể của nhân viên ra sao?',
+          'Sau buổi đó, thái độ chủ động và kết quả thực thi của đội ngũ thay đổi đo lường được thế nào?',
+          'Bạn duy trì nhịp truyền thông định hướng này đều đặn mỗi tuần/tháng bằng cách nào?',
+          'Truyền thông rõ ràng, kết nối được chiến lược VietinBank với từng việc hàng ngày, đội ngũ hiểu và đồng lòng.',
+          'Chủ yếu chỉ nhắc KPI hàng ngày, ít giúp nhân viên nhìn thấy bức tranh lớn của đơn vị.',
+          'Giao việc mệnh lệnh, nhân viên làm máy móc không rõ mục đích hoặc thường xuyên lệch hướng.'),
+        q('LD01-QL-C', 'Góc C · Giữa năm hụt tiến độ & Xoay trục',
+          'Bạn hãy chia sẻ một lần đã đi qua nửa chặng đường của năm nhưng chỉ tiêu trọng tâm của phòng mới đạt dưới kỳ vọng; bạn đã chẩn đoán, xoay trục kế hoạch và tái phân bổ nguồn lực như thế nào?',
+          'Con số hụt tiến độ lúc đó là bao nhiêu và nguyên nhân gốc rễ nằm ở thị trường hay cách tổ chức của phòng?',
+          'Bạn đã mạnh dạn thay đổi ưu tiên phân khúc, điều chuyển nhân sự hay tháo gỡ nút thắt nào cùng anh em?',
+          'Kết thúc năm phòng đạt bao nhiêu % kế hoạch và bạn đã báo cáo phương án điều chỉnh lên Ban Giám đốc ra sao?',
+          'Cú xoay trục đó để lại bài học quản trị kế hoạch nào mà bạn vẫn áp dụng tới hôm nay?',
+          'Phát hiện sớm, dũng cảm đổi kế hoạch dựa trên dữ liệu, điều phối lại nguồn lực quyết liệt và lội ngược dòng thành công.',
+          'Điều chỉnh chậm hoặc chỉ động viên tinh thần "cố lên" mà không thay đổi cách làm/nguồn lực.',
+          'Che giấu thực trạng thiếu hụt với cấp trên hoặc chấp nhận buông chỉ tiêu đổ lỗi thị trường.'),
+        q('LD01-QL-D', 'Góc D · Một giả định kế hoạch từng tính sai',
+          'Bạn hãy trình bày một lần bạn lập kế hoạch cho phòng dựa trên một giả định tưởng rất chắc chắn nhưng thực tế diễn ra ngược lại; bạn đã nhận lỗi, sửa kế hoạch và rút kinh nghiệm ra sao?',
+          'Giả định sai đó là gì và tại sao thời điểm ban đầu bạn lại tin vào nó?',
+          'Khi thực tế phản bác giả định đó, bạn đã phản ứng trong tuần đầu tiên ra sao và nói gì với đội ngũ?',
+          'Thiệt hại hoặc độ trễ tiến độ được khống chế ở mức nào sau khi bạn điều chỉnh?',
+          'Sau sự việc đó, bạn đã thêm bước phản biện hay kiểm chứng dữ liệu nào trước khi chốt kế hoạch phòng?',
+          'Trung thực nhìn nhận sai sót, sửa nhanh không bảo thủ, chuẩn hóa được quy trình kiểm chứng giả định mới.',
+          'Kể ví dụ quá nhẹ hoặc quy phần lớn nguyên nhân sai sót cho yếu tố khách quan bên ngoài.',
+          'Khăng khăng mình chưa từng tính sai hoặc bảo thủ giữ kế hoạch cũ gây hụt kết quả nặng.'),
+        q('LD01-QL-E', 'Góc E · Thuyết phục cấp trên phê duyệt kế hoạch mới',
+          'Bạn hãy chia sẻ một chương trình hành động mới cho phòng do bạn chủ động đề xuất (chưa có trong kế hoạch giao sẵn) mà bạn phải thuyết phục Ban Giám đốc cấp thêm nguồn lực hoặc cơ chế.',
+          'Cơ hội thực tế nào trên địa bàn/nghiệp vụ khiến bạn tin phòng phải làm ngay chương trình này?',
+          'Khi Ban Giám đốc đặt câu hỏi nghi ngại về tính khả thi hoặc nguồn lực, bạn đã chứng minh bằng số liệu gì?',
+          'Sau khi được duyệt và triển khai, chương trình đóng góp chính xác bao nhiêu cho phòng và đơn vị?',
+          'Chương trình đó có được nhân rộng sang các phòng khác hoặc duy trì sang năm sau không?',
+          'Tầm nhìn chủ động vượt khỏi chỉ tiêu giao sẵn, lập luận sắc bén có số liệu, triển khai ra kết quả vượt trội.',
+          'Đề xuất còn mang tính ý tưởng chung, thiếu dự trù nguồn lực hoặc kết quả đo lường chưa rõ.',
+          'Chưa từng chủ động đề xuất chương trình hành động mới, chỉ làm đúng việc được giao.'),
+        q('LD01-QL-F', 'Góc F · Hệ thống vận hành khi bạn vắng mặt',
+          'Bạn hãy kể lại một đợt bạn phải đi công tác, đi học hoặc nghỉ phép 1–2 tuần ngay trong tháng cao điểm; bạn đã tổ chức kế hoạch và cơ chế giám sát trước đó thế nào để phòng vẫn chạy trơn tru?',
+          'Rủi ro lớn nhất có thể xảy ra tại phòng khi bạn vắng mặt là gì?',
+          'Bạn đã phân công người thay thế, thiết lập ranh giới quyết định và điểm báo cáo nhanh ra sao?',
+          'Khi bạn quay lại, tiến độ và chất lượng công việc của phòng đạt kết quả cụ thể thế nào?',
+          'Trải nghiệm đó giúp bạn nhận ra điểm nào cần hệ thống hóa hơn để sẵn sàng bước lên vai trò cao hơn?',
+          'Biết xây hệ thống kế hoạch & ủy quyền giám sát rõ ràng, phòng vẫn đạt mục tiêu tốt kể cả khi quản lý vắng mặt.',
+          'Phải liên tục xử lý công việc từ xa từng chi tiết nhỏ vì đội ngũ không biết tự quyết.',
+          'Mọi thứ bị ùn tắc chờ sếp về ký duyệt vì quản lý ôm toàn bộ đầu mối.')
       ],
       LDCT: [
-        {
-          id: 'LD01-LDCT-V1',
-          angle: 'V1 · Hoạch định trung–dài hạn & tối ưu nguồn lực đơn vị',
-          lead: 'Bạn hãy trình bày một lần bạn phân tích xu hướng thị trường và chiến lược Ngân hàng để xây dựng kế hoạch ngắn–trung–dài hạn cho đơn vị, tối ưu nguồn lực đa phòng ban nhằm tạo tăng trưởng bền vững.',
-          probes: [
-            { tag: 'Phễu – Dự báo', text: 'Những tín hiệu vĩ mô và nội bộ nào giúp bạn dự đoán tác động đến đơn vị trước khi xu hướng trở nên rõ rệt?' },
-            { tag: 'Tôi hóa – Đánh đổi', text: 'Bạn đã phải cắt giảm, đánh đổi hoặc điều động nguồn lực giữa các phòng/tổ ra sao? Ai phản đối mạnh nhất?' },
-            { tag: 'Kiểm chứng R', text: 'Hãy nêu 2–3 chỉ số định lượng chứng minh đơn vị tăng trưởng bền vững sau 1–2 năm triển khai.' },
-            { tag: 'Failure Flip L', text: 'Giả định chiến lược nào ban đầu của bạn bị lệch so với thực tế và bạn đã rút ra nguyên tắc điều hành nào?' }
-          ]
-        },
-        {
-          id: 'LD01-LDCT-V2',
-          angle: 'V2 · Lèo lái đơn vị vượt biến động vĩ mô / thị trường',
-          lead: 'Bạn hãy kể lại một giai đoạn đơn vị bạn chịu tác động mạnh từ biến động thị trường, cạnh tranh gay gắt hoặc thay đổi cơ chế điều hành; bạn đã điều chỉnh chiến lược và điều động nguồn lực ra sao để về đích?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Thời điểm căng thẳng nhất, đơn vị đối mặt với nguy cơ sụt giảm ở những mảng trọng yếu nào?' },
-            { tag: 'Tôi hóa A', text: 'Các quyết định điều hành mang dấu ấn cá nhân bạn để tái cân bằng danh mục và giữ nhịp toàn đơn vị là gì?' },
-            { tag: 'Kiểm chứng R', text: 'Thứ hạng và các chỉ tiêu cốt lõi (CASA, dư nợ, thu phí, lợi nhuận) của đơn vị cuối kỳ đạt cụ thể ra sao?' },
-            { tag: 'Bài học L', text: 'Bạn đã thiết lập cơ chế giám sát sớm nào để đơn vị chủ động hơn trước các cú sốc tương lai?' }
-          ]
-        },
-        {
-          id: 'LD01-LDCT-V3',
-          angle: 'V3 · Truyền thông tầm nhìn & hợp lực đa phòng ban',
-          lead: 'Bạn hãy chia sẻ một tình huống bạn cần triển khai một định hướng chiến lược mới đòi hỏi sự phối hợp đồng bộ giữa nhiều phòng/tổ có mục tiêu ngắn hạn khác nhau; bạn đã dẫn dắt và tháo gỡ xung đột ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Mâu thuẫn ưu tiên lớn nhất giữa các phòng ban trong đơn vị lúc đó là gì?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã truyền thông tầm nhìn chung và phân định rõ trách nhiệm, KPI phối hợp tới từng Trưởng phòng như thế nào?' },
-            { tag: 'Kiểm chứng R', text: 'Sự phối hợp liên phòng thay đổi đo lường được thế nào và mục tiêu cuối cùng đạt kết quả gì?' },
-            { tag: 'Phản chứng L', text: 'Có phòng/nhóm nào chậm chuyển biến nhất và bạn đã hỗ trợ tháo gỡ khó khăn thực tế cho họ ra sao?' }
-          ]
-        },
-        {
-          id: 'LD01-LDCT-V4',
-          angle: 'V4 · Tái cấu trúc mảng yếu kém của đơn vị',
-          lead: 'Bạn hãy trình bày một trường hợp cụ thể khi bạn tiếp nhận hoặc trực tiếp tái cấu trúc một mảng nghiệp vụ/phòng ban hoạt động dưới kỳ vọng tại đơn vị để đưa nó trở lại quỹ đạo tăng trưởng.',
-          probes: [
-            { tag: 'Phễu – Chẩn đoán', text: 'Trong 30–60 ngày đầu, bạn đã dùng dữ liệu và cách tiếp cận nào để bắt đúng nguyên nhân gốc rễ của sự trì trệ?' },
-            { tag: 'Tôi hóa A', text: 'Ba hành động mang tính bước ngoặt nhất do trực tiếp bạn quyết định trong kế hoạch tái cấu trúc là gì?' },
-            { tag: 'Kiểm chứng R', text: 'Sau 6–12 tháng, hiệu suất và đóng góp của mảng đó tăng trưởng chính xác bao nhiêu %?' },
-            { tag: 'Bài học L', text: 'Điều gì làm nên khác biệt giữa việc "chữa cháy ngắn hạn" và "tái cấu trúc bền vững" ở tầm Giám đốc?' }
-          ]
-        }
+        q('LD01-LDCT-A', 'Góc A · Bản thiết kế trung hạn 2–3 năm cho đơn vị',
+          'Bạn hãy trình bày một kế hoạch trung–dài hạn cho đơn vị mà bạn từng trực tiếp hoạch định để dịch chuyển cơ cấu kinh doanh hoặc vận hành theo đúng chiến lược VietinBank, thay vì chỉ chạy theo chỉ tiêu từng quý.',
+          'Những tín hiệu vĩ mô và chuyển dịch khách hàng nào giúp bạn dự báo hướng đi đó từ sớm?',
+          'Bạn đã tối ưu và tái phân bổ nguồn lực (nhân sự, hạn mức, chi phí) giữa các phòng ban như thế nào?',
+          'Sau 1–2 năm triển khai, cơ cấu thu nhập, CASA, thị phần hoặc vị thế đơn vị thay đổi bằng những con số nào?',
+          'Mô hình hoạch định của đơn vị bạn đã từng được chia sẻ tại hội nghị toàn hệ thống chưa?',
+          'Tầm nhìn 2–3 năm sắc nét, dự báo đúng xu hướng, dám tái phân bổ nguồn lực tạo tăng trưởng bền vững vượt trội.',
+          'Kế hoạch mới dừng ở tầm 6–12 tháng, chưa rõ sự đánh đổi/tối ưu nguồn lực đa phòng ban.',
+          'Điều hành thuần theo sự vụ ngắn hạn, chạy số cuối quý thiếu chiến lược dài hơi.'),
+        q('LD01-LDCT-B', 'Góc B · Lăng kính các Trưởng phòng (360°)',
+          'Nếu tôi phỏng vấn các Trưởng phòng dưới quyền bạn về một lần các phòng có mục tiêu ngắn hạn mâu thuẫn nhau (ví dụ Kinh doanh muốn nhanh, Hỗ trợ/QTRR muốn chặt), họ sẽ kể bạn đã định hướng và thống nhất thế nào?',
+          'Xung đột lợi ích cục bộ giữa các phòng lúc đó căng thẳng ra sao và gây ách tắc gì cho đơn vị?',
+          'Bạn đã đưa ra mục tiêu chung cấp đơn vị và thiết kế cơ chế phối hợp/KPI liên phòng như thế nào?',
+          'Sau khi tháo gỡ, tốc độ xử lý và kết quả chung của cả đơn vị cải thiện đo lường được bao nhiêu %?',
+          'Bạn duy trì sự đồng nhất tầm nhìn trong Ban quản lý cấp phòng bằng nhịp điều hành nào?',
+          'Hóa giải được tư duy cục bộ phòng ban bằng tầm nhìn đơn vị thống nhất và cơ chế KPI phối hợp công bằng.',
+          'Xử lý từng vụ việc rời rạc theo kiểu hòa giải tình cảm, mâu thuẫn vẫn tái diễn.',
+          'Thiên vị một mảng (chỉ bênh kinh doanh hoặc chỉ đóng chặt rủi ro) khiến nội bộ chia rẽ.'),
+        q('LD01-LDCT-C', 'Góc C · Cú sốc thị trường & Bản lĩnh lèo lái',
+          'Bạn hãy kể lại một đợt biến động lớn của thị trường hoặc địa bàn khiến mô hình tăng trưởng quen thuộc của đơn vị bị chặn đứng; bạn đã xoay chuyển chiến lược và giữ vững tinh thần toàn đơn vị ra sao?',
+          'Tại thời điểm khó khăn nhất, đơn vị đứng trước nguy cơ sụt giảm ở những chỉ tiêu sống còn nào?',
+          'Hai đến ba quyết định điều hành mang dấu ấn cá nhân bạn để mở hướng tăng trưởng mới là gì?',
+          'Vị trí xếp hạng và kết quả tài chính cuối năm của đơn vị sau cú xoay chuyển đó đạt mức nào?',
+          'Hệ thống chỉ báo sớm nào đã được bạn thiết lập sau biến cố đó để đơn vị không bao giờ bị động nữa?',
+          'Bản lĩnh vững vàng trong biến động, ra quyết định tái cấu trúc nhanh có cơ sở dữ liệu, giữ đơn vị ở nhóm dẫn đầu.',
+          'Phản ứng chậm, chờ hướng dẫn chi tiết từ Trụ sở chính mới dám thay đổi cách làm.',
+          'Mất phương hướng khi thị trường khó, để tinh thần toàn đơn vị hoang mang, trì trệ.'),
+        q('LD01-LDCT-D', 'Góc D · Quyết định chiến lược từng phải dừng/sửa',
+          'Bạn hãy chia sẻ một định hướng hoặc mảng đầu tư lớn tại đơn vị mà ban đầu bạn kỳ vọng rất cao nhưng thực tế triển khai không đạt hiệu quả như dự tính; bạn đã đối diện và điều chỉnh chiến lược ra sao?',
+          'Chỉ số nào khiến bạn quyết định phải nhìn thẳng vào sự thật rằng hướng đi đó cần sửa hoặc dừng?',
+          'Bạn đã truyền thông quyết định xoay hướng đó tới cấp trên và toàn thể đơn vị thế nào để không mất uy tín lãnh đạo?',
+          'Việc điều chỉnh kịp thời đã giúp đơn vị tiết kiệm nguồn lực và chuyển sang mảng hiệu quả nào?',
+          'Bạn đúc kết nguyên tắc quản trị chiến lược nào từ bài học đó khi hướng tới vai trò Giám đốc?',
+          'Dám nhận diện sớm sai lệch chiến lược, quyết đoán xoay trục dựa trên dữ liệu, bảo toàn nguồn lực đơn vị.',
+          'Kéo dài quá lâu vì ngại mất mặt, dẫn đến lãng phí nguồn lực rồi mới dừng.',
+          'Đổ lỗi cho cấp dưới triển khai kém thay vì soi lại tính khả thi của định hướng ban đầu.'),
+        q('LD01-LDCT-E', 'Góc E · Tái thiết một đơn vị/mảng đang tụt hậu',
+          'Bạn hãy trình bày một trường hợp bạn tiếp nhận phụ trách một phòng/mảng nghiệp vụ hoặc địa bàn từng đứng nhóm cuối về hiệu quả; trong 6–12 tháng đầu bạn đã định vị lại chiến lược ra sao?',
+          'Trong 30 ngày đầu tiếp nhận, bạn đã làm gì để bắt đúng căn bệnh gốc rễ của mảng yếu đó?',
+          'Bạn đã ưu tiên "đánh trận mở màn" (quick wins) nào để lấy lại niềm tin trước khi triển khai kế hoạch dài hạn?',
+          'Sau 1 năm, các chỉ tiêu hiệu quả và thứ hạng của mảng đó thay đổi chính xác từ mức nào lên mức nào?',
+          'Cách tiếp cận tái thiết này có điểm gì cốt lõi để bạn áp dụng nếu nhận trọng trách Giám đốc đơn vị mới?',
+          'Chẩn đoán sắc bén, kết hợp nhịp nhàng giữa thắng lợi nhanh (quick wins) và nền tảng bền vững, tạo cú lội ngược dòng rõ rệt.',
+          'Chủ yếu thay đổi nhân sự cơ học mà không chỉ ra được định hướng chiến lược mới.',
+          'Không có bằng chứng rõ ràng về việc nâng tầm hiệu quả một mảng khó.'),
+        q('LD01-LDCT-F', 'Góc F · Kiến tạo chuẩn mực lan tỏa toàn hệ thống',
+          'Bạn hãy kể lại một chiến lược triển khai tại đơn vị bạn hiệu quả đến mức không chỉ giúp đơn vị bứt phá mà còn được Trụ sở chính hoặc các Chi nhánh khác tìm đến học hỏi và nhân rộng.',
+          'Điểm đột phá nào trong cách tiếp cận chiến lược của đơn vị bạn tạo nên khoảng cách rõ với mặt bằng chung?',
+          'Bạn đã đóng gói kinh nghiệm, số liệu và trực tiếp chia sẻ cho các đơn vị khác như thế nào?',
+          'Tác động đo lường được tại đơn vị bạn và tại các đơn vị áp dụng theo là gì?',
+          'Đâu là khát vọng lớn nhất bạn muốn kiến tạo cho đơn vị nếu được bổ nhiệm lên nấc thang lãnh đạo tiếp theo?',
+          'Minh chứng rõ nét tầm ảnh hưởng vượt ngoài đơn vị (chuẩn Điểm 5 VietinBank), tiên phong chia sẻ toàn hệ thống.',
+          'Có kết quả tốt tại đơn vị nhưng chưa hệ thống hóa để chia sẻ hay nhân rộng.',
+          'Tư duy khép kín, giữ bí quyết riêng cho đơn vị mình, thiếu tầm nhìn cấp Ngân hàng.')
       ]
     },
 
     'LD-02': {
       NV: [
-        {
-          id: 'LD02-NV-V1',
-          angle: 'V1 · Kèm cặp đồng nghiệp mới không làm thay',
-          lead: 'Bạn hãy kể lại một lần bạn trực tiếp hướng dẫn, kèm cặp một đồng nghiệp mới hoặc nhân sự còn yếu nghiệp vụ giúp họ làm chủ công việc khi bạn chưa giữ chức danh quản lý chính thức.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Bạn đã quan sát và phát hiện chính xác điểm nghẽn kiến thức hay kỹ năng nào của đồng nghiệp đó?' },
-            { tag: 'Tôi hóa A', text: 'Cụ thể bạn đã hướng dẫn từng bước như thế nào để họ tự xử lý được thay vì bạn làm hộ cho nhanh?' },
-            { tag: 'Kiểm chứng R', text: 'Sau bao lâu đồng nghiệp đó tự làm độc lập được và tỷ lệ sai sót hoặc năng suất thay đổi ra sao?' },
-            { tag: 'Bài học L', text: 'Qua lần kèm cặp đó, bạn thấy thử thách lớn nhất khi phát triển người khác là gì?' }
-          ]
-        },
-        {
-          id: 'LD02-NV-V2',
-          angle: 'V2 · Góp ý thẳng thắn khi đồng nghiệp mắc sai sót',
-          lead: 'Bạn hãy chia sẻ một tình huống khi một đồng nghiệp cùng phối hợp liên tục mắc lỗi hoặc thiếu trách nhiệm làm ảnh hưởng tiến độ chung; bạn đã trao đổi, góp ý và hỗ trợ họ cải thiện như thế nào?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Lúc đó mối quan hệ giữa hai người ra sao và vì sao bạn chọn trực tiếp trao đổi thay vì né tránh?' },
-            { tag: 'Tôi hóa – Nguyên văn', text: 'Chính xác bạn đã mở lời và góp ý nguyên văn thế nào để họ không tự ái mà đón nhận tích cực?' },
-            { tag: 'Kiểm chứng R', text: 'Hành vi làm việc của họ sau cuộc trao đổi thay đổi cụ thể ra sao và tiến độ chung có về đích không?' },
-            { tag: 'Văn hóa L', text: 'Điều gì giúp lời góp ý trở nên xây dựng, đúng chuẩn mực thấu cảm thay vì chỉ trích cá nhân?' }
-          ]
-        },
-        {
-          id: 'LD02-NV-V3',
-          angle: 'V3 · Điều phối nhóm nhỏ vượt áp lực cao điểm',
-          lead: 'Bạn hãy trình bày một trải nghiệm gần đây khi bạn đứng ra điều phối một nhóm nhỏ đồng nghiệp xử lý một dự án hoặc đợt chiến dịch gấp rút; bạn đã phân công theo thế mạnh và giữ tinh thần nhóm ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Nhóm lúc đó có mấy người và bạn dựa vào đâu để biết thế mạnh từng người nhằm phân công hợp lý?' },
-            { tag: 'Tôi hóa A', text: 'Khi có thành viên nản chí hoặc quá tải giữa chừng, chính xác bạn đã làm gì để khích lệ và hỗ trợ họ?' },
-            { tag: 'Kiểm chứng R', text: 'Kết quả của nhóm đạt được là gì và các thành viên đánh giá vai trò điều phối của bạn ra sao?' },
-            { tag: 'Bài học L', text: 'Nếu ở vai trò Phó phòng chính thức, bạn sẽ làm khác đi điều gì trong cách điều phối nhóm?' }
-          ]
-        },
-        {
-          id: 'LD02-NV-V4',
-          angle: 'V4 · Lan tỏa tri thức & xây dựng môi trường hợp tác',
-          lead: 'Bạn hãy kể lại một lần bạn chủ động chia sẻ bí quyết, tài liệu hoặc tổ chức buổi trao đổi chuyên môn giúp cả nhóm nâng cao hiệu quả làm việc và gắn kết hơn.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Điều gì thôi thúc bạn chia sẻ kinh nghiệm cá nhân trong khi nhiều người thường giữ làm lợi thế riêng?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã hệ thống hóa nội dung chia sẻ và tổ chức hướng dẫn thực hành như thế nào?' },
-            { tag: 'Kiểm chứng R', text: 'Có bao nhiêu đồng nghiệp áp dụng thành công và kết quả chung của phòng được cải thiện ra sao?' },
-            { tag: 'Bài học L', text: 'Theo bạn, một Phó phòng cần làm gì mỗi ngày để duy trì văn hóa học hỏi trong đội ngũ?' }
-          ]
-        }
+        q('LD02-NV-A', 'Góc A · Người anh/chị dẫn dắt đồng nghiệp mới',
+          'Bạn hãy kể lại một lần phòng tiếp nhận nhân sự mới còn rất bỡ ngỡ và hay mắc lỗi nghiệp vụ; dù chưa phải quản lý chính thức, bạn đã trực tiếp kèm cặp họ như thế nào?',
+          'Bạn đã quan sát thấy bạn mới đó đang vướng mắc cụ thể ở khâu nào nhất?',
+          'Chính xác bạn đã hướng dẫn theo cách nào để họ hiểu bản chất và tự làm được chứ không phải bạn làm thay?',
+          'Sau bao lâu đồng nghiệp đó tự xử lý độc lập và tỷ lệ lỗi giảm chính xác bao nhiêu?',
+          'Trải nghiệm đó giúp bạn nhận ra phong cách hướng dẫn của riêng mình là gì?',
+          'Kiên nhẫn, biết hướng dẫn từng bước thay vì làm hộ, đo được sự tiến bộ rõ rệt của người học.',
+          'Chỉ đưa tài liệu cho đọc hoặc tiện tay làm giúp cho nhanh nên đồng nghiệp vẫn lúng túng.',
+          'Thờ ơ "không phải việc của mình" hoặc tỏ thái độ khó chịu khi người mới hỏi nhiều.'),
+        q('LD02-NV-B', 'Góc B · Lăng kính Đồng nghiệp từng được bạn góp ý (360°)',
+          'Bạn hãy chia sẻ một lần bạn phải góp ý thẳng thắn cho một đồng nghiệp ngang cấp khi cách làm của họ đang ảnh hưởng tiến độ chung của nhóm; nếu hỏi lại họ hôm nay, họ sẽ kể lại cách bạn trao đổi ra sao?',
+          'Lúc đó bạn ngại điều gì nhất khi góp ý với người ngang cấp mình?',
+          'Bạn đã chọn thời điểm, không gian và nói nguyên văn câu mở đầu thế nào để họ không phòng thủ?',
+          'Sau cuộc trao đổi, cách phối hợp và kết quả công việc của cả hai thay đổi cụ thể ra sao?',
+          'Theo bạn, ranh giới giữa "góp ý xây dựng" và "chê bai mất lòng" nằm ở đâu?',
+          'Thẳng thắn nhưng thấu cảm, góp ý vào việc không công kích cá nhân, giữ được quan hệ và cải thiện kết quả.',
+          'Góp ý quá vòng vo nên đối phương không hiểu cần sửa gì, hoặc chờ sếp đứng ra nói hộ.',
+          'Phê bình trước đám đông, mạt sát hoặc nói xấu sau lưng (Cờ đỏ Văn hóa).'),
+        q('LD02-NV-C', 'Góc C · Gánh vai điều phối nhóm nhỏ lúc nước sôi lửa bỏng',
+          'Bạn hãy trình bày một chiến dịch bán hàng hoặc dự án gấp mà bạn đứng ra điều phối 3–5 đồng nghiệp cùng chạy; khi giữa chừng có bạn nản chí muốn bỏ cuộc, bạn đã làm gì?',
+          'Áp lực lúc đó khiến nhóm rơi vào trạng thái tâm lý như thế nào?',
+          'Bạn đã phân công lại việc theo thế mạnh từng người và khích lệ tinh thần người nản chí bằng hành động cụ thể gì?',
+          'Nhóm có về đích đúng hạn không và kết quả đạt bao nhiêu % mục tiêu chiến dịch?',
+          'Lần điều phối đó cho bạn thấy mình còn thiếu kỹ năng dẫn dắt nào cần bổ sung để làm Phó phòng?',
+          'Biết đọc vị tâm lý nhóm, phân việc đúng sở trường, truyền năng lượng tích cực giúp cả nhóm về đích.',
+          'Tự ôm hết phần việc khó về mình làm thay cho bạn nản chí thay vì kéo họ quay lại.',
+          'Gây áp lực thô bạo, cáu gắt làm không khí nhóm thêm căng thẳng hoặc bỏ mặc thành viên yếu.'),
+        q('LD02-NV-D', 'Góc D · Một lần hỗ trợ người khác nhưng chưa hiệu quả',
+          'Bạn hãy kể lại một lần bạn rất nhiệt tình hướng dẫn một đồng nghiệp nhưng mãi họ vẫn không tiến bộ hoặc làm sai lại lỗi cũ; bạn đã nhìn lại cách hướng dẫn của mình và thay đổi thế nào?',
+          'Ban đầu bạn đã hướng dẫn theo kiểu gì mà người nghe chưa tiếp thu được?',
+          'Bạn đã thử đổi sang cách truyền đạt mới nào (ví dụ làm mẫu, sơ đồ hóa, cho họ tự làm rồi sửa)?',
+          'Kết quả sau khi đổi cách hướng dẫn có khá hơn không? Cụ thể ra sao?',
+          'Bài học lớn nhất bạn rút ra về sự kiên nhẫn và phương pháp đào tạo người khác là gì?',
+          'Biết tự soi lại phương pháp của mình thay vì đổ lỗi "người học chậm", linh hoạt đổi cách hướng dẫn hiệu quả.',
+          'Đổ lỗi do đồng nghiệp thiếu cố gắng, ít phản tư về phương pháp truyền đạt của bản thân.',
+          'Bỏ cuộc giữa chừng hoặc báo sếp chuyển người khác làm thay ngay lập tức.'),
+        q('LD02-NV-E', 'Góc E · Tìm điểm mạnh ở người từng bị đánh giá thấp',
+          'Bạn hãy chia sẻ một lần bạn phối hợp với một đồng nghiệp vốn bị mọi người đánh giá là chậm hoặc hay ngại giao tiếp, nhưng bạn đã phát hiện ra thế mạnh riêng của họ để phát huy trong công việc chung.',
+          'Bạn đã nhận ra điểm sáng nào ở họ mà người khác dễ bỏ qua?',
+          'Bạn đã bố trí phần việc hoặc tạo không gian thế nào để họ phát huy đúng sở trường đó?',
+          'Đóng góp thực tế của đồng nghiệp đó đã giúp cải thiện kết quả chung của nhóm ra sao?',
+          'Trải nghiệm đó định hình tư duy dùng người của bạn như thế nào cho vị trí Phó phòng?',
+          'Tư duy tôn trọng sự đa dạng, nhìn ra điểm mạnh ẩn của đồng đội và đặt đúng người đúng việc.',
+          'Chỉ nhận xét chung chung "ai cũng có điểm mạnh", không có ví dụ thực tế cụ thể.',
+          'Gắn nhãn định kiến với đồng nghiệp yếu và tìm cách đẩy họ ra khỏi nhóm làm việc.'),
+        q('LD02-NV-F', 'Góc F · Chia sẻ bí quyết cá nhân nâng trình cả nhóm',
+          'Bạn hãy kể lại một bí quyết bán hàng, thẩm định hoặc mẹo xử lý hồ sơ mà bạn tự tích lũy được, rồi chủ động viết thành tài liệu ngắn hoặc tổ chức chia sẻ giúp cả phòng cùng giỏi lên.',
+          'Điều gì khiến bạn sẵn sàng chia sẻ "bí kíp" riêng của mình thay vì giữ làm lợi thế cạnh tranh cá nhân?',
+          'Bạn đã biên soạn và hướng dẫn lại cho đồng nghiệp theo cách dễ áp dụng nào?',
+          'Có bao nhiêu đồng nghiệp áp dụng thành công và mang lại kết quả đo lường gì cho phòng?',
+          'Tài liệu hay buổi chia sẻ đó có được lan tỏa sang phòng hoặc điểm giao dịch khác không?',
+          'Tinh thần cho đi & lan tỏa tri thức rõ nét, hệ thống hóa được kinh nghiệm tạo hiệu quả cho nhiều người.',
+          'Chỉ chia sẻ miệng thoáng qua khi ai hỏi thì trả lời.',
+          'Giữ kín kinh nghiệm riêng vì sợ đồng nghiệp giỏi hơn mình.')
       ],
       QL: [
-        {
-          id: 'LD02-QL-V1',
-          angle: 'V1 · Chẩn đoán & kèm cặp nhân sự có khoảng trống năng lực',
-          lead: 'Bạn hãy kể lại một trường hợp nhân sự trong phòng từng có khoảng trống năng lực rõ rệt hoặc hiệu suất tụt dốc mà bạn đã chẩn đoán, trực tiếp kèm cặp giúp họ bứt phá trở lại.',
-          probes: [
-            { tag: 'Phễu – Chẩn đoán', text: 'Dựa trên bằng chứng cụ thể nào bạn xác định khoảng trống của họ nằm ở kiến thức, kỹ năng hay thái độ?' },
-            { tag: 'Tôi hóa – Coaching', text: 'Lộ trình kèm cặp 3–6 tháng do chính bạn thiết kế gồm những hoạt động và mốc kiểm tra nào?' },
-            { tag: 'Kiểm chứng R', text: 'Hiệu suất KPI và xếp loại của nhân sự đó trước và sau kèm cặp thay đổi cụ thể ra sao?' },
-            { tag: 'Văn hóa L', text: 'Bạn làm gì để nhân sự cảm thấy được đồng hành tin tưởng thay vì bị giám sát áp đặt?' }
-          ]
-        },
-        {
-          id: 'LD02-QL-V2',
-          angle: 'V2 · Tạo động lực & phát triển nhân tài tiềm năng',
-          lead: 'Bạn hãy chia sẻ một ví dụ cụ thể về cách bạn nhận diện một cán bộ tiềm năng trong phòng, tìm hiểu nguyện vọng nghề nghiệp và tạo điều kiện/đề xuất cấp trên giúp họ phát triển lên nấc thang cao hơn.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Dấu hiệu hành vi nào khiến bạn tin rằng nhân sự này có tố chất vượt trội cần đầu tư phát triển?' },
-            { tag: 'Tôi hóa A', text: 'Ngoài lương thưởng, bạn đã giao thử thách mới, trao quyền hay đề xuất lộ trình đào tạo cụ thể nào cho họ?' },
-            { tag: 'Kiểm chứng R', text: 'Hiện tại nhân sự đó đã trưởng thành, được quy hoạch Next Gen hay bổ nhiệm như thế nào?' },
-            { tag: 'Phản chứng L', text: 'Bạn có từng lo ngại khi đào tạo nhân viên quá giỏi họ sẽ chuyển sang đơn vị khác không? Bạn xử lý tâm lý đó ra sao?' }
-          ]
-        },
-        {
-          id: 'LD02-QL-V3',
-          angle: 'V3 · Xử lý trường hợp nhân sự kháng cự hoặc không đạt chuẩn',
-          lead: 'Bạn hãy trình bày một tình huống khó xử nhất khi một nhân sự trong phòng dù đã được nhắc nhở nhưng vẫn làm việc thiếu kỷ luật hoặc không đạt yêu cầu; bạn đã trao đổi và xử lý công bằng, minh bạch ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Mức độ ảnh hưởng của nhân sự đó tới kết quả chung và tinh thần các thành viên khác trong phòng là gì?' },
-            { tag: 'Tôi hóa – Văn hóa', text: 'Trong buổi trao đổi thẳng thắn với họ, bạn đã nói gì và đặt ra cam kết cải thiện (PIP) cụ thể thế nào?' },
-            { tag: 'Kiểm chứng R', text: 'Kết cục của trường hợp đó là gì và đội ngũ còn lại phản ứng ra sao trước cách xử lý của bạn?' },
-            { tag: 'Cờ đỏ / Bài học L', text: 'Làm sao bạn đảm bảo việc xử lý nghiêm minh mà vẫn tôn trọng nhân phẩm, không mạt sát hay định kiến?' }
-          ]
-        },
-        {
-          id: 'LD02-QL-V4',
-          angle: 'V4 · Xây dựng môi trường công bằng & giữ chân đội ngũ',
-          lead: 'Bạn hãy kể lại một giai đoạn áp lực cao khiến tinh thần phòng đi xuống hoặc có nguy cơ biến động nhân sự; bạn đã làm gì để xây dựng môi trường cởi mở, công bằng và gắn kết đội ngũ?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Bạn đã lắng nghe tâm tư cán bộ bằng cách nào để phát hiện nguyên nhân thực sự khiến họ mệt mỏi?' },
-            { tag: 'Tôi hóa A', text: 'Những thay đổi cụ thể trong cách phân công, ghi nhận hoặc sinh hoạt phòng do bạn khởi xướng là gì?' },
-            { tag: 'Kiểm chứng R', text: 'Tỷ lệ nghỉ việc, mức độ gắn kết và kết quả hoàn thành KPI của phòng thay đổi ra sao sau đó?' },
-            { tag: 'Bài học L', text: 'Theo kinh nghiệm của bạn, yếu tố nào giữ chân cán bộ giỏi tại VietinBank bền vững nhất?' }
-          ]
-        }
+        q('LD02-QL-A', 'Góc A · Vực dậy một nhân sự đang tụt dốc',
+          'Bạn hãy kể lại câu chuyện một nhân sự trong phòng từng liên tục không đạt KPI hoặc mất lửa nghề, mà qua quá trình đồng hành và kèm cặp của bạn, họ đã lội ngược dòng bứt phá trở lại.',
+          'Làm sao bạn chẩn đoán chính xác nguyên nhân gốc rễ nằm ở kỹ năng, kiến thức, áp lực cá nhân hay thái độ?',
+          'Lộ trình kèm cặp cụ thể trong 3–6 tháng bạn đi cùng họ gồm những bước và buổi phản hồi nào?',
+          'Con số KPI và mức xếp loại của nhân sự đó trước và sau khi bạn kèm cặp thay đổi ra sao?',
+          'Bạn đã rút ra phương pháp coaching nào áp dụng rộng rãi cho các thành viên khác trong phòng?',
+          'Chẩn đoán đúng gốc rễ, thiết kế lộ trình kèm cặp sát sao có mốc đo, nhân sự lội ngược dòng bằng số liệu thật.',
+          'Chỉ nhắc nhở chung chung "em phải cố lên", không có lộ trình kèm cặp cụ thể.',
+          'Mạt sát, đe dọa cắt thưởng hoặc tìm cách đẩy nhân sự yếu sang phòng khác (Cờ đỏ Văn hóa).'),
+        q('LD02-QL-B', 'Góc B · Lăng kính Nhân sự Tiềm năng (360°)',
+          'Nếu tôi hỏi một cán bộ trẻ có tiềm năng nhất phòng bạn rằng: "Sếp đã đầu tư cho tương lai nghề nghiệp của bạn như thế nào trong năm qua?", họ sẽ nhắc tới những cơ hội cụ thể nào?',
+          'Bạn đã làm thế nào để hiểu đúng khát vọng nghề nghiệp của nhân sự đó chứ không áp đặt ý muốn của bạn?',
+          'Ngoài lương thưởng, bạn đã giao thử thách, trao quyền hay đề xuất cấp trên đưa họ vào lộ trình phát triển nào?',
+          'Hiện nay nhân sự đó đã trưởng thành, được ghi nhận hay thăng tiến lên vị trí nào?',
+          'Bạn chuẩn bị người kế cận cho chính vị trí hiện tại của mình tới đâu rồi?',
+          'Chủ động lắng nghe nguyện vọng, tạo không gian thử thách thực chiến, có nhân sự trưởng thành/quy hoạch rõ ràng.',
+          'Chỉ khen ngợi miệng nhưng chưa dám giao việc khó hoặc chưa đề xuất lộ trình phát triển rõ.',
+          'Sợ nhân viên giỏi lấn át mình nên giữ họ làm mãi một việc quen thuộc.'),
+        q('LD02-QL-C', 'Góc C · Cuộc trò chuyện khó nhất về kỷ luật / không đạt chuẩn',
+          'Bạn hãy chia sẻ một lần bạn buộc phải có cuộc nói chuyện rất thẳng thắn với một nhân sự dù đã hỗ trợ nhiều lần nhưng vẫn làm việc thiếu trách nhiệm hoặc không đạt yêu cầu; bạn đã xử lý công tâm thế nào?',
+          'Bạn đã thu thập đầy đủ bằng chứng khách quan nào trước khi bước vào cuộc trao đổi đó?',
+          'Trong phòng kín, bạn đã truyền đạt kỳ vọng, lắng nghe phản hồi và chốt cam kết cải thiện (PIP) ra sao?',
+          'Kết cục cuối cùng của trường hợp đó là gì và các thành viên khác trong phòng nhìn nhận sự công bằng đó thế nào?',
+          'Làm sao bạn giữ được sự nghiêm minh nhưng vẫn tôn trọng nhân phẩm đúng văn hóa VietinBank?',
+          'Công bằng, dựa trên bằng chứng khách quan, giao tiếp tôn trọng nhưng kiên quyết vì chuẩn mực chung.',
+          'Né tránh va chạm kéo dài làm ảnh hưởng tinh thần những người làm tốt trong phòng.',
+          'Xử lý cảm tính, thiên vị hoặc trách móc nặng lời trước mặt đồng nghiệp (Cờ đỏ Văn hóa).'),
+        q('LD02-QL-D', 'Góc D · Một lần giao việc / trao quyền bị vấp',
+          'Bạn hãy trình bày một lần bạn tin tưởng giao một nhiệm vụ quan trọng cho nhân viên nhưng họ làm chưa tới hoặc mắc sai sót ảnh hưởng tiến độ; ngay lúc phát hiện ra, phản ứng thật của bạn là gì?',
+          'Lúc phát hiện sai sót, cảm xúc đầu tiên của bạn là gì và bạn có định giật lại tự làm cho xong không?',
+          'Bạn đã cùng nhân viên xử lý hậu quả trước mắt và họp rút kinh nghiệm sau đó như thế nào?',
+          'Nhân viên đó sau cú vấp có rút được bài học và làm tốt hơn ở lần giao việc kế tiếp không?',
+          'Bạn đã điều chỉnh cách kiểm soát điểm chốt (checkpoint) khi trao quyền ra sao từ bài học này?',
+          'Giữ bình tĩnh, nhận trách nhiệm người quản lý, biến lỗi sai thành cơ hội đào tạo và tinh chỉnh cơ chế kiểm soát.',
+          'Giật lại làm thay toàn bộ rồi từ đó không dám giao việc quan trọng cho nhân viên đó nữa.',
+          'Đổ toàn bộ lỗi lên đầu nhân viên trước mặt sếp/khách hàng (Cờ đỏ Văn hóa).'),
+        q('LD02-QL-E', 'Góc E · Giữ lửa đội ngũ giữa cơn bão áp lực',
+          'Bạn hãy kể lại một giai đoạn áp lực chỉ tiêu hoặc biến động nhân sự nặng nề khiến không khí phòng rất căng thẳng, có người muốn xin nghỉ việc; bạn đã tạo động lực và giữ gắn kết đội ngũ bằng cách nào?',
+          'Bạn đã lắng nghe tâm tư anh em bằng cách nào để biết điều gì thực sự đang đè nặng lên họ?',
+          'Những hành động cụ thể (phi vật chất & tổ chức công việc) do bạn làm để khơi lại tinh thần tập thể là gì?',
+          'Tỷ lệ giữ chân nhân sự và kết quả hoàn thành mục tiêu của phòng cuối giai đoạn đó đạt mức nào?',
+          'Từ trải nghiệm đó, bạn xây dựng thói quen gì giúp môi trường phòng luôn cởi mở và công bằng?',
+          'Thấu cảm sâu sắc, kết hợp tháo gỡ áp lực công việc thật với động viên tinh thần đa dạng, giữ được người giỏi.',
+          'Chỉ tổ chức ăn uống/liên hoan hình thức mà không giải quyết nút thắt gây mệt mỏi trong công việc.',
+          'Thờ ơ với cảm xúc nhân sự ("ai không chịu được áp lực thì nghỉ").'),
+        q('LD02-QL-F', 'Góc F · Kiến tạo văn hóa đào tạo & chia sẻ trong phòng',
+          'Bạn hãy chia sẻ một chương trình kèm cặp hoặc cơ chế học hỏi nội bộ do bạn khởi xướng tại phòng đã giúp nâng mặt bằng năng lực của cả đội ngũ lên rõ rệt.',
+          'Khoảng trống chung lớn nhất của phòng trước khi bạn triển khai hoạt động đào tạo đó là gì?',
+          'Bạn đã tổ chức, trực tiếp đứng lớp hay ghép cặp đào tạo giữa người giỏi và người mới ra sao?',
+          'Sau 6 tháng, các chỉ số chất lượng công việc và xếp loại năng lực của phòng tăng trưởng cụ thể thế nào?',
+          'Mô hình đào tạo của phòng bạn đã được chia sẻ sang phòng/chi nhánh khác cùng áp dụng chưa?',
+          'Xây dựng được cơ chế học tập bền vững trong phòng, đo được nâng hạng năng lực tập thể và có tính nhân rộng.',
+          'Chỉ gửi nhân viên đi học các lớp bắt buộc của Ngân hàng, thiếu hoạt động kèm cặp thực chiến tại phòng.',
+          'Không có hoạt động đào tạo nội bộ nào vì lấy lý do phòng quá bận chạy KPI.')
       ],
       LDCT: [
-        {
-          id: 'LD02-LDCT-V1',
-          angle: 'V1 · Xây dựng đội ngũ kế cận & trao quyền có kiểm soát',
-          lead: 'Bạn hãy trình bày cách bạn nhận diện đội ngũ kế cận trên quy mô toàn đơn vị, áp dụng đa dạng phương pháp phát triển và thực hiện trao quyền gắn với kiểm soát rủi ro cho các quản lý chủ chốt.',
-          probes: [
-            { tag: 'Phễu – Hệ thống', text: 'Bạn dùng khung tiêu chí và công cụ nào để đánh giá tiềm năng cán bộ toàn đơn vị bảo đảm công bằng, minh bạch?' },
-            { tag: 'Tôi hóa – Trao quyền', text: 'Hãy lấy 1 mảng trọng yếu bạn đã trao quyền: phạm vi ủy quyền đến đâu và điểm kiểm soát rủi ro đặt ở đâu?' },
-            { tag: 'Kiểm chứng R', text: 'Trong 2 năm qua, bao nhiêu cán bộ dưới quyền bạn đã được quy hoạch Top 500/Next Gen hoặc bổ nhiệm thành công?' },
-            { tag: 'Bài học L', text: 'Ranh giới giữa "trao quyền tin tưởng" và "buông lỏng quản lý" trong thực tế điều hành của bạn là gì?' }
-          ]
-        },
-        {
-          id: 'LD02-LDCT-V2',
-          angle: 'V2 · Phản chứng sự cố khi trao quyền thất bại',
-          lead: 'Bạn hãy chia sẻ một lần bạn tin tưởng trao quyền một nhiệm vụ quan trọng cho quản lý cấp dưới nhưng họ xử lý sai hoặc gây ảnh hưởng tiến độ/khách hàng; bạn đã đứng ra chịu trách nhiệm và xử lý ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Sự cố cụ thể là gì và bạn phát hiện ra sai sót đó ở giai đoạn nào?' },
-            { tag: 'Tôi hóa – Bản lĩnh', text: 'Trước cấp trên và khách hàng, bạn xử lý trách nhiệm thế nào? Sau đó bạn họp rút kinh nghiệm với cấp dưới ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Cán bộ đó sau sự cố có mất tự tin không hay trưởng thành hơn? Bạn có tiếp tục trao quyền cho họ không?' },
-            { tag: 'Văn hóa L', text: 'Bạn đã điều chỉnh cơ chế phân quyền và kiểm soát như thế nào sau bài học đó?' }
-          ]
-        },
-        {
-          id: 'LD02-LDCT-V3',
-          angle: 'V3 · Luân chuyển & đa dạng hóa phương pháp phát triển cán bộ',
-          lead: 'Bạn hãy kể lại một kế hoạch phát triển năng lực quy mô đơn vị (như luân chuyển cán bộ, dự án chéo, mentoring đa cấp) mà bạn trực tiếp khởi xướng để giải bài toán thiếu hụt nhân sự chủ chốt.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Khoảng trống năng lực lớn nhất của đội ngũ quản lý cấp phòng tại đơn vị khi đó là gì?' },
-            { tag: 'Tôi hóa A', text: 'Khi một số Trưởng phòng ngại "mất người giỏi" lúc luân chuyển, trực tiếp bạn đã thuyết phục và thiết kế cơ chế ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Sau 12 tháng, năng lực kế cận và hiệu quả phối hợp liên phòng của đơn vị cải thiện đo lường được thế nào?' },
-            { tag: 'Bài học L', text: 'Kinh nghiệm đắt giá nhất của bạn khi triển khai phát triển đội ngũ ở tầm Ban Giám đốc là gì?' }
-          ]
-        },
-        {
-          id: 'LD02-LDCT-V4',
-          angle: 'V4 · Kiến tạo văn hóa công bằng & tạo động lực đa thế hệ',
-          lead: 'Bạn hãy trình bày cách bạn tạo động lực và xây dựng môi trường làm việc công bằng, minh bạch, gắn kết cho một tập thể đa thế hệ (cả cán bộ lâu năm lẫn nhân sự trẻ Gen Z) tại đơn vị.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Sự khác biệt về kỳ vọng và phong cách làm việc giữa các nhóm cán bộ tại đơn vị từng gây ra mâu thuẫn gì?' },
-            { tag: 'Tôi hóa A', text: 'Những chính sách ghi nhận, phản hồi minh bạch hoặc hình thức tạo động lực cụ thể nào do bạn dẫn dắt?' },
-            { tag: 'Kiểm chứng R', text: 'Kết quả khảo sát gắn kết nội bộ, tỷ lệ giữ chân nhân tài và năng suất lao động của đơn vị biến chuyển ra sao?' },
-            { tag: 'Bài học L', text: 'Vai trò "làm gương" của người đứng đầu đơn vị thể hiện rõ nhất ở những hành động cụ thể nào?' }
-          ]
-        }
+        q('LD02-LDCT-A', 'Góc A · Xây lớp lãnh đạo kế cận toàn đơn vị',
+          'Bạn hãy kể lại cách bạn nhận diện, bồi dưỡng và thử thách đội ngũ cán bộ kế cận trên quy mô toàn đơn vị để không bao giờ bị hụt hẫng nhân sự chủ chốt khi có biến động.',
+          'Bạn dùng hệ tiêu chí minh bạch nào để phát hiện nhân tài tiềm năng ở tất cả các phòng, tránh bỏ sót người trầm tính?',
+          'Bạn đã kết hợp những phương pháp phát triển đa dạng nào (luân chuyển, giao dự án liên phòng, mentoring)?',
+          'Trong 2–3 năm qua, bao nhiêu cán bộ từ lò đào tạo của bạn đã vào Top 500/Next Gen hoặc được bổ nhiệm thành công?',
+          'Phương pháp phát triển kế cận của đơn vị bạn có điểm gì đã chia sẻ cho đơn vị khác học hỏi?',
+          'Tư duy xây dựng hệ thống nhân tài dài hạn, đa dạng phương pháp, minh chứng bằng tỷ lệ bổ nhiệm kế cận thực tế.',
+          'Chỉ tập trung bồi dưỡng 1–2 người thân cận, chưa có cơ chế phát triển đồng đều toàn đơn vị.',
+          'Phó mặc công tác phát triển đội ngũ cho Phòng Nhân sự hoặc chỉ tuyển ngoài khi thiếu người.'),
+        q('LD02-LDCT-B', 'Góc B · Lăng kính Trao quyền từ góc nhìn Trưởng phòng (360°)',
+          'Nếu tôi hỏi các Trưởng phòng tại đơn vị bạn: "Lãnh đạo bạn trao quyền tới mức nào và kiểm soát rủi ro ra sao?", họ sẽ kể lại một quyết định ủy quyền cụ thể nào?',
+          'Vì sao bạn chọn trao mảng việc trọng yếu đó cho Trưởng phòng thay vì giữ quyền quyết định trực tiếp?',
+          'Bạn đã thiết lập ranh giới thẩm quyền và các chốt kiểm soát rủi ro (checkpoint) minh bạch như thế nào?',
+          'Kết quả kinh doanh/vận hành của mảng được trao quyền đó tăng trưởng thế nào và mức độ tự chủ của Trưởng phòng ra sao?',
+          'Làm sao bạn giúp các Trưởng phòng dám ra quyết định mà không bị tâm lý ỷ lại hay sợ sai?',
+          'Trao quyền thực chất dựa trên đánh giá đúng năng lực cán bộ, đi kèm chốt kiểm soát rủi ro rõ ràng.',
+          'Trao quyền nửa vời — giao việc nhưng mọi chi tiết nhỏ vẫn bắt trình ký lại.',
+          'Hoặc ôm đồm tập trung mọi quyền lực, hoặc buông lỏng phó mặc không kiểm soát rủi ro.'),
+        q('LD02-LDCT-C', 'Góc C · Xử lý khủng hoảng khi quản lý chủ chốt vấp lỗi',
+          'Bạn hãy chia sẻ một lần một quản lý cấp phòng chủ chốt dưới quyền bạn mắc sai lầm nghiêm trọng trong điều hành hoặc trao quyền; bạn đã vừa bảo vệ an toàn đơn vị vừa xử lý công tâm với cán bộ đó ra sao?',
+          'Tác động thực tế của sai lầm đó tới đơn vị và khách hàng lớn đến mức nào?',
+          'Trước cấp trên và tập thể, bạn đã nhận trách nhiệm người đứng đầu thế nào và xử lý với cán bộ đó ra sao?',
+          'Sau sự việc đó, cán bộ đó phục hồi niềm tin/năng lực ra sao và đơn vị có giữ được kỷ luật minh bạch không?',
+          'Bạn đã củng cố cơ chế giám sát phân quyền nào để sai sót tương tự không lặp lại?',
+          'Bản lĩnh nhận trách nhiệm của lãnh đạo cấp trung, xử lý công tâm có lý có tình, nâng cấp được hệ thống kiểm soát.',
+          'Xử lý quá nặng làm tê liệt sự chủ động của các Trưởng phòng khác, hoặc bao che làm mất công bằng.',
+          'Đẩy hết trách nhiệm xuống cấp dưới để tự bảo vệ mình (Cờ đỏ Văn hóa).'),
+        q('LD02-LDCT-D', 'Góc D · Thuyết phục Trưởng phòng "nhả người giỏi" khi luân chuyển',
+          'Bạn hãy trình bày một lần bạn muốn luân chuyển một cán bộ rất giỏi sang phòng/mảng khác để họ phát triển toàn diện hơn, nhưng Trưởng phòng hiện tại phản đối quyết liệt vì sợ hụt chỉ tiêu; bạn đã xử lý thế nào?',
+          'Nỗi lo thực tế của vị Trưởng phòng lúc đó là gì?',
+          'Bạn đã đối thoại và thiết kế phương án chuyển giao, bù đắp nhân sự thế nào để cả ba bên (đơn vị – Trưởng phòng – cán bộ) cùng thắng?',
+          'Sau 6–12 tháng luân chuyển, cán bộ đó và cả hai phòng liên quan đạt kết quả cụ thể ra sao?',
+          'Cách làm này đã thay đổi tư duy "giữ người cục bộ" tại đơn vị bạn như thế nào?',
+          'Tầm nhìn vì sự phát triển dài hạn của con người & Ngân hàng, biết hóa giải lợi ích cục bộ bằng giải pháp chuyển giao bài bản.',
+          'Dùng mệnh lệnh hành chính ép buộc gây bất mãn hoặc nhượng bộ hủy kế hoạch luân chuyển.',
+          'Chưa từng triển khai luân chuyển phát triển cán bộ tại đơn vị.'),
+        q('LD02-LDCT-E', 'Góc E · Gắn kết tập thể đa thế hệ & đa nhóm lợi ích',
+          'Bạn hãy chia sẻ một giai đoạn đơn vị có khoảng cách rõ rệt giữa nhóm cán bộ kỳ cựu và lớp nhân sự trẻ (hoặc giữa khối kinh doanh và khối hỗ trợ); bạn đã kiến tạo môi trường công bằng, gắn kết như thế nào?',
+          'Biểu hiện cụ thể của sự thiếu gắn kết hoặc khác biệt kỳ vọng tại đơn vị lúc đó là gì?',
+          'Bạn đã triển khai cơ chế đánh giá minh bạch, đa dạng hình thức tạo động lực và cầu nối đối thoại nào?',
+          'Chỉ số hài lòng nội bộ, tỷ lệ nghỉ việc nhân sự giỏi và hiệu suất chung của đơn vị thay đổi ra sao?',
+          'Với vai trò Giám đốc tương lai, bạn coi điều gì là cốt lõi để giữ môi trường công bằng, minh bạch?',
+          'Thấu hiểu đa chiều, xây cơ chế công bằng minh bạch kết hợp văn hóa tôn trọng, giảm hẳn khoảng cách thế hệ.',
+          'Chủ yếu hô hào đoàn kết trong các buổi họp tổng kết, thiếu cơ chế cụ thể.',
+          'Thiên vị một nhóm hoặc phớt lờ xung đột ngầm trong đơn vị.'),
+        q('LD02-LDCT-F', 'Góc F · Di sản "Lãnh đạo tạo ra Lãnh đạo"',
+          'Bạn hãy kể lại một câu chuyện phát triển con người mà bạn tự hào nhất trong sự nghiệp quản lý — người từng trưởng thành dưới sự dẫn dắt của bạn và nay đang tiếp tục truyền lửa, phát triển thế hệ kế tiếp.',
+          'Điểm xuất phát của người đó khi mới làm việc cùng bạn như thế nào?',
+          'Khoảnh khắc bước ngoặt nào bạn đã tin tưởng trao cơ hội hoặc góp ý thẳng thắn làm thay đổi sự nghiệp họ?',
+          'Thành tựu họ tạo ra cho VietinBank hôm nay là gì và văn hóa coaching đó lan tỏa trong đơn vị bạn ra sao?',
+          'Bạn muốn xây dựng dấu ấn con người như thế nào nếu được giao trọng trách Giám đốc đơn vị?',
+          'Minh chứng sống động về năng lực kiến tạo lãnh đạo và lan tỏa văn hóa phát triển con người cấp hệ thống (Điểm 5).',
+          'Câu chuyện còn mang tính cảm xúc chung chung, thiếu hành động phát triển cụ thể của bản thân.',
+          'Không nêu được nhân sự nổi bật nào trưởng thành dưới sự dẫn dắt của mình.')
       ]
     },
 
     'LD-03': {
       NV: [
-        {
-          id: 'LD03-NV-V1',
-          angle: 'V1 · Phát hiện điểm nghẽn & đề xuất cải tiến quy trình',
-          lead: 'Bạn hãy kể lại một điểm nghẽn hoặc thao tác rườm rà trong công việc hằng ngày mà bạn chủ động phát hiện, đề xuất cách làm mới và thuyết phục triển khai thành công.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Vì sao nhiều người quen làm theo lối cũ mà bạn lại nhận ra đó là điểm nghẽn cần tháo gỡ?' },
-            { tag: 'Tôi hóa A', text: 'Trước khi trình quản lý, bạn đã tự thử nghiệm hoặc chuẩn bị số liệu chứng minh tính khả thi ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Giải pháp của bạn giúp rút ngắn chính xác bao nhiêu thời gian, chi phí hoặc sai sót nghiệp vụ?' },
-            { tag: 'Bài học L', text: 'Điều gì khiến ý tưởng của bạn đi được từ "trên giấy" vào thực tế vận hành?' }
-          ]
-        },
-        {
-          id: 'LD03-NV-V2',
-          angle: 'V2 · Thuyết phục triển khai ý tưởng khi gặp hoài nghi',
-          lead: 'Bạn hãy chia sẻ một lần bạn đưa ra một sáng kiến hoặc cách tiếp cận khách hàng mới nhưng ban đầu vấp phải sự hoài nghi từ đồng nghiệp hoặc cấp trên; bạn đã chứng minh và vượt qua rào cản đó ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Lý do phản đối xác đáng nhất của mọi người lúc đó là gì và bạn đã lắng nghe họ thế nào?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã điều chỉnh ý tưởng hoặc đề xuất thí điểm phạm vi nhỏ (pilot) như thế nào để giảm lo ngại?' },
-            { tag: 'Kiểm chứng R', text: 'Kết quả thí điểm cụ thể là gì và sau đó mọi người đón nhận giải pháp đó ra sao?' },
-            { tag: 'Phản chứng L', text: 'Góc nhìn phản biện của người khác đã giúp ý tưởng của bạn hoàn thiện hơn ở điểm nào?' }
-          ]
-        },
-        {
-          id: 'LD03-NV-V3',
-          angle: 'V3 · Sáng tạo giải pháp nâng cao trải nghiệm khách hàng',
-          lead: 'Bạn hãy trình bày một trường hợp cụ thể khi bạn nhận ra một "nỗi đau" (pain point) của khách hàng mà sản phẩm/quy trình cũ chưa giải quyết tốt, và bạn đã sáng tạo cách làm mới mang lại giá trị rõ rệt.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Bạn đã lắng nghe hay quan sát hành vi khách hàng thế nào để phát hiện vấn đề mà họ ít nói thẳng?' },
-            { tag: 'Tôi hóa A', text: 'Chính xác bạn đã thiết kế và triển khai thay đổi nào trong phạm vi thẩm quyền để phục vụ khách hàng tốt hơn?' },
-            { tag: 'Kiểm chứng R', text: 'Phản hồi của khách hàng và tỷ lệ sử dụng dịch vụ/quay lại thay đổi cụ thể ra sao?' },
-            { tag: 'Bài học L', text: 'Nếu lên vị trí Phó phòng, bạn sẽ nhân rộng sáng kiến này cho cả nhóm như thế nào?' }
-          ]
-        },
-        {
-          id: 'LD03-NV-V4',
-          angle: 'V4 · Học hỏi từ một thử nghiệm cải tiến chưa thành công',
-          lead: 'Bạn hãy kể lại một lần bạn mạnh dạn thử nghiệm một cách làm mới nhưng kết quả ban đầu không như kỳ vọng; bạn đã xử lý, rút bài học và cải tiến lại như thế nào?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Kỳ vọng ban đầu của bạn là gì và dấu hiệu nào cho thấy thử nghiệm đang đi chệch hướng?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã dừng/điều chỉnh kịp thời thế nào để không ảnh hưởng đến công việc chung và khách hàng?' },
-            { tag: 'Kiểm chứng R', text: 'Phiên bản cải tiến lần hai (hoặc cách làm thay thế) đã mang lại kết quả thực tế gì?' },
-            { tag: 'Bài học L', text: 'Thất bại nhỏ đó dạy bạn nguyên tắc gì về quản trị rủi ro khi đổi mới?' }
-          ]
-        }
+        q('LD03-NV-A', 'Góc A · Phá vỡ thói quen "xưa nay vẫn làm thế"',
+          'Bạn hãy kể lại một thao tác rườm rà hoặc quy trình mất nhiều thời gian trong công việc hàng ngày mà mọi người đều quen chịu đựng, nhưng bạn đã chủ động nghĩ ra cách làm mới gọn hơn và đưa vào thực tế.',
+          'Điều gì khiến bạn dừng lại đặt câu hỏi "tại sao mình phải làm bước này mãi thế"?',
+          'Bạn đã tự thiết kế, kiểm chứng tính an toàn và trình bày giải pháp đó lên quản lý như thế nào?',
+          'Cách làm mới giúp tiết kiệm chính xác bao nhiêu phút/hồ sơ hoặc bao nhiêu giờ công mỗi tuần?',
+          'Giải pháp đó hiện có đang được các đồng nghiệp khác trong phòng dùng hàng ngày không?',
+          'Nhạy bén nhận diện điểm nghẽn thật, tự kiểm chứng khả thi trước khi đề xuất và đo được hiệu quả tiết kiệm rõ.',
+          'Chỉ mới dừng ở việc phát hiện bất cập và phàn nàn, chưa có giải pháp cụ thể khả thi.',
+          'Làm việc rập khuôn theo thói quen cũ, ngại đụng chạm thay đổi.'),
+        q('LD03-NV-B', 'Góc B · Lăng kính Khách hàng (Outside-In)',
+          'Bạn hãy chia sẻ một lần bạn để ý thấy khách hàng phải chờ đợi hoặc làm thủ tục khá bất tiện, từ đó bạn sáng tạo ra một cải tiến nhỏ nhưng khiến khách hàng bất ngờ và hài lòng hẳn.',
+          'Cụ thể khách hàng đã gặp phiền toái ở bước nào trong quá trình giao dịch với phòng bạn?',
+          'Bạn đã điều chỉnh cách chuẩn bị hồ sơ, hướng dẫn hay phối hợp nội bộ ra sao (vẫn đúng 100% quy định)?',
+          'Phản hồi của khách hàng và tỷ lệ giao dịch/bán chéo của bạn sau cải tiến đó thay đổi thế nào?',
+          'Bạn có chia sẻ mẹo phục vụ khách hàng đó cho các đồng nghiệp cùng quầy/phòng áp dụng không?',
+          'Lấy khách hàng làm trung tâm, sáng tạo giải pháp thiết thực trong khuôn khổ tuân thủ, đo được tác động thực.',
+          'Hành động mang tính chăm sóc tự phát một lần, chưa thành cách làm có thể lặp lại.',
+          'Đổ lỗi cho quy trình ngân hàng cứng nhắc nên khách hàng phải chịu chờ.'),
+        q('LD03-NV-C', 'Góc C · Khi ý tưởng mới bị nghi ngại ngay từ đầu',
+          'Bạn hãy trình bày một lần bạn đề xuất một sáng kiến rất tâm huyết nhưng ban đầu bị đồng nghiệp hoặc sếp gạt đi vì ngại rủi ro hoặc ngại thay đổi; bạn đã thuyết phục bằng cách nào?',
+          'Lý do phản đối xác đáng nhất của mọi người lúc đó là gì?',
+          'Thay vì tranh cãi lý thuyết, bạn đã chọn làm thử nghiệm nhỏ (pilot) hay thu thập bằng chứng gì để chứng minh?',
+          'Kết quả thử nghiệm ra sao và cuối cùng giải pháp có được chấp nhận áp dụng rộng rãi không?',
+          'Những ý kiến phản biện lúc đầu đã giúp bạn hoàn thiện ý tưởng tốt hơn ở điểm nào?',
+          'Kiên trì văn minh, lắng nghe phản biện để sửa lỗ hổng, chứng minh bằng kết quả thử nghiệm thực tế.',
+          'Dễ nản chí bỏ cuộc ngay khi bị góp ý hoặc tranh cãi cảm tính không có số liệu.',
+          'Bất mãn, chỉ trích sếp/đồng nghiệp bảo thủ thay vì tìm cách chứng minh thuyết phục.'),
+        q('LD03-NV-D', 'Góc D · Một thử nghiệm cải tiến chưa như kỳ vọng',
+          'Bạn hãy kể lại một lần bạn mạnh dạn thử một cách làm mới (trong bán hàng, chăm sóc KH hoặc xử lý nghiệp vụ) nhưng kết quả không được như mong đợi; bạn đã xử lý và biến nó thành cải tiến lần hai ra sao?',
+          'Bạn kỳ vọng kết quả gì và dấu hiệu nào cho thấy thử nghiệm lần đầu chưa ổn?',
+          'Bạn đã kịp thời khoanh vùng để không ảnh hưởng khách hàng/tiến độ và sửa lại điểm nào ở lần thử thứ hai?',
+          'Phiên bản điều chỉnh sau đó mang lại kết quả cụ thể gì?',
+          'Thử nghiệm đó dạy bạn điều gì về cách đánh giá rủi ro trước khi đổi mới?',
+          'Dám thử nghiệm có kiểm soát, trung thực rút kinh nghiệm nhanh và cải tiến được phiên bản tốt hơn.',
+          'Sợ sai nên chưa từng thử cách làm mới nào ngoài lối mòn.',
+          'Thử nghiệm thiếu kiểm soát gây lỗi nghiêm trọng rồi giấu đi hoặc đổ lỗi.'),
+        q('LD03-NV-E', 'Góc E · Tìm lời giải mới khi thiếu công cụ',
+          'Bạn hãy chia sẻ một bài toán công việc từng khiến cả nhóm rất đau đầu vì không có phần mềm chuyên dụng hay ngân sách riêng, nhưng bạn đã tận dụng công cụ sẵn có để sáng tạo lời giải hiệu quả.',
+          'Bài toán đó trước kia tiêu tốn bao nhiêu công sức của bạn và đồng nghiệp?',
+          'Bạn đã kết hợp những công cụ sẵn có nào (Excel, Power BI, mẫu biểu số...) để giải quyết nút thắt?',
+          'Hiệu suất và độ chính xác sau khi áp dụng lời giải của bạn tăng lên bao nhiêu %?',
+          'Nếu lên Phó phòng, bạn sẽ khuyến khích anh em tư duy "tự tìm lời giải" thay vì chờ cấp trên như thế nào?',
+          'Tư duy linh hoạt giải quyết vấn đề, biến công cụ sẵn có thành sáng kiến giá trị đo lường được.',
+          'Giải pháp chỉ tạm bợ cho riêng mình, khó chuyển giao cho người khác dùng.',
+          'Chờ đợi CNTT hoặc cấp trên cung cấp giải pháp mới chịu cải thiện.'),
+        q('LD03-NV-F', 'Góc F · Sáng kiến nhỏ có sức lan tỏa lớn',
+          'Bạn hãy kể lại một sáng kiến cải tiến của bạn đã vượt ra khỏi bàn làm việc cá nhân, được Trưởng phòng ghi nhận và chia sẻ để nhiều người trong đơn vị cùng áp dụng.',
+          'Ý tưởng đó giải quyết nỗi đau chung nào của nhiều cán bộ trong đơn vị?',
+          'Bạn đã chuẩn hóa hướng dẫn và hỗ trợ đồng nghiệp áp dụng trong những tuần đầu như thế nào?',
+          'Tác động tổng hợp cho cả phòng/đơn vị đo được cụ thể là gì?',
+          'Cảm giác của bạn khi thấy sáng kiến của mình tạo giá trị cho tập thể và bạn đang ấp ủ cải tiến tiếp theo nào?',
+          'Sáng kiến có tính hệ thống cao, tạo giá trị vượt phạm vi cá nhân và có bằng chứng chia sẻ lan tỏa (tiệm cận Điểm 4–5).',
+          'Ý tưởng hay nhưng mới áp dụng lẻ tẻ, chưa đo được tác động tập thể.',
+          'Chưa có sáng kiến nào mang lại cải thiện đo lường được trong 2 năm gần đây.')
       ],
       QL: [
-        {
-          id: 'LD03-QL-V1',
-          angle: 'V1 · Bảo trợ sáng kiến của nhân viên tại phòng',
-          lead: 'Bạn hãy kể lại một sáng kiến cải tiến xuất phát từ ý tưởng của cán bộ trong phòng mà bạn đã đánh giá, đồng hành tháo gỡ rào cản, bảo trợ triển khai và ghi nhận xứng đáng.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Sáng kiến đó giải quyết điểm nghẽn gốc rễ nào của phòng và vì sao bạn chọn bảo trợ nó?' },
-            { tag: 'Tôi hóa A', text: 'Chính xác bạn đã hỗ trợ nguồn lực, kết nối các phòng khác và đứng ra bảo vệ nhân viên thử nghiệm ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Tác động định lượng sau 3–6 tháng vận hành là gì? Bạn đã ghi nhận công sức nhân viên bằng cách nào?' },
-            { tag: 'Bài học L', text: 'Sau sự việc đó, số lượng ý tưởng mới nhân viên gửi về cho bạn thay đổi như thế nào?' }
-          ]
-        },
-        {
-          id: 'LD03-QL-V2',
-          angle: 'V2 · Xây dựng môi trường an toàn tâm lý không phán xét',
-          lead: 'Bạn hãy chia sẻ một tình huống khi nhân viên trong phòng đề xuất một ý tưởng táo bạo nhưng còn nhiều lỗ hổng hoặc thử nghiệm bị thất bại; bạn đã phản ứng và xây dựng môi trường an toàn tâm lý thế nào?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Ý tưởng đó có điểm yếu gì và thái độ của các thành viên khác trong phòng lúc đó ra sao?' },
-            { tag: 'Tôi hóa – Nguyên văn', text: 'Bạn đã trao đổi nguyên văn thế nào để chỉ ra điểm cần sửa mà vẫn giữ lửa sáng tạo cho nhân viên?' },
-            { tag: 'Kiểm chứng R', text: 'Nhân sự đó sau này có tiếp tục đóng góp sáng kiến khả thi hơn không? Hãy kể 1 minh chứng cụ thể.' },
-            { tag: 'Văn hóa L', text: 'Bạn áp dụng nguyên tắc gì trong các cuộc họp phòng để khuyến khích phản biện xây dựng?' }
-          ]
-        },
-        {
-          id: 'LD03-QL-V3',
-          angle: 'V3 · Tái thiết kế quy trình xóa nút thắt hiệu suất phòng',
-          lead: 'Bạn hãy trình bày một đợt cải tiến toàn diện cách làm việc hoặc quy trình nghiệp vụ trong phòng do bạn chủ trì nhằm tháo gỡ điểm nghẽn kéo dài và nâng bật năng suất đội ngũ.',
-          probes: [
-            { tag: 'Phễu – Gốc rễ', text: 'Bạn và đội ngũ đã phân tích quy trình cũ thế nào để xác định đúng nút thắt cốt lõi?' },
-            { tag: 'Tôi hóa A', text: 'Khi vấp phải sức ì thói quen của nhân sự lâu năm, trực tiếp bạn đã dẫn dắt họ chuyển đổi ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Năng suất lao động, thời gian xử lý hồ sơ hoặc chi phí phòng thay đổi chính xác bao nhiêu %?' },
-            { tag: 'Lan tỏa L', text: 'Sáng kiến đó đã được bạn đề xuất lên Ban Giám đốc để áp dụng cho các phòng khác chưa?' }
-          ]
-        },
-        {
-          id: 'LD03-QL-V4',
-          angle: 'V4 · Đề xuất giải pháp mới vượt rào cản liên phòng',
-          lead: 'Bạn hãy kể lại một lần điểm nghẽn của phòng liên quan trực tiếp đến quy trình phối hợp với phòng/bộ phận khác; bạn đã chủ động đề xuất giải pháp mới và thuyết phục các bên cùng đổi mới ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Nút thắt phối hợp đó đã gây ảnh hưởng thế nào đến khách hàng và KPI của cả hai bên?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã chuẩn bị giải pháp "cùng thắng" (win-win) gì để phòng bạn đồng thuận thay đổi cách làm?' },
-            { tag: 'Kiểm chứng R', text: 'Thời gian phối hợp và mức độ hài lòng nội bộ/khách hàng cải thiện đo được cụ thể ra sao?' },
-            { tag: 'Bài học L', text: 'Bài học lớn nhất của bạn khi thúc đẩy đổi mới vượt ra ngoài ranh giới phòng mình là gì?' }
-          ]
-        }
+        q('LD03-QL-A', 'Góc A · Bảo trợ một sáng kiến từ nhân viên cấp dưới',
+          'Bạn hãy kể lại một sáng kiến hay do chính nhân viên trong phòng bạn đề xuất; từ lúc nó còn là ý tưởng thô sơ đến khi chạy thành công và mang lại kết quả thật, bạn đã bảo trợ và đồng hành thế nào?',
+          'Điểm nghẽn gốc rễ nào của phòng được sáng kiến đó chạm trúng?',
+          'Chính xác bạn đã giúp nhân viên chỉnh sửa, kết nối phòng ban liên quan, chịu trách nhiệm bảo trợ và ghi nhận họ ra sao?',
+          'Sau 3–6 tháng vận hành, sáng kiến mang lại con số hiệu quả cụ thể gì và bạn đã tôn vinh người đề xuất thế nào?',
+          'Sáng kiến đó đã được bạn đề xuất nhân rộng lên cấp Chi nhánh/Khối chưa?',
+          'Biết khơi gợi và nâng tầm ý tưởng của nhân viên, đứng ra bảo trợ tháo rào cản và ghi nhận công bằng (không nhận vơ).',
+          'Ủng hộ miệng nhưng để nhân viên tự bơi qua các rào cản quy trình.',
+          'Nhận vơ công lao của nhân viên hoặc gạt bỏ ý tưởng vì ngại phiền phức.'),
+        q('LD03-QL-B', 'Góc B · Lăng kính Nhân viên khi ý tưởng bị "fail" (360°)',
+          'Bạn hãy chia sẻ một lần một nhân viên trong phòng đề xuất ý tưởng khá táo bạo nhưng khi thử nghiệm nhỏ lại không hiệu quả hoặc còn nhiều lỗ hổng; phản ứng thực tế của bạn lúc đó thế nào để họ không bị "tắt lửa"?',
+          'Ý tưởng đó có điểm hay nào và lỗ hổng thực tế nằm ở đâu?',
+          'Chính xác bạn đã nói câu gì trong buổi đánh giá thử nghiệm để tách bạch "thử nghiệm chưa đạt" khỏi "chê bai cá nhân"?',
+          'Nhân viên đó sau này có tiếp tục mạnh dạn đề xuất sáng kiến tốt hơn không? Hãy nêu 1 ví dụ.',
+          'Bạn xây dựng quy tắc gì trong phòng để mọi người dám phản biện cả ý kiến của chính sếp?',
+          'Tạo được môi trường an toàn tâm lý rõ nét (không phán xét, khuyến khích phản biện), giúp nhân viên tiếp tục sáng tạo.',
+          'Chê trách công khai khiến nhân viên rụt rè, không ai dám nêu ý tưởng mới nữa.',
+          'Dập tắt ý kiến trái chiều ("tôi làm lâu hơn bạn, cứ làm theo cách cũ đi") — Cờ đỏ Văn hóa.'),
+        q('LD03-QL-C', 'Góc C · Xóa bỏ một nút thắt liên phòng kéo dài',
+          'Bạn hãy trình bày một lần quy trình công việc của phòng bị tắc nghẽn kinh niên vì phụ thuộc vào phòng/bộ phận khác; bạn đã chủ động thiết kế giải pháp đổi mới và thuyết phục hai bên cùng thay đổi ra sao?',
+          'Điểm tắc đó trước đây gây chậm trễ cho khách hàng và lãng phí bao nhiêu công sức của hai phòng?',
+          'Bạn đã đặt mình vào nỗi lo của phòng đối tác thế nào để đưa ra giải pháp đôi bên cùng lợi?',
+          'Sau khi áp dụng cách làm mới, thời gian xử lý và tỷ lệ hồ sơ trả lại thay đổi chính xác bao nhiêu %?',
+          'Giải pháp phối hợp đó đã được chuẩn hóa thành quy trình chung của đơn vị chưa?',
+          'Không đổ lỗi liên phòng, chủ động thiết kế giải pháp win-win, tháo gỡ dứt điểm nút thắt có số liệu kiểm chứng.',
+          'Chỉ gửi văn bản kiến nghị lên trên rồi chờ đợi, không chủ động ngồi lại tìm giải pháp.',
+          'Đùn đẩy trách nhiệm, tạo đối đầu cục bộ giữa các phòng ban.'),
+        q('LD03-QL-D', 'Góc D · Đập bỏ cách làm cũ do chính mình từng xây',
+          'Bạn hãy kể lại một lần một quy trình hoặc cách làm việc cũ do chính bạn từng rất tâm đắc không còn phù hợp với bối cảnh mới; bạn đã tự nhìn ra hạn chế và dẫn dắt phòng đổi mới lại thế nào?',
+          'Dấu hiệu thực tế nào (từ khách hàng, dữ liệu hay góp ý của cấp dưới) cho thấy cách làm cũ đã lỗi thời?',
+          'Bạn đã cởi mở tiếp nhận phản biện và dẫn dắt đội ngũ chuyển sang cách làm mới ra sao?',
+          'Kết quả hiệu suất hoặc trải nghiệm khách hàng sau khi thay đổi tăng trưởng bao nhiêu %?',
+          'Điều gì giúp người quản lý tránh rơi vào cái bẫy bảo thủ với thành công quá khứ của chính mình?',
+          'Tư duy cầu thị, dám tự phủ định cách làm cũ khi bối cảnh đổi thay, làm gương cho văn hóa cải tiến liên tục.',
+          'Khó chấp nhận góp ý trái chiều, phải đợi kết quả sụt giảm rõ mới miễn cưỡng thay đổi.',
+          'Bảo thủ giữ nguyên cách làm cũ dù nhân viên và khách hàng nhiều lần phản ánh bất cập.'),
+        q('LD03-QL-E', 'Góc E · Khởi động phong trào sáng kiến trong tập thể ngại thay đổi',
+          'Bạn hãy chia sẻ cách bạn khơi dậy tinh thần cải tiến trong một phòng vốn quen làm việc ổn định, an toàn và rất ít khi có ai đề xuất ý tưởng mới.',
+          'Rào cản tâm lý lớn nhất khiến anh em trong phòng ngại đưa ra ý tưởng mới là gì?',
+          'Bạn đã khởi xướng hoạt động, cuộc thi nhỏ hay cơ chế ghi nhận cụ thể nào để phá băng?',
+          'Sau 6–12 tháng, số lượng sáng kiến thực tế được triển khai và giá trị mang lại cho phòng là bao nhiêu?',
+          'Có sáng kiến nào từ phòng bạn được đơn vị bạn sang học hỏi áp dụng không?',
+          'Có chương trình thúc đẩy bài bản, phá được sức ì tập thể, biến phong trào thành kết quả kinh tế/năng suất thực.',
+          'Chỉ nhắc nhở chung chung trong cuộc họp giao ban nên không tạo ra thay đổi rõ.',
+          'Chấp nhận sức ì của phòng ("đặc thù phòng nghiệp vụ này khó sáng tạo lắm").'),
+        q('LD03-QL-F', 'Góc F · Sáng kiến nâng tầm chất lượng cho cả đơn vị',
+          'Bạn hãy kể lại một sáng kiến đột phá nhất mà phòng bạn triển khai thành công không chỉ giải quyết bài toán của phòng mà còn lan tỏa sang các phòng khác hoặc toàn Chi nhánh/Khối.',
+          'Vì sao giải pháp của phòng bạn lại có sức thuyết phục để các phòng khác muốn dùng theo?',
+          'Bạn đã hệ thống hóa quy trình, tài liệu hóa và trực tiếp hỗ trợ đơn vị khác triển khai ra sao?',
+          'Giá trị định lượng tổng hợp mang lại cho đơn vị là gì?',
+          'Nếu lên vị trí cao hơn 01 bậc, bạn sẽ nhân rộng văn hóa đổi mới này ở quy mô rộng hơn như thế nào?',
+          'Sáng kiến tạo đột phá rõ cho đơn vị và có bằng chứng cụ thể chia sẻ cho đơn vị khác cùng thực hiện (Điểm 5).',
+          'Có hiệu quả tốt trong nội bộ phòng nhưng chưa nghĩ tới việc chuẩn hóa chia sẻ rộng hơn.',
+          'Ý tưởng dừng ở mức cải tiến nhỏ lẻ, tác động không đáng kể.')
       ],
       LDCT: [
-        {
-          id: 'LD03-LDCT-V1',
-          angle: 'V1 · Bảo trợ sáng kiến đột phá & nhân rộng toàn hệ thống',
-          lead: 'Bạn hãy trình bày một sáng kiến mang lại giá trị lớn cho đơn vị hoặc Ngân hàng mà bạn đã thẩm định tác động, trực tiếp bảo trợ triển khai và thúc đẩy nhân rộng.',
-          probes: [
-            { tag: 'Phễu – Thẩm định', text: 'Bạn dùng bộ tiêu chí nào (ROI, rủi ro, trải nghiệm KH, khả năng mở rộng) để chọn bảo trợ sáng kiến này?' },
-            { tag: 'Tôi hóa – Tháo gỡ', text: 'Khi sáng kiến chạm rào cản từ quy định cũ hoặc đơn vị phối hợp, trực tiếp bạn đã đứng ra tháo gỡ gì?' },
-            { tag: 'Kiểm chứng R', text: 'Giá trị định lượng mang lại cho đơn vị sau 6–12 tháng là gì? Sáng kiến đã lan tỏa tới những đơn vị nào?' },
-            { tag: 'Bài học L', text: 'Điều gì quyết định một sáng kiến cấp đơn vị có thể nâng tầm thành chuẩn mực cấp Ngân hàng?' }
-          ]
-        },
-        {
-          id: 'LD03-LDCT-V2',
-          angle: 'V2 · Thiết lập cơ chế & môi trường sáng tạo an toàn tại đơn vị',
-          lead: 'Bạn hãy chia sẻ cách bạn kiến tạo hệ thống cơ chế, chính sách (ghi nhận, khuyến khích phản biện, bảo mật thông tin, chấp nhận thử nghiệm có kiểm soát) để thúc đẩy phong trào đổi mới sáng tạo thực chất tại đơn vị.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Rào cản văn hóa lớn nhất khiến cán bộ tại đơn vị trước đây ngại đề xuất cái mới là gì?' },
-            { tag: 'Tôi hóa A', text: 'Những cơ chế cụ thể nào trong thẩm quyền đơn vị do bạn ban hành và trực tiếp làm gương thực thi?' },
-            { tag: 'Kiểm chứng R', text: 'Số lượng sáng kiến thực tế được triển khai thành công và giá trị kinh tế tạo ra tăng bao nhiêu % qua các năm?' },
-            { tag: 'Phản chứng L', text: 'Làm sao bạn tránh tình trạng "đổi mới hình thức / chạy theo số lượng ý tưởng" mà không ra hiệu quả thật?' }
-          ]
-        },
-        {
-          id: 'LD03-LDCT-V3',
-          angle: 'V3 · Dẫn dắt đổi mới mô hình kinh doanh / phục vụ khách hàng',
-          lead: 'Bạn hãy kể lại một lần bạn chủ động thay đổi mô hình tiếp cận khách hàng hoặc cách tổ chức vận hành truyền thống tại đơn vị để tạo lợi thế cạnh tranh vượt trội trên địa bàn.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Tín hiệu cạnh tranh nào cho thấy mô hình cũ của đơn vị đã chạm trần và buộc phải làm mới?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã thiết kế mô hình mới, tổ chức thí điểm và thuyết phục Ban Giám đốc/các Trưởng phòng đồng hành ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Thị phần, số lượng khách hàng mới hoặc doanh thu từ mô hình mới tăng trưởng cụ thể bao nhiêu?' },
-            { tag: 'Bài học L', text: 'Bạn kiểm soát sự ổn định vận hành song song với việc thử nghiệm cái mới bằng nguyên tắc nào?' }
-          ]
-        },
-        {
-          id: 'LD03-LDCT-V4',
-          angle: 'V4 · Quyết định dừng một sáng kiến không hiệu quả',
-          lead: 'Bạn hãy trình bày một trường hợp bạn từng bảo trợ một ý tưởng đổi mới nhưng trong quá trình triển khai phát hiện không mang lại giá trị kỳ vọng hoặc tiềm ẩn rủi ro; bạn đã quyết định và xử lý với đội ngũ ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Chỉ số đo lường nào cho thấy cần phải dừng hoặc xoay trục sáng kiến đó thay vì tiếp tục đổ nguồn lực?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã truyền thông quyết định dừng dự án thế nào để nhóm triển khai không bị quy lỗi hay mất động lực đổi mới?' },
-            { tag: 'Kiểm chứng R', text: 'Việc quyết đoán dừng sớm giúp đơn vị tiết kiệm bao nhiêu nguồn lực và chuyển hướng sang giải pháp nào?' },
-            { tag: 'Bài học L', text: 'Bạn đã cập nhật quy trình thẩm định sáng kiến của đơn vị ra sao sau trải nghiệm này?' }
-          ]
-        }
+        q('LD03-LDCT-A', 'Góc A · Bảo trợ sáng kiến tạo bước nhảy vọt cho đơn vị',
+          'Bạn hãy kể lại một sáng kiến đột phá tại đơn vị mà bạn trực tiếp thẩm định tác động, đứng ra bảo trợ nguồn lực và tháo gỡ rào cản để nó đi tới thành công rực rỡ.',
+          'Giữa nhiều ý tưởng khác nhau, bạn dùng bộ tiêu chí nào để quyết định đặt cược bảo trợ sáng kiến này?',
+          'Rào cản khó nhất về cơ chế, phối hợp hoặc ngân sách mà đích thân bạn phải đứng ra giải quyết là gì?',
+          'Giá trị định lượng (doanh thu, chi phí, NPS, tốc độ phục vụ) mang lại cho đơn vị sau 6–12 tháng là bao nhiêu?',
+          'Sáng kiến đó đã được chia sẻ và nhân rộng sang các đơn vị khác trong hệ thống VietinBank như thế nào?',
+          'Khả năng thẩm định giá trị sắc bén, dám đứng mũi chịu sào bảo trợ triển khai, tạo kết quả vượt trội & lan tỏa hệ thống.',
+          'Chỉ duyệt chủ trương trên giấy, ít theo sát tháo gỡ rào cản khi triển khai thực tế.',
+          'Ngại trách nhiệm khi gặp đề xuất mới chưa có tiền lệ nên thường trả lời "chờ hướng dẫn của TSC".'),
+        q('LD03-LDCT-B', 'Góc B · Lăng kính Đội ngũ về cơ chế khuyến khích đổi mới (360°)',
+          'Nếu tôi hỏi các cán bộ trẻ và Trưởng phòng tại đơn vị bạn rằng: "Ở đơn vị này, người dám đề xuất cái mới và phản biện thẳng thắn có thực sự được bảo vệ và ghi nhận không?", họ sẽ dẫn chứng cơ chế cụ thể nào do bạn xây dựng?',
+          'Trước đây rào cản văn hóa nào khiến cán bộ tại đơn vị ngại lên tiếng phản biện hoặc gửi sáng kiến?',
+          'Bạn đã ban hành cơ chế ghi nhận, bảo mật ý tưởng và khen thưởng cụ thể nào trong phạm vi đơn vị?',
+          'Tỷ lệ cán bộ tham gia đóng góp sáng kiến và số sáng kiến đi vào vận hành tăng bao nhiêu % qua các năm?',
+          'Làm sao bạn ngăn chặn bệnh "sáng kiến hình thức" chỉ để lấy điểm thi đua?',
+          'Kiến tạo được hệ sinh thái an toàn tâm lý & cơ chế khuyến khích đổi mới thực chất, minh bạch, có số liệu kiểm chứng.',
+          'Có phát động phong trào nhưng cơ chế ghi nhận chưa rõ ràng, sáng kiến gửi lên hay bị rơi vào im lặng.',
+          'Tạo không khí sợ sai, hay quy trách nhiệm khi thử nghiệm chưa hoàn hảo.'),
+        q('LD03-LDCT-C', 'Góc C · Đổi mới mô hình kinh doanh trước đối thủ cạnh tranh',
+          'Bạn hãy trình bày một lần đối thủ trên địa bàn tung ra cách làm mới hút khách hàng rất nhanh, buộc bạn phải dẫn dắt đơn vị đổi mới hẳn mô hình tiếp cận khách hàng hoặc tổ chức vận hành để lấy lại lợi thế.',
+          'Bạn phát hiện ra điểm mạnh của đối thủ và điểm nghẽn mô hình cũ của đơn vị mình ở đâu?',
+          'Mô hình phục vụ/kinh doanh mới do bạn thiết kế có điểm khác biệt đột phá nào và bạn triển khai thí điểm ra sao?',
+          'Thị phần, số lượng khách hàng mới và tăng trưởng thu nhập của đơn vị bứt phá cụ thể bao nhiêu?',
+          'Mô hình cạnh tranh mới này có được chia sẻ cho các Chi nhánh cùng khu vực học hỏi không?',
+          'Nhạy bén thị trường, dám thay đổi mô hình cũ bài bản, tạo lợi thế cạnh tranh đo được bằng thị phần và doanh thu.',
+          'Chỉ đối phó bằng giảm giá/lãi suất ngắn hạn thay vì đổi mới mô hình giá trị.',
+          'Phản ứng chậm chạp, chấp nhận mất thị phần đổ lỗi cho cơ chế sản phẩm chung.'),
+        q('LD03-LDCT-D', 'Góc D · Bản lĩnh dừng một sáng kiến không hiệu quả',
+          'Bạn hãy chia sẻ một lần bạn từng bảo trợ một sáng kiến đầy kỳ vọng tại đơn vị nhưng sau giai đoạn thí điểm thấy không đạt hiệu quả hoặc tiềm ẩn rủi ro; bạn đã quyết định dừng/xoay trục ra sao?',
+          'Con số đo lường nào thuyết phục bạn phải dừng dự án đó thay vì tiếp tục rót thêm nguồn lực?',
+          'Bạn đã trao đổi với nhóm tác giả sáng kiến như thế nào để họ ghi nhận bài học mà không bị tổn thương hay sợ đổi mới?',
+          'Việc quyết đoán dừng đúng lúc đã tiết kiệm nguồn lực thế nào và giúp đơn vị chuyển sang phương án nào hiệu quả hơn?',
+          'Tiêu chí "thử nhanh – sai nhỏ – sửa nhanh" được bạn áp dụng thế nào trong điều hành đơn vị?',
+          'Tư duy quản trị sáng kiến khoa học, biết cắt lỗ đúng lúc dựa trên dữ liệu mà vẫn bảo vệ trọn vẹn văn hóa sáng tạo.',
+          'Ngại thừa nhận thử nghiệm không thành công nên kéo dài lãng phí nguồn lực.',
+          'Quy kết trách nhiệm nặng nề lên nhóm đề xuất khiến cả đơn vị đóng băng sáng tạo.'),
+        q('LD03-LDCT-E', 'Góc E · Phối hợp liên khối / Nhà máy số để hiện thực hóa ý tưởng lớn',
+          'Bạn hãy kể lại một sáng kiến vượt quá thẩm quyền tự làm của đơn vị, đòi hỏi bạn phải đề xuất và đồng kiến tạo cùng Trụ sở chính, Khối CNTT hoặc các Khối nghiệp vụ để biến thành hiện thực.',
+          'Vì sao bạn kiên trì theo đuổi sáng kiến đó dù biết phải phối hợp nhiều cấp và mất nhiều thời gian?',
+          'Bạn đã chuẩn bị hồ sơ chứng minh giá trị (business case) và làm việc với các Khối liên quan như thế nào?',
+          'Sáng kiến sau khi hoàn thiện đã tạo tác động cụ thể gì cho đơn vị bạn và cho toàn hệ thống?',
+          'Kinh nghiệm phối hợp cấp hệ thống đó giúp ích gì cho bạn trên cương vị Giám đốc?',
+          'Tầm nhìn cấp hệ thống, biết xây business case thuyết phục và kiên trì đồng kiến tạo xuyên đơn vị.',
+          'Chỉ gửi kiến nghị một chiều rồi bỏ ngỏ khi chưa thấy phản hồi ngay.',
+          'Tư duy cục bộ, ngại làm việc với các Khối/TSC vì sợ mất thời gian.'),
+        q('LD03-LDCT-F', 'Góc F · Chia sẻ sáng kiến trở thành chuẩn mực Ngân hàng',
+          'Bạn hãy chia sẻ câu chuyện một sáng kiến xuất phát từ đơn vị bạn đã được chuẩn hóa và chia sẻ cho nhiều đơn vị khác trong VietinBank cùng thực hiện thành công.',
+          'Làm sao bạn thiết kế sáng kiến ngay từ đầu để nó đủ linh hoạt cho các đơn vị khác có thể áp dụng theo?',
+          'Bạn đã trực tiếp chia sẻ kinh nghiệm, tháo gỡ khó khăn cho các đơn vị bạn trong quá trình nhân rộng ra sao?',
+          'Hiệu quả lan tỏa ở quy mô nhiều đơn vị đo lường được là gì?',
+          'Sắp tới, bạn nhìn thấy khoảng trống đổi mới lớn nhất nào tại VietinBank mà đơn vị bạn có thể tiên phong giải quyết?',
+          'Hình mẫu chuẩn Điểm 5 VietinBank: sáng kiến đột phá, kết quả vượt trội đơn vị và chia sẻ thành công cho đơn vị khác.',
+          'Sáng kiến tốt nhưng mới dừng ở phạm vi nội bộ đơn vị.',
+          'Chưa có sáng kiến nổi bật ở tầm đơn vị.')
       ]
     },
 
     'LD-04': {
       NV: [
-        {
-          id: 'LD04-NV-V1',
-          angle: 'V1 · Giữ vững tuân thủ dưới áp lực doanh số / tiến độ',
-          lead: 'Bạn hãy kể lại một tình huống bạn chịu áp lực rất lớn về doanh số hoặc thời hạn giải ngân gấp, nhưng phát hiện một dấu hiệu rủi ro tiềm ẩn trong hồ sơ/nghiệp vụ; bạn đã xử lý như thế nào?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Chi tiết bất thường nhỏ nào trong hồ sơ hoặc giao dịch đã khiến bạn cảnh giác phát hiện rủi ro đó?' },
-            { tag: 'Tôi hóa – Cân bằng', text: 'Bạn đã làm gì để vừa giữ chặt nguyên tắc tuân thủ, vừa tìm phương án hợp lệ hỗ trợ khách hàng thay vì từ chối cứng nhắc?' },
-            { tag: 'Kiểm chứng – Áp lực', text: 'Ai là người thúc ép tiến độ mạnh nhất lúc đó và bạn đã trao đổi thẳng thắn với họ dựa trên căn cứ gì?' },
-            { tag: 'Cờ đỏ / Lan tỏa L', text: 'Kết quả cuối cùng của giao dịch đó ra sao và bạn có chia sẻ cảnh báo cho đồng nghiệp để phòng tránh lặp lại không?' }
-          ]
-        },
-        {
-          id: 'LD04-NV-V2',
-          angle: 'V2 · Phát hiện sớm dấu hiệu rủi ro sau giải ngân / vận hành',
-          lead: 'Bạn hãy chia sẻ một ví dụ cụ thể khi bạn chủ động theo dõi biến động khách hàng hoặc quy trình tác nghiệp và phát hiện sớm một nguy cơ rủi ro trước khi nó biến thành tổn thất thực tế.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Bạn theo dõi nguồn thông tin nào hằng ngày/hằng tuần để nhận ra dấu hiệu sớm đó?' },
-            { tag: 'Tôi hóa A', text: 'Ngay khi phát hiện, bạn đã báo cáo cấp trên và triển khai biện pháp phòng ngừa cụ thể nào?' },
-            { tag: 'Kiểm chứng R', text: 'Hành động sớm của bạn giúp Ngân hàng ngăn chặn hoặc giảm thiểu rủi ro ước tính bao nhiêu?' },
-            { tag: 'Bài học L', text: 'Bạn đã tạo ra thói quen hoặc checklist tự kiểm tra gì để hạn chế tối đa sai sót tác nghiệp?' }
-          ]
-        },
-        {
-          id: 'LD04-NV-V3',
-          angle: 'V3 · So sánh đa phương án giữa cơ hội và an toàn',
-          lead: 'Bạn hãy trình bày một tình huống bạn phải đề xuất lựa chọn giữa hai phương án phục vụ khách hàng: một phương án nhanh, sinh lời cao nhưng tiềm ẩn rủi ro và một phương án chặt chẽ hơn; bạn đã phân tích ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Bạn đã đặt lên bàn cân những yếu tố lợi ích và kịch bản rủi ro xấu nhất nào cho từng phương án?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã đề xuất biện pháp bổ sung nào để vừa nắm bắt được cơ hội kinh doanh vừa khóa chặt điểm rủi ro?' },
-            { tag: 'Kiểm chứng R', text: 'Cấp quản lý và khách hàng phản hồi thế nào với phương án của bạn, kết quả giao dịch ra sao?' },
-            { tag: 'Bài học L', text: 'Theo bạn, ranh giới nào tuyệt đối không bao giờ được vượt qua dù cơ hội kinh doanh hấp dẫn đến đâu?' }
-          ]
-        },
-        {
-          id: 'LD04-NV-V4',
-          angle: 'V4 · Trung thực xử lý sự cố sai sót nghiệp vụ',
-          lead: 'Bạn hãy kể lại một lần bạn (hoặc bộ phận phối hợp) vô tình để xảy ra một sai sót tác nghiệp tiềm ẩn rủi ro; bạn đã đối diện, báo cáo minh bạch và khắc phục hậu quả như thế nào?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Sai sót đó là gì và mất bao lâu từ lúc xảy ra đến lúc bạn phát hiện?' },
-            { tag: 'Tôi hóa – Chính trực', text: 'Trong 24 giờ đầu tiên, bạn đã báo cáo ai, xử lý với khách hàng ra sao để không che giấu vấn đề?' },
-            { tag: 'Kiểm chứng R', text: 'Thiệt hại có được khắc phục hoàn toàn không và mức độ ảnh hưởng đến uy tín đơn vị thế nào?' },
-            { tag: 'Cờ đỏ / Bài học L', text: 'Bạn đã thay đổi bước kiểm soát cá nhân nào để đảm bảo sai sót đó không bao giờ lặp lại?' }
-          ]
-        }
+        q('LD04-NV-A', 'Góc A · 5 giờ chiều cuối quý & Áp lực bỏ qua thủ tục',
+          'Bạn hãy kể lại một buổi chiều sát hạn chốt số hoặc giải ngân gấp cho khách hàng lớn, khi bạn phát hiện một chi tiết chưa trọn vẹn về rủi ro trong hồ sơ; bạn đã xử lý tình huống căng thẳng đó thế nào?',
+          'Chi tiết bất thường nhỏ nào trong hồ sơ đã khiến bạn dừng lại kiểm tra kỹ hơn?',
+          'Bạn đã trao đổi với khách hàng và người thúc tiến độ ra sao để vừa không làm tắt quy trình vừa tìm cách hỗ trợ hợp lệ?',
+          'Kết quả cuối cùng của giao dịch đó là gì (khách hàng có hài lòng và hồ sơ có an toàn 100% không)?',
+          'Sau tình huống đó, bạn có chia sẻ lưu ý này cho đồng nghiệp để cùng phòng ngừa không?',
+          'Kiên định kỷ luật tuân thủ không làm tắt, đồng thời linh hoạt tìm giải pháp hợp lệ bảo vệ cả khách hàng lẫn Ngân hàng.',
+          'Biết có rủi ro nhưng xử lý cứng nhắc gây mất khách hàng mà không tìm phương án bổ sung hợp lệ.',
+          'CỜ ĐỎ: Châm chước làm tắt quy trình, ký nợ chứng từ ngoài quy định vì áp lực doanh số.'),
+        q('LD04-NV-B', 'Góc B · Lăng kính Tuyến Kiểm soát Rủi ro (360°)',
+          'Bạn hãy chia sẻ một lần bạn chủ động phát hiện sớm dấu hiệu bất thường về dòng tiền, tài sản hoặc giao dịch của khách hàng trước cả khi có cảnh báo từ bộ phận quản lý rủi ro.',
+          'Bạn đã theo dõi nguồn thông tin hay thói quen kiểm tra sau giải ngân nào để nhận ra sớm dấu hiệu đó?',
+          'Ngay khi nghi ngờ, bạn đã xác minh chéo và báo cáo đề xuất biện pháp phòng ngừa gì lên cấp trên?',
+          'Hành động cảnh giác sớm của bạn đã giúp phòng ngăn chặn hoặc giảm thiểu rủi ro ước tính bao nhiêu?',
+          'Bạn đã đúc kết dấu hiệu nhận diện đó thành checklist cá nhân hay chia sẻ cho nhóm chưa?',
+          'Chủ động theo dõi biến động sau bán, phát hiện sớm rủi ro trước khi phát sinh nợ xấu/tổn thất.',
+          'Chỉ làm xong khâu bán hàng/giải ngân rồi ít theo dõi biến động tiếp theo của khách hàng.',
+          'Thấy dấu hiệu bất thường nhưng lờ đi vì sợ ảnh hưởng chỉ tiêu cá nhân (Cờ đỏ).'),
+        q('LD04-NV-C', 'Góc C · Cân não giữa hai phương án Nhanh vs An toàn',
+          'Bạn hãy trình bày một trường hợp bạn phải đề xuất lựa chọn giữa hai cách xử lý cho một cơ hội kinh doanh hấp dẫn: một cách rất nhanh nhưng rủi ro cao, và một cách chặt chẽ hơn nhưng dễ mất khách sang ngân hàng khác.',
+          'Bạn đã liệt kê những kịch bản rủi ro xấu nhất (worst-case) nào cho phương án nhanh?',
+          'Bạn đã đề xuất phương án trung dung hay biện pháp khóa rủi ro bổ sung nào để giữ được cơ hội một cách an toàn?',
+          'Cấp quản lý phê duyệt thế nào và kết quả giao dịch sau 6–12 tháng vận hành ra sao?',
+          'Theo bạn, một Phó phòng cần giữ nguyên tắc gì khi cân bằng giữa tốc độ phục vụ và an toàn nghiệp vụ?',
+          'Tư duy phân tích đa phương án logic, không cực đoan từ chối cơ hội cũng không mạo hiểm mù quáng.',
+          'Thiên hẳn về một cực (hoặc né tránh toàn bộ cơ hội khó, hoặc chỉ nhìn lợi nhuận không tính worst-case).',
+          'Khuyến nghị bỏ qua chốt kiểm soát để thắng đối thủ bằng mọi giá (Cờ đỏ).'),
+        q('LD04-NV-D', 'Góc D · Đối diện trung thực khi vô tình mắc sai sót',
+          'Bạn hãy kể lại một lần trong công việc bạn (hoặc khâu liên quan) vô tình để xảy ra một sai sót tác nghiệp tiềm ẩn rủi ro; trong 24 giờ đầu khi phát hiện ra, bạn đã làm gì?',
+          'Lúc phát hiện sai sót đó, nỗi sợ lớn nhất của bạn là gì?',
+          'Bạn đã báo cáo thẳng thắn với quản lý, phối hợp khắc phục với khách hàng/bộ phận liên quan theo các bước nào?',
+          'Hậu quả có được khoanh vùng và khắc phục triệt để không? Có tổn thất tài chính hay uy tín nào không?',
+          'Bạn đã bổ sung chốt tự kiểm tra nào để đảm bảo sai sót đó không bao giờ xảy ra lần thứ hai?',
+          'Trung thực tuyệt đối, báo cáo ngay không che giấu, chủ động khắc phục nhanh và thiết lập chốt phòng ngừa.',
+          'Chần chừ tự loay hoay sửa ngầm trước khi buộc phải báo cáo cấp trên.',
+          'CỜ ĐỎ: Che giấu sai sót, sửa chứng từ trái quy định hoặc đổ lỗi cho đồng nghiệp/khách hàng.'),
+        q('LD04-NV-E', 'Góc E · Giải thích nguyên tắc an toàn cho khách hàng khó tính',
+          'Bạn hãy chia sẻ một lần một khách hàng rất bức xúc vì cho rằng thủ tục kiểm soát rủi ro của Ngân hàng quá rườm rà và dọa chuyển sang ngân hàng khác; bạn đã xử lý cuộc trao đổi đó ra sao?',
+          'Khách hàng đang hiểu nhầm hay bức xúc cụ thể ở yêu cầu kiểm soát nào?',
+          'Bạn đã bình tĩnh giải thích lợi ích bảo vệ chính khách hàng và hỗ trợ rút gọn các khâu hợp lệ ra sao?',
+          'Khách hàng có ở lại giao dịch và đánh giá thái độ chuyên nghiệp của bạn thế nào?',
+          'Tình huống đó giúp bạn rèn luyện bản lĩnh bảo vệ nguyên tắc an toàn như thế nào?',
+          'Vững vàng nguyên tắc nhưng giao tiếp thấu cảm, thuyết phục được khách hàng tôn trọng quy định an toàn.',
+          'Tranh cãi gay gắt với khách hàng hoặc nhượng bộ hứa hẹn điều ngoài thẩm quyền.',
+          'Hùa theo khách hàng chê bai quy định nội bộ của Ngân hàng (Cờ đỏ Văn hóa).'),
+        q('LD04-NV-F', 'Góc F · Chia sẻ cảnh báo phòng ngừa rủi ro cho đồng đội',
+          'Bạn hãy kể lại một thủ đoạn gian lận, lỗ hổng hồ sơ hoặc tình huống rủi ro thực tế mới xuất hiện mà bạn phát hiện ra và chủ động cảnh báo, hướng dẫn lại cho cả nhóm cùng phòng tránh.',
+          'Điểm mới hoặc tinh vi của rủi ro đó nằm ở đâu?',
+          'Bạn đã tóm tắt dấu hiệu nhận diện và chia sẻ nhanh trong nhóm như thế nào?',
+          'Có đồng nghiệp nào nhờ cảnh báo của bạn mà tránh được sai sót hoặc hồ sơ rủi ro tương tự không?',
+          'Bạn làm thế nào để duy trì thói quen cập nhật cảnh báo rủi ro mỗi tuần?',
+          'Ý thức bảo vệ tập thể cao, chủ động lan tỏa văn hóa cảnh giác rủi ro cho đồng nghiệp.',
+          'Chỉ tự biết giữ cho mình, ít chia sẻ cảnh báo cho anh em xung quanh.',
+          'Chủ quan, ít đọc văn bản cảnh báo rủi ro mới ban hành của Ngân hàng.')
       ],
       QL: [
-        {
-          id: 'LD04-QL-V1',
-          angle: 'V1 · Khai thác cơ hội kinh doanh gắn kế hoạch phòng ngừa rủi ro',
-          lead: 'Bạn hãy kể lại một cơ hội kinh doanh hoặc nghiệp vụ hấp dẫn nhưng tiềm ẩn rủi ro cao tại phòng; bạn đã đánh giá đa phương án, lập kế hoạch phòng ngừa, giám sát và ra quyết định cân bằng như thế nào?',
-          probes: [
-            { tag: 'Phễu – Đánh giá', text: 'Bạn đã khảo sát những phương án thay thế nào và lượng hóa kịch bản xấu nhất (worst-case) ra sao?' },
-            { tag: 'Tôi hóa – Phòng ngừa', text: 'Kế hoạch phòng ngừa rủi ro và tần suất kiểm soát định kỳ do chính bạn thiết lập gồm những điểm chốt nào?' },
-            { tag: 'Kiểm chứng R', text: 'Thương vụ/mảng đó đóng góp tăng trưởng bao nhiêu và chất lượng an toàn (nợ nhóm 2/sai sót) duy trì mức nào?' },
-            { tag: 'Đào tạo rủi ro L', text: 'Bạn đã đúc kết và chia sẻ bài học quản lý rủi ro từ tình huống này cho cán bộ trong phòng ra sao?' }
-          ]
-        },
-        {
-          id: 'LD04-QL-V2',
-          angle: 'V2 · Từ chối cơ hội rủi ro cao dù đang thiếu chỉ tiêu',
-          lead: 'Bạn hãy chia sẻ một lần phòng bạn đang chịu áp lực lớn về chỉ tiêu cuối quý/cuối năm nhưng bạn buộc phải kiên quyết từ chối hoặc tạm dừng một hồ sơ/giao dịch lớn vì vượt ngưỡng an toàn.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Nếu duyệt hồ sơ đó thì phòng đạt bao nhiêu % KPI, và rủi ro cốt lõi nào khiến bạn nói "Không"?' },
-            { tag: 'Tôi hóa – Thuyết phục', text: 'Bạn đã giải thích thế nào với nhân viên mang hồ sơ về và với khách hàng lớn để giữ mối quan hệ lâu dài?' },
-            { tag: 'Kiểm chứng R', text: 'Sau quyết định từ chối đó, bạn đã dẫn dắt phòng tìm nguồn bù đắp chỉ tiêu an toàn hơn bằng cách nào?' },
-            { tag: 'Cờ đỏ / Văn hóa L', text: 'Quyết định đó gửi đi thông điệp văn hóa tuân thủ gì tới toàn bộ cán bộ trong phòng?' }
-          ]
-        },
-        {
-          id: 'LD04-QL-V3',
-          angle: 'V3 · Xử lý sự cố rủi ro thực tế trong 24 giờ đầu',
-          lead: 'Bạn hãy trình bày một sự cố rủi ro thực tế (tín dụng, vận hành, gian lận hoặc khiếu nại nghiêm trọng) từng xảy ra trong phạm vi phòng bạn phụ trách; bạn đã xử lý khắc phục và kiểm soát thiệt hại ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Nguyên nhân gốc rễ dẫn đến sự cố nằm ở lỗ hổng quy trình hay sự chủ quan của con người?' },
-            { tag: 'Tôi hóa – 24h đầu', text: 'Trong 24 giờ đầu tiên, trực tiếp bạn đã chỉ đạo những bước khoanh vùng, báo cáo và khắc phục nào?' },
-            { tag: 'Kiểm chứng R', text: 'Mức độ tổn thất được khống chế ra sao và thời gian xử lý dứt điểm mất bao lâu?' },
-            { tag: 'Đào tạo L', text: 'Bạn đã đào tạo lại cho cán bộ trong phòng và bổ sung cơ chế giám sát thường xuyên nào sau sự cố?' }
-          ]
-        },
-        {
-          id: 'LD04-QL-V4',
-          angle: 'V4 · Xây dựng cơ chế giám sát & đào tạo rủi ro thường xuyên',
-          lead: 'Bạn hãy kể lại cách bạn xây dựng cơ chế giám sát định kỳ và nâng cao nhận thức quản trị rủi ro cho nhân viên trong phòng để vừa khuyến khích họ năng động kinh doanh vừa giữ kỷ luật an toàn.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Lỗ hổng giám sát lớn nhất tại phòng trước khi bạn áp dụng cơ chế mới là gì?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã tổ chức đào tạo tình huống (case study) và kiểm tra chéo trong phòng theo lịch trình cụ thể nào?' },
-            { tag: 'Kiểm chứng R', text: 'Số lượng lỗi nhắc nhở từ kiểm toán nội bộ/kiểm soát sau và tỷ lệ rủi ro của phòng giảm chính xác bao nhiêu %?' },
-            { tag: 'Bài học L', text: 'Làm sao để nhân viên không bị "sợ rủi ro đến mức không dám làm kinh doanh"?' }
-          ]
-        }
+        q('LD04-QL-A', 'Góc A · Thương vụ hấp dẫn nhưng rủi ro cao tại phòng',
+          'Bạn hãy kể lại một cơ hội kinh doanh hoặc hồ sơ quy mô lớn rất hấp dẫn tại phòng nhưng tiềm ẩn rủi ro đáng kể; bạn đã đánh giá các phương án, lập kế hoạch phòng ngừa và ra quyết định cân bằng thế nào?',
+          'Bạn đã khảo sát những phương án cấu trúc nào và lượng hóa kịch bản xấu nhất ra sao?',
+          'Kế hoạch phòng ngừa rủi ro và tần suất kiểm tra/giám sát sau phê duyệt do chính bạn đặt ra gồm những gì?',
+          'Thương vụ đó mang lại tăng trưởng bao nhiêu và chất lượng an toàn (nợ nhóm 2/sai sót) giữ ở mức nào?',
+          'Bạn đã dùng chính thương vụ này để đào tạo lại về cân bằng rủi ro cho cán bộ phòng như thế nào?',
+          'Đánh giá đa phương án sắc sảo, dám nắm bắt cơ hội có kế hoạch phòng ngừa & giám sát chặt, đạt tăng trưởng an toàn.',
+          'Phê duyệt/trình duyệt dựa nhiều vào cảm tính tin tưởng khách hàng quen, thiếu kế hoạch giám sát sau đó.',
+          'CỜ ĐỎ: Đẩy nhanh tăng trưởng bỏ qua cảnh báo rủi ro hoặc né tránh toàn bộ cơ hội khó.'),
+        q('LD04-QL-B', 'Góc B · Nói "Không" với hồ sơ lớn ngay sát ngày chốt quý',
+          'Bạn hãy chia sẻ một lần phòng bạn đang rất khát chỉ tiêu cuối quý nhưng bạn buộc phải kiên quyết từ chối hoặc yêu cầu dừng một hồ sơ mang lại doanh số lớn vì thấy rủi ro vượt ngưỡng an toàn.',
+          'Nếu thông qua hồ sơ đó thì phòng về đích bao nhiêu % KPI, và điểm rủi ro cốt lõi nào khiến bạn chốt từ chối?',
+          'Bạn đã giải thích với nhân viên mang hồ sơ về (đang rất tiếc công sức) và với khách hàng thế nào?',
+          'Sau khi từ chối, bạn dẫn dắt phòng tìm nguồn bù đắp chỉ tiêu an toàn hơn ra sao và cuối quý kết quả thế nào?',
+          'Quyết định bản lĩnh đó gửi đi thông điệp văn hóa tuân thủ gì tới toàn bộ nhân sự trong phòng?',
+          'Bản lĩnh kiên định giữ kỷ luật an toàn ngay dưới áp lực KPI cao nhất, đồng thời dẫn dắt phòng bù đắp bằng nguồn sạch.',
+          'Lưỡng lự đẩy trách nhiệm quyết định lên Ban Giám đốc thay vì thể hiện rõ chính kiến thẩm định.',
+          'CỜ ĐỎ: Nhắm mắt cho qua hồ sơ rủi ro để lấy thành tích quý rồi tính sau.'),
+        q('LD04-QL-C', 'Góc C · 24 giờ đầu tiên xử lý một sự cố rủi ro thật',
+          'Bạn hãy trình bày một sự cố rủi ro thực tế (tín dụng, vận hành, gian lận hoặc khiếu nại gay gắt) từng xảy ra tại phòng bạn phụ trách; trong 24 giờ đầu bạn đã chỉ đạo khoanh vùng và xử lý thế nào?',
+          'Nguyên nhân gốc rễ của sự cố nằm ở lỗ hổng quy trình hay sự chủ quan của con người?',
+          'Những bước xử lý khẩn cấp trong 24 giờ đầu do trực tiếp bạn chỉ huy và cách bạn báo cáo minh bạch lên trên là gì?',
+          'Thiệt hại được khống chế ra sao và mất bao lâu để xử lý dứt điểm không để lan rộng?',
+          'Bạn đã nâng cấp chốt kiểm soát thường xuyên và đào tạo lại cho phòng ra sao để không lặp lại?',
+          'Phản ứng nhanh, minh bạch báo cáo không che giấu, khoanh vùng tổn thất tốt và vá triệt để lỗ hổng quy trình.',
+          'Xử lý lúng túng, chậm trễ hoặc chỉ giải quyết phần ngọn không sửa chốt kiểm soát.',
+          'CỜ ĐỎ: Che giấu sự cố hoặc vội vàng đổ lỗi cho nhân viên cấp dưới để thoát trách nhiệm.'),
+        q('LD04-QL-D', 'Góc D · Lăng kính Cán bộ kinh doanh vs Kiểm soát (360°)',
+          'Nếu tôi hỏi một cán bộ trong phòng bạn: "Sếp bạn có quá khắt khe làm anh em sợ không dám bán hàng, hay quá thoáng để mặc anh em tự chịu rủi ro?", họ sẽ kể lại cách điều hành thực tế nào của bạn?',
+          'Làm sao bạn nắm bắt được tâm lý lo ngại của anh em khi đứng giữa áp lực tăng trưởng và kỷ luật rủi ro?',
+          'Bạn áp dụng cơ chế rà soát sớm (pre-check) và đồng hành hỗ trợ hồ sơ khó cùng nhân viên ra sao?',
+          'Cả tốc độ tăng trưởng lẫn kết quả kiểm soát sau/kiểm toán nội bộ của phòng bạn trong 2 năm qua đạt mức nào?',
+          'Bạn huấn luyện nhân viên phân biệt "rủi ro có thể kiểm soát" và "rủi ro tuyệt đối cấm" bằng cách nào?',
+          'Cân bằng xuất sắc giữa tạo động lực phát triển và bảo vệ nhân viên bằng hàng rào kiểm soát sớm.',
+          'Hoặc quá khắt khe triệt tiêu động lực bán hàng, hoặc quá buông lỏng để nhân viên tự bơi.',
+          'Ép KPI bằng mọi giá rồi khi xảy ra lỗi thì phủi tay trách nhiệm.'),
+        q('LD04-QL-E', 'Góc E · Nhận diện rủi ro mới từ biến động ngành / địa bàn',
+          'Bạn hãy kể lại một đợt biến động ngành hàng, pháp lý hoặc thị trường địa bàn ảnh hưởng tới danh mục phòng; bạn đã rà soát, phân loại rủi ro và xây phương án ứng phó sớm ra sao?',
+          'Bạn sử dụng phương pháp hoặc dữ liệu nào để phân loại nhanh nhóm khách hàng/hồ sơ có nguy cơ cao nhất?',
+          'Bạn đã triển khai biện pháp cơ cấu, bổ sung tài sản bảo đảm hoặc điều chỉnh chính sách tiếp cận nào?',
+          'Tỷ lệ nợ quá hạn/rủi ro của phòng so với mặt bằng chung đơn vị sau đợt biến động đó ra sao?',
+          'Báo cáo cảnh báo của phòng bạn có được chia sẻ cho các phòng khác cùng địa bàn tham khảo không?',
+          'Chủ động theo dõi vĩ mô, có phương pháp phân loại rủi ro khoa học, hành động phòng ngừa trước khi nợ xấu phát sinh.',
+          'Chỉ rà soát khi có công văn yêu cầu từ Trụ sở chính, thiếu chủ động dự báo.',
+          'Bị động hoàn toàn trước biến động ngành, để rủi ro bùng phát mới chạy theo xử lý.'),
+        q('LD04-QL-F', 'Góc F · Đào tạo & Lan tỏa văn hóa quản trị rủi ro',
+          'Bạn hãy chia sẻ cách bạn biến những văn bản quy định rủi ro khô khan thành các buổi đào tạo tình huống (case study) sinh động giúp cán bộ phòng hiểu sâu và áp dụng tự giác hàng ngày.',
+          'Lỗ hổng nhận thức rủi ro phổ biến nhất của nhân viên phòng trước đây là gì?',
+          'Bạn đã tổ chức các buổi chia sẻ tình huống thực tế và kiểm tra chéo định kỳ như thế nào?',
+          'Số lượng lỗi bị nhắc nhở sau kiểm soát/kiểm toán nội bộ của phòng giảm chính xác bao nhiêu %?',
+          'Bộ case study quản trị rủi ro của phòng bạn đã được chia sẻ sang phòng/đơn vị khác cùng học tập chưa?',
+          'Biết đào tạo rủi ro thực chất, giảm rõ rệt lỗi tuân thủ bằng số liệu và có sự chia sẻ lan tỏa (Điểm 5).',
+          'Chỉ chuyển tiếp văn bản quy định qua email bắt nhân viên tự đọc.',
+          'Coi đào tạo rủi ro là việc riêng của Khối QTRR, không dành thời gian hướng dẫn đội ngũ.')
       ],
       LDCT: [
-        {
-          id: 'LD04-LDCT-V1',
-          angle: 'V1 · Chấp nhận rủi ro trong ngưỡng cho phép để áp dụng cách làm mới',
-          lead: 'Bạn hãy trình bày một quyết định điều hành quan trọng tại đơn vị nơi bạn phải cân não giữa mục tiêu tăng trưởng/áp dụng cách làm mới với khẩu vị rủi ro cho phép, cùng cơ chế giám sát chặt bạn đã thiết lập.',
-          probes: [
-            { tag: 'Phễu – Ngưỡng rủi ro', text: 'Bạn xác định "ngưỡng rủi ro chấp nhận được" cho cách làm mới đó dựa trên mô hình dữ liệu và lập luận nào?' },
-            { tag: 'Tôi hóa – Cảnh báo sớm', text: 'Hệ thống cảnh báo sớm (EWS) và chốt giám sát thường xuyên do bạn thiết kế vận hành ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Tốc độ tăng trưởng của mảng mới và tỷ lệ rủi ro thực tế phát sinh sau 12 tháng đạt cụ thể bao nhiêu?' },
-            { tag: 'Đào tạo L', text: 'Bạn đã truyền thông và đào tạo quản trị rủi ro cho các Trưởng phòng và cán bộ đơn vị như thế nào?' }
-          ]
-        },
-        {
-          id: 'LD04-LDCT-V2',
-          angle: 'V2 · Ra quyết định nhanh trong tình huống tiến thoái lưỡng nan',
-          lead: 'Bạn hãy chia sẻ một tình huống tiến thoái lưỡng nan tại đơn vị khi có xung đột trực diện giữa cơ hội kinh doanh quy mô lớn (hoặc áp lực chỉ tiêu) với dấu hiệu rủi ro chưa hoàn toàn rõ ràng; bạn đã quyết định thế nào?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Những thông tin nào lúc đó còn thiếu và sức ép từ các bên liên quan lớn đến mức nào?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã tham vấn ý kiến đa chiều (QTRR, Pháp chế, Khối chuyên môn) và đưa ra quyết định cuối cùng dựa trên tiêu chí nào?' },
-            { tag: 'Kiểm chứng R', text: 'Nhìn lại sau 6–12 tháng, quyết định đó đã bảo vệ và mang lại kết quả thực tế gì cho đơn vị?' },
-            { tag: 'Cờ đỏ / Bản lĩnh L', text: 'Nguyên tắc bất di bất dịch nào dẫn đường cho bạn mỗi khi phải cân bằng giữa lợi nhuận ngắn hạn và an toàn bền vững?' }
-          ]
-        },
-        {
-          id: 'LD04-LDCT-V3',
-          angle: 'V3 · Quản trị khủng hoảng rủi ro cấp đơn vị',
-          lead: 'Bạn hãy kể lại một đợt biến động rủi ro quy mô lớn (ví dụ: nhóm khách hàng lớn gặp khó khăn dòng tiền, rủi ro thanh khoản/vận hành hoặc khủng hoảng truyền thông) mà bạn trực tiếp chỉ đạo xử lý tại đơn vị.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Mức độ rủi ro lan truyền tối đa nếu không xử lý kịp lúc đó ước tính lớn đến đâu?' },
-            { tag: 'Tôi hóa A', text: 'Kịch bản ứng phó, phân công ban chỉ huy và cách bạn phối hợp với Trụ sở chính được thực hiện ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Tỷ lệ thu hồi/khắc phục rủi ro và độ ổn định hoạt động của đơn vị sau khủng hoảng đạt mức nào?' },
-            { tag: 'Bài học L', text: 'Cơ chế phòng ngừa mang tính hệ thống nào đã được bạn chuẩn hóa vĩnh viễn tại đơn vị sau biến cố đó?' }
-          ]
-        },
-        {
-          id: 'LD04-LDCT-V4',
-          angle: 'V4 · Xây dựng văn hóa 3 tuyến phòng vệ tại đơn vị',
-          lead: 'Bạn hãy trình bày cách bạn xây dựng văn hóa quản trị rủi ro đồng bộ tại đơn vị để tuyến kinh doanh và tuyến kiểm soát không đối đầu nhau mà cùng hướng tới tăng trưởng an toàn, hiệu quả, bền vững.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Xung đột điển hình nhất giữa bộ phận kinh doanh và bộ phận kiểm soát rủi ro tại đơn vị từng là gì?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã thiết kế cơ chế phối hợp, trao đổi sớm và chương trình đào tạo quản trị rủi ro toàn đơn vị ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Chỉ số chất lượng tín dụng (NPL), kết quả thanh kiểm tra và tốc độ tăng trưởng đồng thời cải thiện thế nào?' },
-            { tag: 'Bài học L', text: 'Với vai trò Giám đốc, bạn làm thế nào để văn hóa rủi ro thấm vào từng quyết định hằng ngày chứ không chỉ trên văn bản?' }
-          ]
-        }
+        q('LD04-LDCT-A', 'Góc A · Chấp nhận rủi ro trong ngưỡng để tiên phong cách làm mới',
+          'Bạn hãy kể lại một quyết định điều hành quan trọng khi bạn dám chấp nhận rủi ro trong ngưỡng cho phép để đơn vị tiên phong áp dụng sản phẩm hoặc phân khúc mới (như tín dụng xanh, chuỗi cung ứng, mô hình số), đi kèm hệ thống giám sát chặt.',
+          'Bạn đã xác định "ngưỡng khẩu vị rủi ro chấp nhận được" bằng phương pháp định lượng và dữ liệu nào?',
+          'Cơ chế giám sát thường xuyên và chốt cảnh báo sớm (EWS) do chính bạn thiết lập tại đơn vị vận hành ra sao?',
+          'Mảng mới đó tăng trưởng bao nhiêu % và tỷ lệ rủi ro thực tế duy trì ở mức an toàn nào?',
+          'Mô hình cân bằng tăng trưởng–rủi ro này đã được chia sẻ nhân rộng sang các đơn vị khác chưa?',
+          'Tư duy lãnh đạo hiện đại: không cực đoan né tránh đổi mới, biết định lượng ngưỡng rủi ro & giám sát chặt đạt kết quả vượt trội.',
+          'Hoặc quá bảo thủ từ chối mọi phân khúc mới, hoặc mở rộng nhanh nhưng thiếu hệ thống cảnh báo sớm.',
+          'CỜ ĐỎ: Đánh đổi an toàn hệ thống lấy tăng trưởng nóng hoặc bỏ qua chốt kiểm soát nội bộ.'),
+        q('LD04-LDCT-B', 'Góc B · Lăng kính Xung đột 3 Tuyến phòng vệ (360°)',
+          'Bạn hãy chia sẻ cách bạn giải quyết một cuộc tranh luận rất căng thẳng giữa phòng Kinh doanh (muốn đẩy mạnh tăng trưởng) và phòng Quản lý Rủi ro/Thẩm định (cảnh báo rủi ro cao) tại đơn vị.',
+          'Quan điểm và căn cứ của hai bên lúc đó mâu thuẫn cốt lõi ở điểm nào?',
+          'Với vai trò lãnh đạo đơn vị, bạn đã phân tích khách quan và dẫn dắt hai bên tìm ra giải pháp cân bằng như thế nào?',
+          'Kết quả của vụ việc đó ra sao và mối quan hệ phối hợp giữa tuyến 1 – tuyến 2 tại đơn vị thay đổi thế nào?',
+          'Bạn làm gì để hai tuyến hiểu rằng cả hai cùng chung một mục tiêu "An toàn – Hiệu quả – Bền vững"?',
+          'Khách quan, lắng nghe đa chiều, hóa giải đối đầu thành hợp lực 3 tuyến phòng vệ vì mục tiêu chung.',
+          'Đứng về một phía theo cảm tính khiến tuyến kia bất mãn hoặc mất động lực phối hợp.',
+          'Gây sức ép bắt tuyến kiểm soát phải hạ chuẩn để chiều tuyến kinh doanh (Cờ đỏ).'),
+        q('LD04-LDCT-C', 'Góc C · Chỉ huy xử lý khủng hoảng rủi ro cấp đơn vị',
+          'Bạn hãy trình bày một đợt biến động rủi ro quy mô lớn tại đơn vị (ví dụ nhóm khách hàng lớn suy giảm dòng tiền, sự cố vận hành hoặc khủng hoảng truyền thông) mà bạn trực tiếp đứng ra chỉ huy xử lý.',
+          'Quy mô rủi ro lan truyền tối đa lúc đó lớn đến mức nào và sức ép thời gian ra sao?',
+          'Bạn đã lập tổ ứng phó, phân công các Trưởng phòng và phối hợp báo cáo minh bạch với Trụ sở chính như thế nào?',
+          'Tỷ lệ thu hồi/khắc phục rủi ro và sự ổn định hoạt động của đơn vị sau khủng hoảng đạt kết quả cụ thể nào?',
+          'Cơ chế phòng ngừa mang tính hệ thống nào đã được bạn thiết lập vĩnh viễn tại đơn vị sau biến cố đó?',
+          'Bản lĩnh chỉ huy vững vàng trong khủng hoảng, xử lý thấu đáo hạn chế tối đa thiệt hại và nâng cấp hệ thống phòng thủ.',
+          'Lúng túng xử lý chậm hoặc đẩy việc khó lên Trụ sở chính giải quyết thay.',
+          'CỜ ĐỎ: Che giấu mức độ nghiêm trọng của rủi ro trong báo cáo gửi cấp trên.'),
+        q('LD04-LDCT-D', 'Góc D · Tình huống tiến thoái lưỡng nan khi dữ liệu chưa đủ 100%',
+          'Bạn hãy chia sẻ một quyết định cân bằng rủi ro–phát triển mà bạn buộc phải chốt nhanh trong bối cảnh thông tin thị trường chưa rõ ràng hết 100%, nhưng nếu trì hoãn sẽ mất cơ hội lớn hoặc phát sinh rủi ro lớn hơn.',
+          'Thông tin nào còn thiếu và bạn đã khoanh vùng ngưỡng rủi ro tối đa (stop-loss) ra sao?',
+          'Bạn đã huy động chuyên gia/dữ liệu nào trong thời gian ngắn để tăng độ chắc chắn trước khi chốt?',
+          'Sau 6–12 tháng nhìn lại, quyết định đó mang lại kết quả thực tế gì và có điểm nào bạn phải hiệu chỉnh thêm?',
+          'Nguyên tắc ra quyết định trong bất định của bạn là gì?',
+          'Tư duy logic sắc bén dưới bất định, biết đặt giới hạn an toàn (stop-loss) và theo dõi hiệu chỉnh linh hoạt.',
+          'Trì hoãn kéo dài làm lỡ cơ hội hoặc ra quyết định thuần theo trực giác thiếu căn cứ.',
+          'Đánh cược rủi ro không có phương án dự phòng.'),
+        q('LD04-LDCT-E', 'Góc E · Xây dựng phương pháp nhận diện cơ hội–rủi ro toàn đơn vị',
+          'Bạn hãy kể lại cách bạn thiết lập phương pháp theo dõi biến động định kỳ (hàng tháng/quý) tại đơn vị giúp các phòng nhận diện sớm cả cơ hội phát triển mới lẫn rủi ro tiềm ẩn trên địa bàn.',
+          'Hệ thống theo dõi đó tích hợp những nguồn dữ liệu nội bộ và bên ngoài nào?',
+          'Bạn đã tổ chức rà soát cùng các Trưởng phòng và chuyển hóa kết quả đánh giá thành hành động cụ thể ra sao?',
+          'Chỉ số tăng trưởng song hành với tỷ lệ nợ xấu (NPL) và kết quả kiểm toán của đơn vị đạt mức nào?',
+          'Phương pháp đánh giá cơ hội–rủi ro của đơn vị bạn đã được chia sẻ sang đơn vị khác áp dụng chưa?',
+          'Có phương pháp luận hệ thống rõ ràng, giúp đơn vị đi trước thị trường an toàn và có bằng chứng chia sẻ lan tỏa.',
+          'Theo dõi biến động còn phân tán theo từng phòng, thiếu bức tranh tổng thể cấp đơn vị.',
+          'Chỉ họp bàn về rủi ro khi đã phát sinh nợ xấu hoặc kết luận thanh tra.'),
+        q('LD04-LDCT-F', 'Góc F · Truyền thông & Đào tạo văn hóa rủi ro toàn đơn vị',
+          'Bạn hãy chia sẻ cách bạn truyền thông và đào tạo văn hóa quản trị rủi ro cho toàn thể cán bộ đơn vị (từ Ban Giám đốc đến giao dịch viên) để mỗi người đều là một "lá chắn" chủ động nhưng vẫn năng động kinh doanh.',
+          'Thách thức lớn nhất khi xây văn hóa rủi ro sâu rộng ở quy mô cả Chi nhánh/Đơn vị là gì?',
+          'Bạn đã trực tiếp đứng lớp, tổ chức diễn đàn học từ case thực tế hay gắn tiêu chí tuân thủ vào ghi nhận thi đua ra sao?',
+          'Mức độ tuân thủ, tỷ lệ sai sót và kết quả kinh doanh của toàn đơn vị chuyển biến cụ thể thế nào?',
+          'Kinh nghiệm xây dựng văn hóa quản trị rủi ro của đơn vị bạn có điểm nào tâm đắc nhất để chia sẻ toàn hệ thống?',
+          'Lãnh đạo làm gương, xây văn hóa rủi ro thực chất thấm xuống từng vị trí, tạo tăng trưởng bền vững vượt trội.',
+          'Giao khoán hoàn toàn công tác truyền thông rủi ro cho bộ phận hỗ trợ.',
+          'Chưa gắn được văn hóa rủi ro với hoạt động kinh doanh hàng ngày.')
       ]
     },
 
     'LD-05': {
       NV: [
-        {
-          id: 'LD05-NV-V1',
-          angle: 'V1 · Tự học & ứng dụng công cụ số/AI tăng năng suất',
-          lead: 'Bạn hãy kể lại một công nghệ số, công cụ phân tích dữ liệu hoặc AI mà bạn chủ động tự học và ứng dụng vào công việc hằng ngày giúp nâng cao năng suất cá nhân mà vẫn bảo đảm bảo mật.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Tác vụ thủ công nào trước đây tốn nhiều thời gian nhất khiến bạn quyết định tìm công cụ số thay thế?' },
-            { tag: 'Tôi hóa A', text: 'Cụ thể bạn đã tự học công cụ nào, trong bao lâu và áp dụng vào bước nào của quy trình nghiệp vụ?' },
-            { tag: 'Kiểm chứng – Bảo mật', text: 'Hiệu suất tăng bao nhiêu % và bạn kiểm soát thế nào để tuyệt đối không làm lộ dữ liệu khách hàng/Ngân hàng?' },
-            { tag: 'Lan tỏa L', text: 'Bạn đã chia sẻ và hướng dẫn lại cho bao nhiêu đồng nghiệp trong phòng cùng sử dụng?' }
-          ]
-        },
-        {
-          id: 'LD05-NV-V2',
-          angle: 'V2 · Ứng dụng sản phẩm số nâng trải nghiệm khách hàng',
-          lead: 'Bạn hãy chia sẻ một ví dụ thực tế về lần bạn thuyết phục thành công một khách hàng truyền thống (còn ngại công nghệ) chuyển sang sử dụng hiệu quả nền tảng số của VietinBank (như iPay, eFAST).',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Rào cản tâm lý hoặc nỗi lo bảo mật lớn nhất của khách hàng đó khi tiếp cận kênh số là gì?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã giải thích, trực tiếp hướng dẫn và đồng hành cùng họ trong những giao dịch đầu tiên ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Tỷ lệ giao dịch số của khách hàng đó sau 3 tháng đạt mức nào và họ có giới thiệu thêm khách hàng khác không?' },
-            { tag: 'Bài học L', text: 'Kinh nghiệm đó giúp bạn rút ra cách tiếp cận nào để thúc đẩy chuyển đổi số tại quầy/nhóm?' }
-          ]
-        },
-        {
-          id: 'LD05-NV-V3',
-          angle: 'V3 · Khai thác dữ liệu hệ thống để ra quyết định chính xác',
-          lead: 'Bạn hãy trình bày một trường hợp cụ thể khi bạn tự khai thác, phân tích dữ liệu từ hệ thống nội bộ để phát hiện ra một insight quan trọng giúp cải thiện kết quả bán hàng hoặc vận hành.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Bạn đã lấy dữ liệu từ những nguồn nào và kết hợp các chiều thông tin gì để phân tích?' },
-            { tag: 'Tôi hóa A', text: 'Insight bất ngờ nào dữ liệu chỉ ra khác với cảm tính ban đầu của bạn hoặc của phòng?' },
-            { tag: 'Kiểm chứng R', text: 'Hành động dựa trên dữ liệu đó mang lại kết quả định lượng cụ thể nào (tỷ lệ chuyển đổi, doanh thu, giảm lỗi)?' },
-            { tag: 'Bài học L', text: 'Bạn đang rèn luyện thêm kỹ năng dữ liệu nào để đáp ứng vai trò Phó phòng trong 12 tháng tới?' }
-          ]
-        },
-        {
-          id: 'LD05-NV-V4',
-          angle: 'V4 · Thích nghi nhanh & giữ kỷ luật an toàn môi trường số',
-          lead: 'Bạn hãy kể lại một đợt Ngân hàng triển khai nâng cấp phần mềm cốt lõi hoặc công cụ số mới khiến quy trình thay đổi đột ngột; bạn đã thích nghi nhanh, hỗ trợ nhóm và bảo đảm an toàn thông tin ra sao?',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Khó khăn kỹ thuật lớn nhất phát sinh trong tuần đầu chuyển đổi hệ thống là gì?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã làm gì để vừa tự làm chủ hệ thống nhanh, vừa hỗ trợ đồng nghiệp và phản hồi lỗi về bộ phận CNTT?' },
-            { tag: 'Kiểm chứng R', text: 'Tiến độ phục vụ khách hàng của bạn/nhóm có bị gián đoạn không và mức độ hài lòng ra sao?' },
-            { tag: 'Bảo mật L', text: 'Bạn đã nhận diện và phòng tránh những nguy cơ mất an toàn bảo mật nào trong quá trình chuyển đổi đó?' }
-          ]
-        }
+        q('LD05-NV-A', 'Góc A · Tự học công cụ số/AI giải phóng việc thủ công',
+          'Bạn hãy kể lại một công việc lặp đi lặp lại rất tốn thời gian trước đây mà bạn đã tự mày mò học công cụ số, phân tích dữ liệu hoặc AI để rút ngắn thời gian xử lý mà vẫn bảo đảm tuyệt đối bảo mật.',
+          'Công việc thủ công cũ ngốn của bạn bao nhiêu thời gian mỗi tuần và dễ phát sinh sai sót ở đâu?',
+          'Cụ thể bạn đã tự học công cụ nào, áp dụng vào khâu nào và kiểm soát thế nào để không lộ dữ liệu KH/Ngân hàng?',
+          'Thời gian xử lý giảm chính xác bao nhiêu % và độ chính xác cải thiện ra sao?',
+          'Bạn đã hướng dẫn lại cho đồng nghiệp trong phòng cùng sử dụng công cụ đó như thế nào?',
+          'Chủ động tự học công nghệ/AI, có kết quả định lượng rõ, ý thức bảo mật dữ liệu chặt chẽ và biết chia sẻ cho nhóm.',
+          'Biết dùng công cụ cơ bản nhưng chưa tạo cải thiện đo lường rõ, hoặc chưa để ý kỹ quy tắc bảo mật.',
+          'CỜ ĐỎ: Đưa thông tin định danh khách hàng/tài liệu mật lên công cụ AI công cộng bên ngoài, hoặc né tránh công nghệ.'),
+        q('LD05-NV-B', 'Góc B · Lăng kính Khách hàng ngại công nghệ (360°)',
+          'Bạn hãy chia sẻ một lần bạn thuyết phục thành công một khách hàng lớn tuổi hoặc doanh nghiệp truyền thống vốn rất ngại giao dịch online chuyển sang yêu thích dùng nền tảng số VietinBank (iPay / eFAST).',
+          'Nỗi lo lớn nhất (sợ lừa đảo, sợ thao tác nhầm...) khiến khách hàng đó chần chừ dùng kênh số là gì?',
+          'Bạn đã kiên nhẫn hướng dẫn, đồng hành ở những giao dịch đầu tiên và giúp họ thấy lợi ích cụ thể ra sao?',
+          'Tỷ lệ giao dịch số của khách hàng đó sau 3 tháng đạt mức nào và họ phản hồi về bạn thế nào?',
+          'Cách tiếp cận đó giúp bạn rút ra kinh nghiệm gì để tăng tỷ lệ khách hàng số cho cả nhóm?',
+          'Thấu hiểu rào cản người dùng, biến công nghệ số thành trải nghiệm dễ hiểu và tin cậy cho khách hàng.',
+          'Chỉ cài đặt app cho đủ chỉ tiêu kích hoạt rồi bỏ mặc khách hàng không biết sử dụng.',
+          'Thiếu kiên nhẫn, cho rằng khách hàng lớn tuổi không thể dùng kênh số.'),
+        q('LD05-NV-C', 'Góc C · Khi dữ liệu bác bỏ cảm tính ban đầu',
+          'Bạn hãy trình bày một lần bạn tự khai thác, phân tích dữ liệu từ hệ thống nội bộ và phát hiện ra một sự thật hoàn toàn trái ngược với nhận định cảm tính ban đầu của mình (hoặc của phòng).',
+          'Nhận định cảm tính ban đầu là gì và bạn đã kết hợp những nguồn dữ liệu nào để kiểm chứng?',
+          'Insight cụ thể nào từ dữ liệu khiến bạn thay đổi cách tiếp cận khách hàng hoặc quy trình xử lý?',
+          'Hành động dựa trên dữ liệu đó mang lại kết quả kinh doanh/hiệu suất cụ thể bao nhiêu?',
+          'Kỹ năng phân tích dữ liệu nào bạn đang tiếp tục rèn luyện để phục vụ vai trò Phó phòng?',
+          'Tư duy ra quyết định dựa trên dữ liệu rõ nét, biết khai thác dữ liệu đa chiều và tạo kết quả đo được.',
+          'Chỉ tải số liệu thô ra xem sơ qua, chưa biết phân tích sâu để rút ra hành động cụ thể.',
+          'Làm việc hoàn toàn theo cảm tính, không dựa vào số liệu hệ thống.'),
+        q('LD05-NV-D', 'Góc D · Sóng gió tuần đầu nâng cấp phần mềm mới',
+          'Bạn hãy kể lại một đợt Ngân hàng nâng cấp phần mềm hoặc áp dụng công cụ số mới khiến tuần đầu phát sinh nhiều bỡ ngỡ, ai cũng kêu chậm; bạn đã thích nghi và hỗ trợ nhóm vượt qua ra sao?',
+          'Lỗi kỹ thuật hay vướng mắc thao tác lớn nhất trong những ngày đầu là gì?',
+          'Bạn đã tự tìm hiểu, tổng hợp mẹo xử lý nhanh, báo lỗi chi tiết về CNTT và hỗ trợ đồng nghiệp thế nào?',
+          'Tốc độ phục vụ khách hàng của bạn và nhóm ổn định trở lại sau bao lâu?',
+          'Trải nghiệm đó giúp bạn nhận ra vai trò quan trọng của thái độ tích cực khi chuyển đổi số là gì?',
+          'Thích nghi cực nhanh, chủ động tìm giải pháp và làm điểm tựa hỗ trợ đồng nghiệp thay vì phàn nàn.',
+          'Tự làm được cho bản thân nhưng ít hỗ trợ đồng nghiệp đang lúng túng.',
+          'Phàn nàn gay gắt, tìm cách quay lại làm thủ công giấy tờ gây chậm trễ.'),
+        q('LD05-NV-E', 'Góc E · Phục vụ "Khách hàng nội bộ" bằng công nghệ số',
+          'Bạn hãy chia sẻ một ví dụ bạn ứng dụng công cụ số hoặc tự động hóa nhỏ để hỗ trợ các phòng ban phối hợp (khách hàng nội bộ) nhận thông tin, báo cáo hoặc hồ sơ nhanh và chính xác hơn.',
+          'Khâu trao đổi thông tin nội bộ nào trước đây hay gây nhầm lẫn hoặc chờ đợi lâu nhất?',
+          'Bạn đã thiết kế giải pháp số an toàn nào trên kênh nội bộ VietinBank để giải quyết triệt để?',
+          'Thời gian phản hồi nội bộ rút ngắn bao nhiêu và các phòng liên quan đánh giá ra sao?',
+          'Giải pháp đó có được nhân rộng sang các nhóm khác cùng dùng không?',
+          'Nhìn rộng ra cả khách hàng nội bộ, ứng dụng số gọn nhẹ an toàn, giảm rõ rệt thời gian chờ.',
+          'Chưa phân biệt được trải nghiệm khách hàng nội bộ với tác nghiệp cá nhân.',
+          'Dùng các kênh chat không bảo mật để gửi tài liệu nội bộ nhạy cảm (Cờ đỏ).'),
+        q('LD05-NV-F', 'Góc F · Lan tỏa kỹ năng số & bảo mật trong phòng',
+          'Bạn hãy kể lại một lần bạn chia sẻ kinh nghiệm dùng phần mềm, dashboard hoặc AI an toàn giúp các đồng nghiệp (kể cả anh chị lớn tuổi) tự tin ứng dụng công nghệ hơn.',
+          'Bạn đã nhận thấy đồng nghiệp gặp rào cản gì khi tiếp cận công cụ số mới?',
+          'Bạn đã hướng dẫn bằng cách trực quan dễ hiểu nào (video ngắn 2 phút, cầm tay chỉ việc, checklist bảo mật)?',
+          'Có bao nhiêu đồng nghiệp sau đó tự làm thành thạo và tiết kiệm được bao nhiêu giờ công cho phòng?',
+          'Bạn dự định thúc đẩy ứng dụng số nào đầu tiên nếu đảm nhận vai trò Phó phòng?',
+          'Vừa giỏi công nghệ vừa biết truyền cảm hứng chuyển đổi số an toàn cho đồng nghiệp, tạo tác động tập thể.',
+          'Chỉ làm hộ đồng nghiệp phần công nghệ thay vì hướng dẫn để họ tự làm.',
+          'Không quan tâm đến việc nâng trình độ công nghệ chung của nhóm.')
       ],
       QL: [
-        {
-          id: 'LD05-QL-V1',
-          angle: 'V1 · Dẫn dắt phòng triển khai công nghệ mới & vượt sức ì',
-          lead: 'Bạn hãy kể lại một lần bạn dẫn dắt phòng/nhóm triển khai ứng dụng công nghệ mới, AI hoặc phương pháp làm việc số hóa nhằm nâng cao năng suất và trải nghiệm khách hàng.',
-          probes: [
-            { tag: 'Phễu – Dẫn dắt', text: 'Nhóm cán bộ ngại thay đổi công nghệ nhất trong phòng gặp vướng mắc gì và bạn đã đào tạo họ ra sao?' },
-            { tag: 'Tôi hóa A', text: 'Chính xác bạn đã làm gương sử dụng, thiết lập lộ trình chuyển đổi và theo dõi mức độ ứng dụng tại phòng như thế nào?' },
-            { tag: 'Kiểm chứng R', text: 'Năng suất làm việc hoặc chỉ số hài lòng của khách hàng tại phòng tăng chính xác bao nhiêu %?' },
-            { tag: 'Bảo mật L', text: 'Bạn áp dụng quy tắc nào để đảm bảo mọi kênh giao tiếp, hợp tác số của phòng tuân thủ an toàn bảo mật?' }
-          ]
-        },
-        {
-          id: 'LD05-QL-V2',
-          angle: 'V2 · Ra quyết định quản lý phòng dựa trên dữ liệu đa chiều',
-          lead: 'Bạn hãy chia sẻ một quyết định quản lý quan trọng tại phòng trong 6–12 tháng qua mà việc phân tích dữ liệu đa chiều (Power BI, CRM, Dashboard) đã làm thay đổi hoàn toàn nhận định ban đầu của bạn.',
-          probes: [
-            { tag: 'Phễu – Dữ liệu', text: 'Nhận định cảm tính ban đầu là gì và bộ dữ liệu nào bạn khai thác đã chứng minh điều ngược lại?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã tổ chức thu thập, làm sạch và trình bày dữ liệu đó thế nào để cả phòng đồng thuận thay đổi hành động?' },
-            { tag: 'Kiểm chứng R', text: 'Kết quả kinh doanh/vận hành thay đổi cụ thể ra sao sau khi quyết định theo dữ liệu?' },
-            { tag: 'Bài học L', text: 'Bạn duy trì thói quen "nói chuyện bằng dữ liệu" trong các cuộc họp giao ban phòng như thế nào?' }
-          ]
-        },
-        {
-          id: 'LD05-QL-V3',
-          angle: 'V3 · Ứng dụng AI / tự động hóa phục vụ khách hàng tại phòng',
-          lead: 'Bạn hãy trình bày một trường hợp cụ thể khi bạn cùng đội ngũ ứng dụng công nghệ số hoặc AI vào khâu chăm sóc, tư vấn hoặc xử lý hồ sơ khách hàng tại phòng.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Khâu nào trong hành trình khách hàng của phòng trước đó bị chậm hoặc thiếu cá nhân hóa nhất?' },
-            { tag: 'Tôi hóa – An toàn', text: 'Bạn đã thiết kế cách ứng dụng AI/công nghệ thế nào để vừa hiệu quả vừa đảm bảo tuyệt đối bảo mật dữ liệu KH?' },
-            { tag: 'Kiểm chứng R', text: 'Thời gian phản hồi khách hàng, tỷ lệ bán chéo hoặc mức độ hài lòng thay đổi đo được ra sao?' },
-            { tag: 'Bài học L', text: 'Nếu nhân rộng cách làm này lên quy mô nhiều phòng ở vị trí cao hơn, bạn cần bổ sung hạ tầng hay kỹ năng gì?' }
-          ]
-        },
-        {
-          id: 'LD05-QL-V4',
-          angle: 'V4 · Nâng chuẩn kỹ năng số & văn hóa bảo mật cho đội ngũ',
-          lead: 'Bạn hãy kể lại cách bạn đánh giá khoảng trống kỹ năng số của các thành viên trong phòng và triển khai kế hoạch nâng cao năng lực sử dụng phần mềm, công cụ số an toàn cho cả đội ngũ.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Mức độ chênh lệch kỹ năng công nghệ giữa các nhóm nhân sự trong phòng lúc đó lớn đến đâu?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã kết hợp hình thức đào tạo đa dạng nào (cặp đôi hướng dẫn, thực hành trực tiếp, học LMS) để không ai bị bỏ lại phía sau?' },
-            { tag: 'Kiểm chứng R', text: 'Sau 3–6 tháng, tỷ lệ cán bộ tự chủ khai thác công cụ số trong phòng đạt bao nhiêu %?' },
-            { tag: 'Cờ đỏ / Bảo mật L', text: 'Bạn từng phải chấn chỉnh thói quen thiếu an toàn thông tin nào trong phòng khi dùng công cụ số chưa?' }
-          ]
-        }
+        q('LD05-QL-A', 'Góc A · Số hóa quản trị & Ra quyết định bằng dữ liệu tại phòng',
+          'Bạn hãy kể lại một quyết định điều hành quan trọng tại phòng trong 12 tháng qua mà hệ thống dữ liệu đa chiều (Power BI, CRM, Dashboard) đã giúp bạn nhìn ra sự thật và thay đổi hoàn toàn phương án ban đầu.',
+          'Trước khi có dữ liệu, bạn và phòng từng nghĩ nguyên nhân nằm ở đâu?',
+          'Bạn đã tổ chức khai thác, phân tích những chiều dữ liệu nào và dẫn dắt phòng hành động theo dữ liệu ra sao?',
+          'Kết quả kinh doanh hoặc năng suất phòng tăng trưởng chính xác bao nhiêu % sau quyết định đó?',
+          'Bạn duy trì văn hóa ra quyết định dựa trên dữ liệu trong các buổi giao ban phòng như thế nào?',
+          'Khai thác dữ liệu đa chiều có hệ thống, dùng dữ liệu để ra quyết định sắc bén tạo tăng trưởng định lượng rõ.',
+          'Có xem báo cáo số liệu nhưng quyết định vẫn thiên về kinh nghiệm chủ quan.',
+          'Không sử dụng dashboard/dữ liệu hệ thống, điều hành phòng thuần cảm tính.'),
+        q('LD05-QL-B', 'Góc B · Lăng kính Cán bộ lớn tuổi ngại công nghệ (360°)',
+          'Bạn hãy chia sẻ một lần phòng triển khai công nghệ hoặc phương pháp làm việc số mới và gặp sức ì lớn từ nhóm cán bộ lâu năm; nếu hỏi họ hôm nay, họ sẽ kể bạn đã đào tạo và đồng hành vượt qua thay đổi thế nào?',
+          'Nỗi ngại lớn nhất của nhóm cán bộ lâu năm lúc đó là gì?',
+          'Bạn đã kết hợp hình thức hướng dẫn đa dạng nào (ghép cặp trẻ–lớn tuổi, thực hành trực tiếp, khích lệ tiến bộ nhỏ)?',
+          'Sau 3 tháng, tỷ lệ cán bộ trong phòng sử dụng thành thạo công cụ mới đạt bao nhiêu %?',
+          'Bài học dẫn dắt thay đổi công nghệ lớn nhất bạn rút ra từ trải nghiệm này là gì?',
+          'Thấu cảm và kiên trì dẫn dắt toàn đội ngũ chuyển đổi, không bỏ lại ai phía sau, có tỷ lệ áp dụng thực tế cao.',
+          'Chỉ ép hạn chót bắt buộc sử dụng mà không hỗ trợ đào tạo phù hợp từng nhóm nhân sự.',
+          'Phó mặc công việc số cho 1–2 nhân viên trẻ làm thay cả phòng.'),
+        q('LD05-QL-C', 'Góc C · Ứng dụng AI & Công nghệ số nâng trải nghiệm khách hàng',
+          'Bạn hãy trình bày một trường hợp cụ thể phòng bạn ứng dụng công nghệ số hoặc AI để cá nhân hóa tư vấn, rút ngắn thời gian phục vụ hoặc lắng nghe khách hàng (nội bộ/bên ngoài) mà vẫn giữ kỷ luật bảo mật.',
+          'Điểm chạm nào trong trải nghiệm khách hàng tại phòng trước đây còn chậm hoặc thiếu cá nhân hóa?',
+          'Bạn đã triển khai công cụ số/AI nào và thiết lập quy định bảo mật dữ liệu khách hàng ra sao trong phòng?',
+          'Thời gian phục vụ, chỉ số hài lòng khách hàng (CSAT/NPS) hoặc tỷ lệ giao dịch số tăng bao nhiêu %?',
+          'Cách làm này đã được phòng bạn chia sẻ cho các phòng khác cùng áp dụng chưa?',
+          'Ứng dụng công nghệ/AI thực chất gắn với trải nghiệm khách hàng, có hàng rào bảo mật chặt và kết quả vượt trội.',
+          'Ứng dụng mang tính thử nghiệm rời rạc, chưa đo được tác động rõ lên trải nghiệm khách hàng.',
+          'CỜ ĐỎ: Để nhân viên tải dữ liệu khách hàng lên công cụ AI công cộng thiếu kiểm soát bảo mật.'),
+        q('LD05-QL-D', 'Góc D · Xử lý sự cố an toàn thông tin / lộ lọt môi trường số',
+          'Bạn hãy kể lại một lần bạn phát hiện một thói quen làm việc trên môi trường số của phòng có nguy cơ mất an toàn bảo mật (như chia sẻ mật khẩu, gửi file nhạy cảm qua kênh ngoài, dùng công cụ lạ); bạn đã chấn chỉnh ra sao?',
+          'Nguy cơ bảo mật tiềm ẩn lúc đó nguy hiểm tới mức nào nếu không chặn kịp?',
+          'Bạn đã chấn chỉnh ngay lập tức, chuyển phòng sang kênh hợp tác số bảo mật nào và đào tạo lại ra sao?',
+          'Sau khi chấn chỉnh, ý thức bảo mật môi trường số của phòng thay đổi cụ thể thế nào?',
+          'Nguyên tắc an toàn thông tin nào bạn coi là "lằn ranh đỏ" không bao giờ nhân nhượng tại phòng?',
+          'Nhạy bén rủi ro số, chấn chỉnh quyết liệt, chuyển sang kênh hợp tác an toàn chuẩn VietinBank.',
+          'Biết có thói quen chưa an toàn nhưng bỏ qua vì thấy "tiện cho công việc nhanh".',
+          'Chủ quan bảo mật, chính bản thân quản lý cũng sử dụng kênh không an toàn cho dữ liệu ngân hàng (Cờ đỏ).'),
+        q('LD05-QL-E', 'Góc E · Thí điểm phương pháp quản lý mới (Agile / Số hóa quy trình)',
+          'Bạn hãy chia sẻ một lần bạn đưa một phương pháp quản lý công việc mới (như bảng tiến độ số, chia chặng Sprint ngắn, họp đứng 15 phút) vào phòng thay cho cách quản lý sổ sách/email rời rạc cũ.',
+          'Điểm yếu nào của cách quản lý cũ khiến tiến độ phòng hay bị trễ hoặc thất lạc thông tin?',
+          'Bạn đã thiết kế lại nhịp làm việc mới và thuyết phục anh em tuân thủ trong tháng đầu ra sao?',
+          'Năng suất xử lý công việc và độ minh bạch phân công trong phòng cải thiện cụ thể bao nhiêu %?',
+          'Phương pháp quản lý mới đó có dễ dàng nhân rộng lên quy mô nhiều phòng hơn không?',
+          'Tiên phong áp dụng phương pháp quản lý linh hoạt & công cụ số, minh bạch hóa tiến độ và tăng bật năng suất phòng.',
+          'Thử áp dụng vài tuần rồi bỏ dở quay lại cách cũ vì thiếu kiên trì.',
+          'Ngại đổi phương pháp quản lý mới, vẫn quản lý thủ công bằng giấy tờ/nhắn tin rời rạc.'),
+        q('LD05-QL-F', 'Góc F · Chia sẻ giải pháp số từ phòng ra toàn đơn vị',
+          'Bạn hãy kể lại một dashboard, quy trình số hóa hoặc cách ứng dụng AI do phòng bạn xây dựng hiệu quả vượt trội đến mức các phòng khác hoặc Ban Giám đốc đề nghị chia sẻ rộng rãi.',
+          'Giải pháp số đó giải quyết nỗi đau chung nào của nhiều phòng nghiệp vụ?',
+          'Bạn đã hoàn thiện tài liệu hướng dẫn và trực tiếp chuyển giao cho các phòng khác như thế nào?',
+          'Giá trị tiết kiệm giờ công hoặc tăng doanh thu số mang lại cho cả đơn vị là bao nhiêu?',
+          'Nếu lên vị trí cao hơn, đâu là quy trình đầu tiên của đơn vị bạn muốn số hóa toàn diện?',
+          'Tạo giải pháp số vượt trội cho đơn vị và chủ động chia sẻ cho đơn vị khác cùng thực hiện (Điểm 5).',
+          'Xây được công cụ tốt nhưng chỉ đóng kín trong nội bộ phòng.',
+          'Coi chuyển đổi số là việc riêng của phòng CNTT, mình chỉ chờ có sẵn để dùng.')
       ],
       LDCT: [
-        {
-          id: 'LD05-LDCT-V1',
-          angle: 'V1 · Chuyển hóa chương trình CĐS Ngân hàng vào kế hoạch đơn vị',
-          lead: 'Bạn hãy trình bày cách bạn chuyển hóa định hướng Chuyển đổi số của VietinBank thành kế hoạch hành động cụ thể tại đơn vị, dẫn dắt đội ngũ vượt qua thay đổi và tạo giá trị rõ rệt cho khách hàng.',
-          probes: [
-            { tag: 'Phễu – Ưu tiên', text: 'Trong rất nhiều sáng kiến số, bạn dựa trên tiêu chí nào để ưu tiên số hóa những khâu cốt lõi nhất tại đơn vị?' },
-            { tag: 'Tôi hóa – Thay đổi', text: 'Bạn đã truyền thông và hỗ trợ đội ngũ quản lý cấp phòng vượt qua sức ì văn hóa chuyển đổi số ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Các chỉ tiêu chuyển đổi số (tỷ lệ giao dịch kênh số, eFAST/iPay, NPS khách hàng) của đơn vị tăng trưởng cụ thể bao nhiêu?' },
-            { tag: 'Bài học L', text: 'Theo bạn, thất bại phổ biến nhất khiến chuyển đổi số ở cấp đơn vị bị hình thức là gì và bạn tránh bằng cách nào?' }
-          ]
-        },
-        {
-          id: 'LD05-LDCT-V2',
-          angle: 'V2 · Điều hành đơn vị dựa trên dữ liệu đa chiều (Data-Driven)',
-          lead: 'Bạn hãy chia sẻ một quyết định chiến lược hoặc điều hành lớn tại đơn vị dựa trên việc khai thác hệ thống dữ liệu đa chiều, giúp bạn phát hiện cơ hội mới hoặc điều chỉnh kịp thời một nhận định sai lầm.',
-          probes: [
-            { tag: 'Phễu – Dữ liệu', text: 'Hệ thống nguồn dữ liệu đa chiều nào bạn đã kết nối để có bức tranh toàn cảnh về đơn vị và khách hàng?' },
-            { tag: 'Tôi hóa – Anti-Faking', text: 'Hãy kể chính xác con số dữ liệu nào đã làm thay đổi quyết định ban đầu của bạn hoặc Ban Giám đốc.' },
-            { tag: 'Kiểm chứng R', text: 'Quyết định dựa trên dữ liệu đó mang lại giá trị kinh doanh hoặc tiết giảm chi phí cụ thể bao nhiêu?' },
-            { tag: 'Bài học L', text: 'Bạn làm thế nào để yêu cầu toàn bộ Trưởng phòng tại đơn vị đều báo cáo và ra quyết định dựa trên dữ liệu hệ thống?' }
-          ]
-        },
-        {
-          id: 'LD05-LDCT-V3',
-          angle: 'V3 · Ứng dụng quản lý linh hoạt (Agile) & công nghệ số an toàn',
-          lead: 'Bạn hãy kể lại một dự án trọng điểm tại đơn vị nơi bạn áp dụng phương pháp quản lý linh hoạt (Agile/Sprint) hoặc công cụ công nghệ mới để tăng tốc thực thi mà vẫn giữ vững kỷ luật an toàn, bảo mật.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Vì sao cách quản lý hành chính tuần tự cũ không đáp ứng được yêu cầu của dự án đó?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã tổ chức nhóm liên phòng, nhịp độ Sprint và cơ chế phản hồi nhanh như thế nào?' },
-            { tag: 'Kiểm chứng – Bảo mật', text: 'Tiến độ hoàn thành dự án rút ngắn bao nhiêu % và hàng rào kiểm soát bảo mật thông tin được đặt ở đâu?' },
-            { tag: 'Bài học L', text: 'Điều kiện tiên quyết để áp dụng Agile thành công trong môi trường ngân hàng chặt chẽ là gì?' }
-          ]
-        },
-        {
-          id: 'LD05-LDCT-V4',
-          angle: 'V4 · Ứng dụng AI & công nghệ mới lắng nghe thấu hiểu khách hàng',
-          lead: 'Bạn hãy trình bày cách bạn định hướng và thúc đẩy việc ứng dụng AI hoặc công nghệ số mới tại đơn vị để lắng nghe, phân tích hành vi và nâng cao sự hài lòng của khách hàng.',
-          probes: [
-            { tag: 'Phễu S–T', text: 'Bài toán trải nghiệm khách hàng lớn nhất tại đơn vị mà bạn muốn dùng AI/công nghệ giải quyết là gì?' },
-            { tag: 'Tôi hóa A', text: 'Bạn đã phối hợp với Khối Dữ liệu & AI / Nhà máy số iDF hoặc tổ chức nguồn lực nội bộ triển khai ra sao?' },
-            { tag: 'Kiểm chứng R', text: 'Chỉ số hài lòng (CSAT/NPS), tỷ lệ gắn bó khách hàng hoặc doanh thu số tăng cụ thể bao nhiêu?' },
-            { tag: 'Bảo mật L', text: 'Bạn quản trị rủi ro đạo đức AI và bảo mật dữ liệu khách hàng tại đơn vị theo nguyên tắc nào?' }
-          ]
-        }
+        q('LD05-LDCT-A', 'Góc A · Chuyển hóa chiến lược Chuyển đổi số VietinBank tại đơn vị',
+          'Bạn hãy trình bày cách bạn biến định hướng Chuyển đổi số chung của Ngân hàng thành chương trình hành động cụ thể, có thứ tự ưu tiên rõ ràng tại đơn vị mình và dẫn dắt toàn bộ máy chuyển mình.',
+          'Giữa hàng loạt mục tiêu số hóa, bạn chọn ưu tiên khâu nào trước tại đơn vị để tạo cú hích nhanh nhất cho khách hàng?',
+          'Bạn đã phân công các Trưởng phòng, bố trí nguồn lực và truyền thông thay đổi xuyên suốt đơn vị ra sao?',
+          'Các chỉ tiêu chuyển đổi số (tỷ lệ giao dịch số, kích hoạt iPay/eFAST, năng suất xử lý, NPS) tăng trưởng bao nhiêu %?',
+          'Kinh nghiệm triển khai CĐS của đơn vị bạn có điểm gì đã chia sẻ tại diễn đàn toàn hệ thống?',
+          'Hiểu sâu chiến lược CĐS VietinBank, chuyển hóa sắc nét thành kế hoạch đơn vị với kết quả định lượng bứt phá.',
+          'Triển khai mang tính đối phó chỉ tiêu giao từ TSC, chưa gắn với tối ưu vận hành thật của đơn vị.',
+          'Khoán trắng chỉ tiêu CĐS cho một phòng hoặc cán bộ trẻ mà không trực tiếp dẫn dắt.'),
+        q('LD05-LDCT-B', 'Góc B · Điều hành đơn vị bằng Dữ liệu đa chiều (Data-Driven)',
+          'Bạn hãy chia sẻ một quyết định điều hành lớn cấp đơn vị (phân bổ hạn mức, tái cơ cấu danh mục hoặc mạng lưới khách hàng) mà việc khai thác dữ liệu đa chiều có hệ thống đã mang lại bước ngoặt.',
+          'Hệ thống dữ liệu đa chiều bạn xây dựng/khai thác tại đơn vị kết nối những mảng thông tin nào?',
+          'Hãy kể chính xác một con số từ dữ liệu đã làm thay đổi nhận định ban đầu của Ban Giám đốc đơn vị.',
+          'Quyết định dựa trên dữ liệu đó mang lại giá trị kinh doanh hoặc tiết giảm chi phí bao nhiêu tỷ đồng/%?',
+          'Bạn thiết lập kỷ luật thế nào để mọi Trưởng phòng khi trình phương án đều phải có dữ liệu chứng minh?',
+          'Lãnh đạo làm gương sử dụng dữ liệu đa chiều có hệ thống để ra quyết định chiến lược mang lại kết quả vượt trội.',
+          'Vẫn phụ thuộc nhiều vào báo cáo thủ công rời rạc của từng phòng, dữ liệu thiếu đồng bộ.',
+          'Ra quyết định điều hành chủ yếu bằng kinh nghiệm chủ quan và cảm tính.'),
+        q('LD05-LDCT-C', 'Góc C · Áp dụng Agile & Công cụ số mới ở quy mô liên phòng',
+          'Bạn hãy kể lại một dự án trọng điểm hoặc đợt chuyển đổi quy mô đơn vị mà bạn áp dụng phương pháp quản lý linh hoạt (Agile/Sprint) kết hợp công cụ quản lý số an toàn để tăng tốc thực thi.',
+          'Vì sao cách điều hành hành chính theo tầng nấc cũ không giải quyết kịp bài toán của dự án đó?',
+          'Bạn đã tổ chức nhóm liên phòng (squad), nhịp Sprint 2 tuần và cơ chế tháo gỡ nhanh vướng mắc ra sao?',
+          'Thời gian đưa giải pháp ra thị trường rút ngắn bao nhiêu % và hàng rào an toàn bảo mật được kiểm soát thế nào?',
+          'Mô hình Agile tại đơn vị bạn có thể nhân rộng sang các mảng nghiệp vụ khác như thế nào?',
+          'Ứng dụng thuần thục Agile/quản lý linh hoạt trong môi trường ngân hàng chặt chẽ, tăng tốc thực thi an toàn bảo mật.',
+          'Áp dụng hình thức vài buổi họp đầu rồi quay lại kiểu giao việc hành chính cũ.',
+          'Chưa từng ứng dụng phương pháp quản lý linh hoạt hay công cụ quản trị dự án số mới.'),
+        q('LD05-LDCT-D', 'Góc D · Vượt qua sức ì văn hóa khi chuyển đổi số toàn đơn vị',
+          'Bạn hãy chia sẻ giai đoạn khó khăn nhất trong hành trình chuyển đổi số tại đơn vị khi một bộ phận quản lý cấp phòng hoặc cán bộ kỳ cựu phản ứng ngầm, sợ công nghệ thay thế hoặc ngại đổi thói quen.',
+          'Biểu hiện cụ thể của sức ì văn hóa đó tại đơn vị là gì?',
+          'Bạn đã trực tiếp đối thoại, làm gương thực hành công nghệ và thiết kế chương trình hỗ trợ đội ngũ vượt thay đổi ra sao?',
+          'Tỷ lệ chấp nhận và mức độ sử dụng công cụ số thực tế trên toàn đơn vị thay đổi từ bao nhiêu lên bao nhiêu %?',
+          'Bài học sâu sắc nhất của bạn về "chuyển đổi con người trước khi chuyển đổi công nghệ" là gì?',
+          'Bản lĩnh dẫn dắt thay đổi văn hóa sâu sắc, vừa quyết liệt làm gương vừa thấu cảm hỗ trợ đội ngũ chuyển mình.',
+          'Chỉ ra mệnh lệnh bắt buộc từ trên xuống gây phản ứng ngầm và báo cáo hình thức.',
+          'Nhượng bộ trước sức ì khiến kế hoạch chuyển đổi số tại đơn vị bị chậm nhịp so với toàn hệ thống.'),
+        q('LD05-LDCT-E', 'Góc E · Ứng dụng AI lắng nghe & nâng tầm trải nghiệm khách hàng',
+          'Bạn hãy trình bày cách bạn định hướng ứng dụng AI và công nghệ số mới tại đơn vị để lắng nghe, thấu hiểu hành vi khách hàng và nâng vượt bậc chỉ số hài lòng mà vẫn giữ vững đạo đức AI & bảo mật.',
+          'Bài toán trải nghiệm khách hàng lớn nhất tại đơn vị mà bạn chọn giải bằng công nghệ số/AI là gì?',
+          'Bạn đã phối hợp với Khối Dữ liệu & AI / Nhà máy số iDF hoặc nguồn lực nội bộ triển khai và kiểm soát bảo mật ra sao?',
+          'Chỉ số hài lòng (NPS/CSAT), tỷ lệ giữ chân khách hàng hoặc tăng trưởng doanh thu số đạt bao nhiêu?',
+          'Bạn đặt ra nguyên tắc quản trị rủi ro công nghệ & bảo mật dữ liệu nào cho toàn đơn vị?',
+          'Tầm nhìn công nghệ gắn chặt trải nghiệm khách hàng, kết hợp chặt với kỷ luật bảo mật và đo lường được giá trị thật.',
+          'Chỉ nói về xu hướng AI chung chung, thiếu ứng dụng thực tế đo lường được tại đơn vị.',
+          'Coi nhẹ rủi ro bảo mật dữ liệu khi thúc đẩy ứng dụng công nghệ mới (Cờ đỏ).'),
+        q('LD05-LDCT-F', 'Góc F · Đơn vị tiên phong chuyển đổi số lan tỏa toàn VietinBank',
+          'Bạn hãy kể lại một sáng kiến chuyển đổi số hoặc mô hình vận hành số hóa của đơn vị bạn đã trở thành điểm sáng, được nhiều Chi nhánh/Đơn vị khác trong VietinBank sang tham quan học hỏi và áp dụng theo.',
+          'Yếu tố cốt lõi nào giúp sáng kiến số của đơn vị bạn tạo hiệu quả vượt trội và dễ nhân rộng?',
+          'Bạn đã chia sẻ kinh nghiệm triển khai, bài học thất bại và hỗ trợ kỹ thuật cho các đơn vị bạn ra sao?',
+          'Hiệu quả định lượng tại đơn vị bạn và sức lan tỏa trong hệ thống VietinBank cụ thể như thế nào?',
+          'Tầm nhìn chuyển đổi số trong 3 năm tới của bạn nếu đảm nhận vị trí Giám đốc đơn vị là gì?',
+          'Đạt trọn vẹn chuẩn Điểm 5: tiên phong chuyển đổi số vượt trội cho đơn vị và chia sẻ thành công cho đơn vị khác.',
+          'Đơn vị đạt chỉ tiêu số tốt nhưng chưa có mô hình nổi bật mang tính tiên phong chia sẻ.',
+          'Chưa tạo được dấu ấn lãnh đạo rõ rệt trong chương trình chuyển đổi số của Ngân hàng.')
       ]
     }
   };
 
-  // Surface phrasing variations so repeated sheets for the SAME position differ noticeably in form
-  const OPENER_SWAPS = [
-    ['Bạn hãy kể lại', 'Bạn hãy chia sẻ', 'Bạn hãy trình bày'],
-    ['Bạn hãy chia sẻ', 'Bạn hãy trình bày', 'Bạn hãy kể lại'],
-    ['Bạn hãy trình bày', 'Bạn hãy kể lại', 'Bạn hãy chia sẻ']
-  ];
-
-  const VARIANT_LABELS = ['#A1', '#B2', '#C3', '#D4', '#E5', '#F6', '#G7', '#H8'];
-
-  function rephraseOpener(leadText, seed, compIdx, optIdx) {
-    const openers = ['Bạn hãy kể lại', 'Bạn hãy chia sẻ', 'Bạn hãy trình bày'];
-    const currentIdx = openers.findIndex((o) => leadText.startsWith(o));
-    if (currentIdx === -1) return leadText;
-    const swapTable = OPENER_SWAPS[(seed + compIdx) % OPENER_SWAPS.length];
-    const targetOpener = swapTable[(currentIdx + optIdx + seed) % 3];
-    if (targetOpener === openers[currentIdx]) return leadText;
-    // Keep Vietnamese grammar smooth when swapping verb
-    const rest = leadText.slice(openers[currentIdx].length);
-    if (targetOpener === 'Bạn hãy trình bày' && rest.startsWith(' một lần ')) {
-      return `Bạn hãy trình bày một tình huống cụ thể về lần${rest.slice(' một lần'.length)}`;
-    }
-    if (targetOpener === 'Bạn hãy kể lại' && rest.startsWith(' cách bạn ')) {
-      return `Bạn hãy kể lại một tình huống cụ thể về cách bạn${rest.slice(' cách bạn'.length)}`;
-    }
-    return targetOpener + rest;
-  }
-
   /**
-   * Generate a unique 60-minute interview sheet with 3 selectable BEI options per Leadership Competency.
-   * Different variantSeed values for the SAME position produce different question subsets, orderings, and openers.
-   * If profileAnalysis is provided, personalizes Option 1 phrasing and adds a profile-grounded probe hint so questions feel close to the candidate's real work!
+   * Zero-Overlap Candidate Deck Generator (#S1..#S6)
+   * Guarantees adjacent candidates (#S1 vs #S2) have 0% overlapping questions per competency,
+   * and 6 consecutive candidates for the SAME position receive 6 distinct default scenarios & content sets!
    */
   function generateSheet(levelCode, variantSeed, profileAnalysis) {
-    const seed = Number(variantSeed || 0);
-    const codeLabel = VARIANT_LABELS[seed % VARIANT_LABELS.length];
+    const seed = Math.abs(Number(variantSeed || 0));
+    const deckIdx = seed % DECK_PATTERNS.length;
+    const codeLabel = DECK_CODES[deckIdx];
     const comps = ['LD-01', 'LD-02', 'LD-03', 'LD-04', 'LD-05'];
-
-    // 4 rotation permutations choosing 3 out of 4 variants (V1..V4) so consecutive sheets always differ
-    const rotations = [
-      [0, 1, 2],
-      [1, 3, 0],
-      [2, 0, 3],
-      [3, 2, 1]
-    ];
 
     const sheet = {
       variantSeed: seed,
@@ -770,15 +914,15 @@ window.VTB_QBANK = (function () {
       extraProbesByComp: {}
     };
 
-    comps.forEach((compCode, cIdx) => {
+    comps.forEach((compCode) => {
       const pool = (BANK[compCode] && BANK[compCode][levelCode]) || BANK[compCode].QL;
-      const order = rotations[(seed + cIdx) % rotations.length];
-      const options = order.map((poolIdx, optIdx) => {
+      // Pick 3 distinct content angles from the 6-angle pool based on deckIdx
+      const indices = DECK_PATTERNS[deckIdx];
+      const options = indices.map((poolIdx, optIdx) => {
         const base = pool[poolIdx];
-        let leadText = rephraseOpener(base.lead, seed, cIdx, optIdx);
-        const probes = base.probes.map((p) => ({ ...p }));
+        let leadText = base.lead;
 
-        // Blend candidate profile context naturally into Option 1 while preserving "Bạn hãy chia sẻ/trình bày/kể lại..."
+        // Naturally weave candidate's real CV/KPI context into Option 1 while preserving conversational tone
         if (optIdx === 0 && profileAnalysis && profileAnalysis.warmOpenersByComp && profileAnalysis.warmOpenersByComp[compCode]) {
           const ctxPrefix = profileAnalysis.warmOpenersByComp[compCode];
           leadText = `${ctxPrefix}${leadText.charAt(0).toLowerCase()}${leadText.slice(1)}`;
@@ -790,7 +934,8 @@ window.VTB_QBANK = (function () {
           angle: base.angle,
           isPersonalized: optIdx === 0 && !!profileAnalysis,
           lead: leadText,
-          probes: probes
+          probes: base.probes.map((p) => ({ ...p })),
+          evalGuide: { ...base.evalGuide }
         };
       });
       sheet.optionsByComp[compCode] = options;
@@ -801,9 +946,6 @@ window.VTB_QBANK = (function () {
     return sheet;
   }
 
-  /**
-   * Generate an extra contextual follow-up probe tailored to the selected question + live STAR-L note
-   */
   function generateExtraProbe(compCode, levelCode, selectedOption, starlNote, existingCount) {
     const n = starlNote || {};
     const a = (n.a || '').toLowerCase();
@@ -811,38 +953,37 @@ window.VTB_QBANK = (function () {
     const l = (n.l || '').trim();
 
     const contextualPool = [];
-    if (a.includes('chúng tôi') || a.includes('nhóm')) {
+    if (a.includes('chúng tôi') || a.includes('nhóm') || a.includes('phòng đã')) {
       contextualPool.push({
         tag: 'Đào sâu "Tôi hóa" (+)',
-        text: 'Trong quyết định vừa nêu, nếu tách riêng phần đóng góp cá nhân của bạn ra khỏi nỗ lực của tập thể, đâu là bước ngoặt mà chỉ bạn trực tiếp tạo ra?'
+        text: 'Mình hiểu đó là nỗ lực chung của anh em, nhưng nếu tách riêng ra thì quyết định hay hành động mang dấu ấn RIÊNG bạn làm thay đổi cục diện nhất là gì?'
       });
     }
     if (!/\d+/.test(r)) {
       contextualPool.push({
         tag: 'Kiểm toán số liệu (+)',
-        text: 'Bạn có thể lượng hóa rõ hơn bằng con số cụ thể (%, tỷ đồng, số ngày rút ngắn hoặc số lượng nhân sự/khách hàng) để so sánh trước và sau hành động của bạn không?'
+        text: 'Bạn có thể cho mình xin 1–2 con số cụ thể (%, tỷ đồng, số ngày rút ngắn hay số khách hàng/nhân sự) để thấy rõ sự khác biệt trước và sau khi bạn hành động không?'
       });
     }
     if (!l) {
       contextualPool.push({
         tag: 'Bài học thăng tiến (+)',
-        text: 'Từ tình huống này, nếu ở vị trí cao hơn 01 bậc với phạm vi trách nhiệm rộng hơn, bạn sẽ nâng cấp cách xử lý vừa rồi ở điểm nào?'
+        text: 'Nhìn lại câu chuyện vừa kể, nếu ngày mai bạn ngồi ở vị trí cao hơn 01 bậc với phạm vi rộng hơn, bạn sẽ làm khác đi hoặc nâng cấp điểm nào?'
       });
     }
 
-    // Angle-specific expert probes
     contextualPool.push(
       {
-        tag: 'Đào sâu 3 lớp (+)',
-        text: `Ở thời điểm căng thẳng nhất trong tình huống "${selectedOption.angle.split(' · ')[1] || 'vừa kể'}", bạn đã cân nhắc phương án thay thế nào và lý do cốt lõi khiến bạn bác bỏ nó là gì?`
+        tag: 'Lăng kính 360° (+)',
+        text: 'Nếu mình trò chuyện riêng với một đồng nghiệp hoặc cấp dưới từng tham gia tình huống đó cùng bạn, họ sẽ khen bạn nhất ở điểm nào và góp ý thật lòng điều gì?'
       },
       {
-        tag: 'Phản chứng Văn hóa (+)',
-        text: 'Nếu tôi phỏng vấn trực tiếp đồng nghiệp hoặc cấp dưới liên quan trong tình huống đó, họ sẽ đánh giá điều gì là điểm mạnh nhất và điều gì họ mong bạn làm khác đi?'
+        tag: 'Phân định Điểm 4–5 (+)',
+        text: `Kết quả từ tình huống "${(selectedOption.angle.split(' · ')[1] || 'vừa kể')}" có được bạn đúc kết thành quy trình hoặc chia sẻ cho phòng/đơn vị khác cùng áp dụng không?`
       },
       {
-        tag: 'Kiểm chứng Cân bằng (+)',
-        text: 'Trong quá trình triển khai phương án đó, có rủi ro tiềm ẩn hoặc xung đột lợi ích nào xuất hiện giữa các bên liên quan không và bạn đã kiểm soát nó ra sao?'
+        tag: 'Bóc tách Động cơ (+)',
+        text: 'Vào đúng giây phút căng thẳng nhất của tình huống đó, điều gì chạy qua suy nghĩ của bạn khiến bạn chọn phương án đó thay vì phương án an toàn hơn?'
       }
     );
 
@@ -851,6 +992,8 @@ window.VTB_QBANK = (function () {
 
   return {
     BANK,
+    DECK_PATTERNS,
+    DECK_CODES,
     generateSheet,
     generateExtraProbe
   };
